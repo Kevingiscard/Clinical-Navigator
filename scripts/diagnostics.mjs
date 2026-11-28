@@ -86,7 +86,7 @@ const build = {
 };
 
 const payload = {
-  product: { name: 'Clinical Navigator', version: build.version, repository: 'Kevingiscard/Clinical-Navigator', branch: build.branch },
+  product: { name: 'KAKÈLAB', version: build.version, repository: 'Kevingiscard/Clinical-Navigator', branch: build.branch },
   build,
   status: {
     overall: result.errors.length ? 'ERROR' : ['typescript', 'unit', 'integration', 'build', 'clinicalConsistency', 'security', 'e2e', 'accessibility'].some((key) => !['PASS', 'OK'].includes(runtimeStatus(key))) || !Object.values(referenceChecks).every(Boolean) ? 'WARNING' : 'OK',
@@ -130,12 +130,12 @@ fs.mkdirSync(path.join(root, 'client/public/diagnostics'), { recursive: true });
 const report = JSON.stringify(payload, null, 2) + '\n';
 fs.writeFileSync(path.join(root, 'client/public/diagnostics/latest.json'), report);
 fs.writeFileSync(path.join(root, 'client/public/clinical-navigator-diagnostics.json'), report);
-fs.writeFileSync(path.join(root, 'client/public/diagnostics/version.txt'), `Clinical Navigator\nVersion: ${build.version}\nBuild: ${build.commitSha}\nBranch: ${build.branch}\nCommit: ${build.commitSha}\nGenerated: ${build.buildTime}\n`);
+fs.writeFileSync(path.join(root, 'client/public/diagnostics/version.txt'), `KAKÈLAB\nVersion: ${build.version}\nBuild: ${build.commitSha}\nBranch: ${build.branch}\nCommit: ${build.commitSha}\nGenerated: ${build.buildTime}\n`);
 fs.writeFileSync(path.join(root, 'client/public/diagnostics/manifest.json'), JSON.stringify({
-  product: 'Clinical Navigator', version: build.version, build: build.commitSha, generatedAt: build.buildTime,
+  product: 'KAKÈLAB', version: build.version, build: build.commitSha, generatedAt: build.buildTime,
   diagnostics: '/Clinical-Navigator/diagnostics/latest.json', page: '/Clinical-Navigator/fr/diagnostic'
 }, null, 2) + '\n');
 
-console.log(`Clinical Navigator diagnostics: ${payload.status.overall}`);
+console.log(`KAKÈLAB diagnostics: ${payload.status.overall}`);
 console.log(`PASS=${result.pass.length} WARNING=${result.warnings.length} ERROR=${result.errors.length}`);
 if (result.errors.length) process.exit(1);
