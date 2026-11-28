@@ -25,7 +25,7 @@ export const sitePagesIndex: SitePageRef[] = [
   { route: "/fr/limites", title: "Limites", description: "Ce que le site ne fait pas : ni avis médical, ni validation réglementaire, ni exhaustivité.", keywords: ["limites", "avertissement", "portee"] },
   { route: "/fr/systeme", title: "État du système", description: "Transparence : statuts des contenus, gouvernance, fonctionnement local.", keywords: ["systeme", "etat", "statut", "gouvernance", "hors ligne"] },
   { route: "/fr/mes-donnees", title: "Mes données", description: "Ce qui reste sur l'appareil et comment le supprimer.", keywords: ["donnees", "vie privee", "supprimer", "local", "confidentialite"] },
-  { route: "/fr/soutenir", title: "Soutenir le projet", description: "Comment soutenir Clinical Navigator.", keywords: ["soutenir", "don", "sponsor"] },
+  { route: "/fr/soutenir", title: "Soutenir le projet", description: "Comment soutenir KAKÈLAB.", keywords: ["soutenir", "don", "sponsor"] },
   { route: "/fr/auteur", title: "À propos du créateur", description: "Parcours et expertise de Kevin HOUNSINOU.", keywords: ["auteur", "createur", "kevin", "contact", "apropos"] },
   { route: "/fr/campus/roles", title: "Parcours par rôle", description: "Investigateur, ARC, chef de projet, data manager, formateur, apprenant, équipe Bénin, administrateur : les pages utiles dans l'ordre.", keywords: ["roles", "parcours", "investigateur", "arc", "cra", "data manager", "formateur"] },
   { route: "/fr/tableau-de-bord", title: "Mon tableau de bord", description: "Progression du campus, pages vues et travaux en cours, gardés sur cet appareil.", keywords: ["tableau de bord", "progression", "dashboard", "avancement", "suivi"] },
