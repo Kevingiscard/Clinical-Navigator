@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const TARGET = "https://clinical-navigator.edgeone.dev";
+const TARGET = "https://kakelab-africa.edgeone.dev";
 const BASE = "/Clinical-Navigator";
 const out = path.resolve("dist/redirect");
 fs.rmSync(out, { recursive: true, force: true });
@@ -11,7 +11,7 @@ fs.mkdirSync(out, { recursive: true });
 
 const page = (canonical) => `<!doctype html><html lang="fr"><head><meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Clinical Navigator a changé d'adresse</title>
+<title>KAKÈLAB a changé d'adresse</title>
 <link rel="canonical" href="${canonical}" />
 <meta http-equiv="refresh" content="0; url=${canonical}" />
 <script>
@@ -21,7 +21,7 @@ const page = (canonical) => `<!doctype html><html lang="fr"><head><meta charset=
   location.replace("${TARGET}" + p + location.search + location.hash);
 })();
 </script></head><body>
-<p>Clinical Navigator a changé d'adresse : <a href="${canonical}">${canonical}</a></p>
+<p>KAKÈLAB a changé d'adresse : <a href="${canonical}">${canonical}</a></p>
 </body></html>
 `;
 
