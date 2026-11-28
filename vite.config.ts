@@ -13,8 +13,8 @@ const plugins = [
     injectRegister: null,
     includeAssets: ["favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png"],
     manifest: {
-      name: "Clinical Navigator — Recherche clinique",
-      short_name: "Clinical Navigator",
+      name: "KAKÈLAB — Recherche clinique",
+      short_name: "KAKÈLAB",
       description: "Copilote méthodologique et opérationnel pour concevoir, vérifier et documenter des essais cliniques.",
       lang: "fr",
       start_url: "./",
