@@ -161,7 +161,7 @@ export default function CampusPage() {
                 </button>
                 <div className="min-w-0 flex-1 basis-60">
                   <p className="flex flex-wrap items-center gap-2 font-bold text-[#173f43]">
-                    <span className="text-xs font-black uppercase tracking-wider text-[#6a8580]">Étape {index + 1}</span>
+                    <span className="text-xs font-black uppercase tracking-wider text-[#52706b]">Étape {index + 1}</span>
                     {step.title}
                   </p>
                   <p className="mt-1 text-sm leading-6 text-[#4d6661]">{step.text}</p>
@@ -183,7 +183,7 @@ export default function CampusPage() {
           {guidedCase.map((item, index) => (
             <li key={item.title} className="rounded-2xl border border-[#e2ece7] bg-white p-4 sm:p-5">
               <p className="flex flex-wrap items-center gap-2 font-bold text-[#173f43]">
-                <span className="text-xs font-black uppercase tracking-wider text-[#6a8580]">Moment {index + 1}</span>
+                <span className="text-xs font-black uppercase tracking-wider text-[#52706b]">Moment {index + 1}</span>
                 {item.title}
               </p>
               <div className="mt-2 grid gap-2 md:grid-cols-2">
