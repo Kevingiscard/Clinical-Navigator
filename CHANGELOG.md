@@ -51,4 +51,4 @@
 
 ## [1.0.0]
 
-- Première version structurée de Clinical Navigator avec parcours de problème, conception d’essai, audit, outils et registre de références.
+- Première version structurée de KAKÈLAB avec parcours de problème, conception d’essai, audit, outils et registre de références.
