@@ -38,7 +38,7 @@ export default function ResearchPage() {
             Veille scientifique, statistique et réglementaire
           </h1>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-[#526b67]">
-            Une couche de référence qui distingue les textes actuellement applicables, les documents à venir et les ressources nécessitant une revue de juridiction. Clinical Navigator ne transforme pas une source en décision automatique.
+            Une couche de référence qui distingue les textes actuellement applicables, les documents à venir et les ressources nécessitant une revue de juridiction. KAKÈLAB ne transforme pas une source en décision automatique.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href="/fr/concevoir-un-essai" className="inline-flex items-center gap-2 rounded-xl bg-[#0d2b36] px-5 py-3 text-sm font-bold text-white hover:bg-[#164451]">
