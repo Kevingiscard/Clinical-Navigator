@@ -1,10 +1,10 @@
-# Clinical Navigator
+# KAKÈLAB
 
 [![CI](https://github.com/Kevingiscard/Clinical-Navigator/actions/workflows/ci.yml/badge.svg)](https://github.com/Kevingiscard/Clinical-Navigator/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Vercel](https://vercelbadge.vercel.app/api/Kevingiscard/Clinical-Navigator)](https://vercel.com/)
 
 **Version 4.2 — plateforme full-stack, static-only, bilingue et sans dépendance obligatoire à Manus.**
 
-**Clinical Navigator** est une application web française d’orientation opérationnelle pour les professionnels de la recherche clinique. Elle aide à structurer une situation, à repérer les acteurs et documents pertinents, et à rendre visibles les sources, le statut du contenu et les limites d’une réponse. Elle ne remplace jamais le protocole, les SOP, une prise en charge clinique, les responsables habilités ou les autorités compétentes.
+**KAKÈLAB** est une application web française d’orientation opérationnelle pour les professionnels de la recherche clinique. Elle aide à structurer une situation, à repérer les acteurs et documents pertinents, et à rendre visibles les sources, le statut du contenu et les limites d’une réponse. Elle ne remplace jamais le protocole, les SOP, une prise en charge clinique, les responsables habilités ou les autorités compétentes.
 
 ## Fonctionnalités principales
 
@@ -90,10 +90,10 @@ Publier `dist/public` sur GitHub Pages, Netlify, Vercel ou Cloudflare Pages. Voi
 
 Le projet inclut des workflows GitHub Actions pour le contrôle qualité, les tests, le build, la vérification du build (publication manuelle sur Tencent EdgeOne), Dependabot, la surveillance de disponibilité et la maintenance planifiée.
 
-Côté navigateur, Clinical Navigator peut récupérer automatiquement certains incidents réversibles (cache/service worker/erreur runtime) et repartir dans un état sûr.
+Côté navigateur, KAKÈLAB peut récupérer automatiquement certains incidents réversibles (cache/service worker/erreur runtime) et repartir dans un état sûr.
 
 Aucune solution logicielle sérieuse ne peut promettre une réparation arbitraire et autonome de tout bug ou une validation automatique de toute nouvelle exigence réglementaire. Les changements critiques restent soumis à revue humaine.
 
 ## Auteur
 
-Clinical Navigator est créé et développé par **Kevin HOUNSINOU**. Voir [`/fr/auteur`](https://kevingiscard.github.io/Clinical-Navigator/fr/auteur) pour le parcours, les domaines d'expertise, le dépôt source et le soutien au projet.
+KAKÈLAB est créé et développé par **Kevin HOUNSINOU**. Voir [`/fr/auteur`](https://kevingiscard.github.io/Clinical-Navigator/fr/auteur) pour le parcours, les domaines d'expertise, le dépôt source et le soutien au projet.
