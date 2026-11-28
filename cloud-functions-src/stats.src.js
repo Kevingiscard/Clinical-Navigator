@@ -1,7 +1,7 @@
 import { getStore } from '@edgeone/pages-blob';
 import { DOCS } from './docs-data.js';
 
-// Fonctions gratuites de Clinical Navigator : fichiers téléchargeables, scores de quiz anonymes,
+// Fonctions gratuites de KAKÈLAB : fichiers téléchargeables, scores de quiz anonymes,
 // "fiche utile", sauvegarde par code personnel, signalements modérés.
 // Aucune donnée nominative : ni IP, ni e-mail, ni identifiant de visiteur n'est enregistré.
 const ID = /^[a-z0-9][a-z0-9-]{0,80}$/;
@@ -74,7 +74,7 @@ export async function onRequest({ request }) {
       if (!md || md !== doc.md) { md = doc.md; try { if (store) await store.set(key, md); } catch { /* lecture seule : on sert quand même */ } }
       return new Response('\ufeff' + md, { status: 200, headers: {
         'Content-Type': 'text/markdown; charset=UTF-8',
-        'Content-Disposition': 'attachment; filename="clinical-navigator-' + id + '.md"',
+        'Content-Disposition': 'attachment; filename="kakelab-' + id + '.md"',
         'Cache-Control': 'public, max-age=3600', 'X-Content-Type-Options': 'nosniff' } });
     }
     if (request.method === 'GET' && action === 'docs') {
