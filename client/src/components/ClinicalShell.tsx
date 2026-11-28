@@ -78,8 +78,8 @@ export function ClinicalShell({ children }: { children: React.ReactNode }) {
           <Link href="/" className="group flex items-center gap-3 no-underline">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0d2b36] text-[#b7e0cf] shadow-sm"><Compass className="h-5 w-5" /></span>
             <span className="leading-none">
-              <span className="block text-[0.7rem] font-bold uppercase tracking-[0.18em] text-[#58716f]">Clinical</span>
-              <span className="mt-1 block font-serif text-xl font-bold tracking-tight text-[#0d2b36]">Navigator</span>
+              <span className="block text-[0.7rem] font-bold uppercase tracking-[0.18em] text-[#58716f]">Recherche clinique</span>
+              <span className="mt-1 block font-serif text-xl font-bold tracking-tight text-[#0d2b36]">KAKÈLAB</span>
             </span>
           </Link>
         </div>
