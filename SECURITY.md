@@ -12,4 +12,4 @@ Les signalements sont triés selon leur impact sur la confidentialité, l’int�
 
 ## Principes
 
-Clinical Navigator ne doit recevoir aucune donnée directement identifiante de patient. Les clés serveur restent dans les variables d’environnement du fournisseur d’exécution et ne doivent jamais être préfixées `VITE_`. Les contrôles automatisés de sécurité restent des contrôles de base et ne remplacent pas une revue spécialisée.
+KAKÈLAB ne doit recevoir aucune donnée directement identifiante de patient. Les clés serveur restent dans les variables d’environnement du fournisseur d’exécution et ne doivent jamais être préfixées `VITE_`. Les contrôles automatisés de sécurité restent des contrôles de base et ne remplacent pas une revue spécialisée.
