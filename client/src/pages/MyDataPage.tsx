@@ -36,7 +36,7 @@ export default function MyDataPage() {
       <section className="container max-w-3xl py-12">
         <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#365f56]">Vie privée</p>
         <h1 className="mt-3 font-serif text-4xl font-bold text-[#0d2b36]">Mes données</h1>
-        <p className="mt-4 text-lg leading-8 text-[#3f5a56]">Clinical Navigator n'a pas de compte. Ce qui est listé ci-dessous reste dans le stockage local de ce navigateur. Le site ne le reçoit pas, sauf si vous utilisez volontairement la sauvegarde par code personnel décrite dans la page Confidentialité.</p>
+        <p className="mt-4 text-lg leading-8 text-[#3f5a56]">KAKÈLAB n'a pas de compte. Ce qui est listé ci-dessous reste dans le stockage local de ce navigateur. Le site ne le reçoit pas, sauf si vous utilisez volontairement la sauvegarde par code personnel décrite dans la page Confidentialité.</p>
         <h2 className="mt-8 text-xl font-bold text-[#0d2b36]">Stocké sur cet appareil ({items.length})</h2>
         {items.length === 0 ? <p className="mt-3 text-[#3f5a56]">Rien n'est stocké pour le moment.</p> : (
           <ul className="mt-3 divide-y divide-[#dce9e4] rounded-xl border border-[#dce9e4] bg-white">
