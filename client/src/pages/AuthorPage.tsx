@@ -3,7 +3,7 @@ import portrait from "@/assets/author-portrait.webp";
 import "@/styles/author-portrait.css";
 const content = {
   "name": "Giscard Kevin HOUNSINOU",
-  "intro": "De la faculté de médecine de Jiamusi à la coordination d'un essai multicentrique à Bordeaux, en passant par Cotonou : le parcours de Giscard Kevin HOUNSINOU, médecin et auteur de Clinical Navigator.",
+  "intro": "De la faculté de médecine de Jiamusi à la coordination d'un essai multicentrique à Bordeaux, en passant par Cotonou : le parcours de Giscard Kevin HOUNSINOU, médecin et auteur de KAKÈLAB.",
   "alt": "Illustration : une boussole posée sur une carte stylisée de l'Afrique de l'Ouest, entourée d'une liste de contrôle, d'un stéthoscope, d'une loupe sur un dossier et d'un mortier.",
   "story": [
     "Tout commence à l'Université de Jiamusi, en Chine. Giscard Kevin HOUNSINOU y suit sa formation médicale : un bachelor de médecine et chirurgie en 2019, puis un master de médecine clinique, option oncologie, en 2022.",
@@ -55,7 +55,7 @@ const content = {
   ],
   "quote": "« Apporter les ressources de l'Europe en Afrique de l'Ouest. »",
   "project": [
-    "Clinical Navigator est un site gratuit qui rassemble, en un seul endroit, les outils, les formations et les ressources de la recherche clinique, adaptés au Bénin et à l'Afrique de l'Ouest. Il s'adresse à tous les niveaux et à tous les rôles, patients compris.",
+    "KAKÈLAB est un site gratuit qui rassemble, en un seul endroit, les outils, les formations et les ressources de la recherche clinique, adaptés au Bénin et à l'Afrique de l'Ouest. Il s'adresse à tous les niveaux et à tous les rôles, patients compris.",
     "Il est aussi l'auteur, seul, de Café Bénin, un site complet consacré au café, conçu et rédigé par ses soins."
   ],
   "quality": [
@@ -74,7 +74,7 @@ export default function AuthorPage() {
    <section><p className="pa-kicker">Le tournant</p><h2>La recherche clinique, du stage à la coordination</h2>{content.turn.map(p=><p key={p}>{p}</p>)}</section>
    <div className="pa-stats">{content.stats.map(([n,l])=><div className="pa-stat" key={n}><div className="pa-stat-num">{n}</div><div className="pa-stat-label">{l}</div></div>)}</div>
    <div className="pa-route">{content.route.map(([y,b])=><div className="pa-step" key={y}><span className="pa-step-year">{y}</span><span className="pa-step-body">{b}</span></div>)}</div>
-   <section><p className="pa-kicker">Le projet</p><h2>Clinical Navigator, la suite logique</h2><blockquote className="pa-quote"><p className="pa-quote-text">{content.quote}</p><p className="pa-quote-src">L'objectif du site, dans ses mots.</p></blockquote>{content.project.map(p=><p key={p}>{p}</p>)}</section>
+   <section><p className="pa-kicker">Le projet</p><h2>KAKÈLAB, la suite logique</h2><blockquote className="pa-quote"><p className="pa-quote-text">{content.quote}</p><p className="pa-quote-src">L'objectif du site, dans ses mots.</p></blockquote>{content.project.map(p=><p key={p}>{p}</p>)}</section>
    <section className="pa-reperes"><p className="pa-kicker">Ses repères</p><h2>Formation qualité et langues</h2><ul>{content.quality.map(p=><li key={p}>{p}</li>)}</ul></section>
    <section className="pa-contact"><p className="pa-kicker">Le contacter</p><h2>Échanger avec lui</h2><a href={content.linkedin} target="_blank" rel="noreferrer">Profil LinkedIn ↗</a></section>
   </div>
