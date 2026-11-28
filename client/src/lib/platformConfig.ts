@@ -38,7 +38,7 @@ export const useCases: UseCase[] = [
 export type FreeItem = { title: string; text: string };
 
 // Tout est gratuit.
-export const freePromise = "Clinical Navigator est entièrement gratuit.";
+export const freePromise = "KAKÈLAB est entièrement gratuit.";
 export const freeItems: FreeItem[] = [
   { title: "Tout le contenu public", text: "Campus, ateliers, modèles, ressources, repères Bénin et Afrique de l'Ouest." },
   { title: "Sans compte", text: "Rien à créer pour apprendre, s'exercer ou consulter les sources." },
@@ -50,7 +50,7 @@ export const freeItems: FreeItem[] = [
 export type Faq = { q: string; a: string };
 
 export const faq: Faq[] = [
-  { q: "Clinical Navigator donne-t-il un avis médical ou réglementaire ?", a: "Non. C'est un appui à la réflexion. Les décisions critiques demandent le protocole, les procédures de l'étude et une personne compétente." },
+  { q: "KAKÈLAB donne-t-il un avis médical ou réglementaire ?", a: "Non. C'est un appui à la réflexion. Les décisions critiques demandent le protocole, les procédures de l'étude et une personne compétente." },
   { q: "Faut-il créer un compte ?", a: "Pas aujourd'hui. Tout le contenu public fonctionne sans compte. Les comptes et les rôles sont en préparation et seront d'abord en démonstration avec des données fictives." },
   { q: "Puis-je saisir des données de patients ?", a: "Non, jamais. Le site refuse les données identifiantes. Aucun hébergement de données de santé n'est en place, et cela exigerait un hébergeur certifié." },
   { q: "Y a-t-il une intelligence artificielle ?", a: "Pas d'IA générative active. Le guide actuel rapproche des contenus du site et s'abstient quand la correspondance est faible. Un assistant avec références ne sera activé qu'après un test réel." },
