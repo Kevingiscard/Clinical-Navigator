@@ -126,8 +126,8 @@ export default function TrialDesignPage() {
   const update = (key: string, value: string) => { setForm(current => ({ ...current, [step.key]: { ...current[step.key], [key]: value } })); setSaved(false); };
   const saveLocal = () => { localStorage.setItem("clinical-navigator-design-draft", JSON.stringify(form)); setSaved(true); };
   const exportDesign = () => {
-    const payload = { product: "Clinical Navigator", exportedAt: new Date().toISOString(), status: healthState.status, health: healthState.score, design: form };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = "clinical-navigator-study-design.json"; a.click(); URL.revokeObjectURL(url);
+    const payload = { product: "KAKÈLAB", exportedAt: new Date().toISOString(), status: healthState.status, health: healthState.score, design: form };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = "kakelab-study-design.json"; a.click(); URL.revokeObjectURL(url);
   };
 
   return <ClinicalShell>
@@ -141,7 +141,7 @@ export default function TrialDesignPage() {
     </section>
 
     <section className="container py-8">
-      <Alert className="border-[#d9e7e2] bg-white"><ShieldCheck className="h-4 w-4 text-[#2d8273]" /><AlertTitle>Important</AlertTitle><AlertDescription>Ne saisissez aucune donnée permettant d’identifier directement un participant. Clinical Navigator aide à structurer et vérifier ; il ne constitue pas une approbation scientifique, éthique ou réglementaire.</AlertDescription></Alert>
+      <Alert className="border-[#d9e7e2] bg-white"><ShieldCheck className="h-4 w-4 text-[#2d8273]" /><AlertTitle>Important</AlertTitle><AlertDescription>Ne saisissez aucune donnée permettant d’identifier directement un participant. KAKÈLAB aide à structurer et vérifier ; il ne constitue pas une approbation scientifique, éthique ou réglementaire.</AlertDescription></Alert>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[270px_1fr_310px]">
         <aside className="rounded-2xl border border-[#dbe8e3] bg-white p-3 shadow-sm xl:sticky xl:top-24 xl:h-[calc(100vh-7rem)] xl:overflow-auto">
