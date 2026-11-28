@@ -7,7 +7,7 @@ import { ArrowRight, Map } from "lucide-react";
 const secondaryPages = [
   { href: "/fr/a-propos", label: "À propos", description: "Présentation générale du projet." },
   { href: "/fr/contact", label: "Contact", description: "Joindre l'équipe éditoriale, sans données patient." },
-  { href: "/fr/soutenir", label: "Soutenir le projet", description: "Comment soutenir Clinical Navigator." },
+  { href: "/fr/soutenir", label: "Soutenir le projet", description: "Comment soutenir KAKÈLAB." },
   { href: "/fr/confidentialite", label: "Confidentialité", description: "Ce qui reste sur votre appareil et pourquoi." },
   { href: "/fr/mes-donnees", label: "Mes données", description: "Voir et supprimer ce qui est conservé localement." },
   { href: "/fr/conditions", label: "Conditions d'utilisation", description: "Le cadre d'usage du site." },
@@ -26,7 +26,7 @@ export default function SiteMapPage() {
       <div className="container py-10">
         <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#365f56]">Orientation</p>
         <h1 className="mt-3 font-serif text-4xl font-bold text-[#0d2b36]">Plan du site</h1>
-        <p className="mt-3 max-w-3xl leading-7 text-[#526b67]">Toutes les pages de Clinical Navigator, regroupées par rubrique. Les sections qui nécessitent un serveur sont signalées : elles restent inactives sur cette instance.</p>
+        <p className="mt-3 max-w-3xl leading-7 text-[#526b67]">Toutes les pages de KAKÈLAB, regroupées par rubrique. Les sections qui nécessitent un serveur sont signalées : elles restent inactives sur cette instance.</p>
       </div>
     </section>
     <section className="container py-10">
