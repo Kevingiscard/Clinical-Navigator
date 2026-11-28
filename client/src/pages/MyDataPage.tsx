@@ -9,6 +9,7 @@ const LABELS: Array<{ test: RegExp; what: string }> = [
   { test: /^cn-module-checklist-/, what: "Cases cochées dans une checklist de module" },
   { test: /^clinical-navigator-design/, what: "Brouillon de l'atelier « Concevoir un essai »" },
   { test: /^cn_disclaimer_v1$/, what: "Avertissement médical déjà lu" },
+  { test: /^cn_static_notice_v1$/, what: "Bandeau d'information fermé" },
   { test: /^theme$/, what: "Thème d'affichage (clair ou sombre)" },
   { test: /^cn-actions-v1$/, what: "Actions saisies dans l'outil de suivi" },
   { test: /^clinical-navigator-/, what: "Réglage technique du site" },
