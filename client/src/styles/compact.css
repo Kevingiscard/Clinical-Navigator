@@ -1,0 +1,11 @@
+/* Pages plus courtes : espacements verticaux réduits et listes longues repliées ("Voir plus"). Aucun contenu supprimé. */
+main .py-20,main .py-24{padding-block:2.75rem}
+main .py-14,main .py-16{padding-block:2.25rem}
+main .py-10,main .py-12{padding-block:1.75rem}
+main .mt-14,main .mt-16{margin-top:2rem}
+main .mt-10,main .mt-12{margin-top:1.5rem}
+main .gap-10,main .gap-12{gap:1.5rem}
+[data-cn-fold]{display:none !important}
+.cn-fold-btn{display:inline-flex;align-items:center;gap:.4rem;margin:.75rem 0 0;padding:.5rem .9rem;border:1px solid #c3ccd8;border-radius:10px;background:#fff;color:#14243a;font-weight:600;font-size:.875rem;cursor:pointer}
+.cn-fold-btn:hover{background:#f1f5f9}
+.cn-fold-btn:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
