@@ -26,4 +26,4 @@ for (const ref of ['ich-e6r3-principles', 'ich-e6r3-consolidated', 'ich-e6r3-ann
 const shell = fs.readFileSync(path.join(root, 'client/src/components/ClinicalShell.tsx'), 'utf8');
 if (!shell.includes('Créé et développé par Kevin HOUNSINOU')) problems.push('Author attribution missing from site footer');
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
-console.log('Clinical Navigator self-check: OK');
+console.log('KAKÈLAB self-check: OK');
