@@ -43,7 +43,7 @@ export function IllustratedPrimer() {
   const [answer, setAnswer] = useState<number | null>(null);
   const lesson = lessons[active];
   return <section className="cn-primer" aria-labelledby="cn-primer-title">
-    <p className="cn-draft-label">Brouillon pédagogique v0.1 · Préparé le 21/11/2026 · Revue scientifique requise avant publication</p><div className="cn-section-heading"><div><p className="cn-eyebrow">Le carnet méthodologique</p><h2 id="cn-primer-title">Comprendre avant de concevoir.</h2></div><p>Trois repères illustrés, à explorer à votre rythme. Aucun calcul ni conseil individualisé.</p></div>
+    <p className="cn-draft-label">Version 0.1 · préparé le 21/11/2026 · pas encore relu par un comité scientifique</p><div className="cn-section-heading"><div><p className="cn-eyebrow">Le carnet méthodologique</p><h2 id="cn-primer-title">Comprendre avant de concevoir.</h2></div><p>Trois repères illustrés, à explorer à votre rythme. Aucun calcul ni conseil individualisé.</p></div>
     <div className="cn-lesson-picker" role="group" aria-label="Choisir un repère illustré">{lessons.map((item,i)=><button type="button" key={item.name} aria-pressed={active===i} aria-controls="cn-lesson-panel" onClick={()=>setActive(i)}><span>0{i+1}</span>{item.name}</button>)}</div>
     <div id="cn-lesson-panel" className="cn-lesson-panel" aria-live="polite">
       <div className="cn-lesson-visual"><TrialIllustration variant={lesson.variant} /><p>Illustration pédagogique originale, pas un résultat d'étude.</p></div>
