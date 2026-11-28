@@ -33,7 +33,7 @@ console.log(`prerender-home: injected ${markup.length} bytes of prerendered home
 // paint no longer waits for the lazy route chunk. Each route is checked for its h1
 // and for the absence of the loading fallback; a failing route keeps the empty root
 // (client-rendered, as before) instead of failing the build.
-const routes = ['/fr/formation', '/fr/campus', '/fr/explorer', '/fr/outils'];
+const routes = ['/fr/formation', '/fr/campus', '/fr/explorer', '/fr/outils', '/fr/outils-etendus'];
 for (const route of routes) {
   try {
     const html = await renderRoute(`${basePath}${route}`);
