@@ -143,7 +143,7 @@ export function ClinicalShell({ children }: { children: React.ReactNode }) {
     <footer className="mt-16 border-t border-[#dfe9e6] bg-[#edf4f1]">
       <div className="container py-12">
         <div className="max-w-xl">
-          <div className="flex items-center gap-2 font-serif text-xl font-bold text-[#0d2b36]"><Compass className="h-5 w-5 text-[#287c71]" />Clinical Navigator</div>
+          <div className="flex items-center gap-2 font-serif text-xl font-bold text-[#0d2b36]"><Compass className="h-5 w-5 text-[#287c71]" />KAKÈLAB</div>
           <p className="mt-3 text-sm leading-6 text-[#526b68]">Un outil d’orientation opérationnelle et documentaire pour la recherche clinique. Il ne remplace ni le protocole, ni les SOP, ni les responsables compétents.</p>
         </div>
         <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
@@ -169,7 +169,7 @@ export function ClinicalShell({ children }: { children: React.ReactNode }) {
           <div><ContactBlock compact /></div>
         </div>
       </div>
-      <div className="border-t border-[#d8e5df] py-4 text-center text-xs text-[#365f56]">Clinical Navigator · Créé et développé par Kevin HOUNSINOU · Contenu versionné · Ne saisissez aucune donnée permettant d’identifier directement un participant.</div>
+      <div className="border-t border-[#d8e5df] py-4 text-center text-xs text-[#365f56]">KAKÈLAB · Créé et développé par Kevin HOUNSINOU · Contenu versionné · Ne saisissez aucune donnée permettant d’identifier directement un participant.</div>
     </footer>
   </div>;
 }
