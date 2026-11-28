@@ -1,2 +1,2 @@
-Clinical Navigator — static public assets.
+KAKÈLAB — static public assets.
 Generated/deployed outside Manus.
