@@ -26,6 +26,7 @@ export const navGroups: NavGroup[] = [
       { href: "/fr/probleme", labelKey: "problem", description: "Être orienté pas à pas à partir d'une situation décrite simplement." },
       { href: "/fr/concevoir-un-essai", labelKey: "design", description: "Atelier guidé : question, design, effectif, calendrier, protocole." },
       { href: "/fr/concevoir-un-essai/outils", labelKey: "tools", description: "Laboratoire de planification ; calculs indicatifs à faire valider." },
+      { href: "/fr/outils-etendus", labelKey: "toolsExt", description: "Dix outils gratuits : effectifs, randomisation, CONSORT, budget, délais de déclaration." },
       { href: "/fr/auditer-un-essai", labelKey: "audit", description: "Revue de cohérence d'un projet enregistré.", inactive: true },
     ],
   },
