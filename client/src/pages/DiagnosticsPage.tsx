@@ -14,12 +14,12 @@ export default function DiagnosticsPage() {
   useEffect(() => { fetch(import.meta.env.BASE_URL + 'diagnostics/latest.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject(new Error('Diagnostics unavailable'))).then(setData).catch(() => setData({ status: { overall: 'UNKNOWN' }, errors: ['Rapport diagnostique indisponible depuis l’hébergement statique.'], warnings: [] })); }, []);
   const json = useMemo(() => JSON.stringify(data ?? {}, null, 2), [data]);
   const copy = async () => { try { await navigator.clipboard.writeText(json); } catch {} };
-  const download = () => { const blob = new Blob([json], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'clinical-navigator-diagnostics.json'; a.click(); URL.revokeObjectURL(a.href); };
+  const download = () => { const blob = new Blob([json], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'kakelab-diagnostics.json'; a.click(); URL.revokeObjectURL(a.href); };
   const status = data?.status?.overall ?? 'UNKNOWN';
   return <ClinicalShell>
     <main className="container max-w-6xl py-10">
       <div className="flex flex-wrap items-center justify-between gap-5">
-        <div><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#365f56]">System Diagnostics</p><h1 className="mt-2 font-serif text-4xl font-bold text-[#0d2b36]">État réel de Clinical Navigator</h1><p className="mt-3 max-w-3xl text-[#526b67]">Rapport statique généré à partir du code et des contrôles du dépôt. Un statut UNKNOWN signifie que le test n’a pas été exécuté ou ne peut pas être vérifié ici.</p></div>
+        <div><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#365f56]">System Diagnostics</p><h1 className="mt-2 font-serif text-4xl font-bold text-[#0d2b36]">État réel de KAKÈLAB</h1><p className="mt-3 max-w-3xl text-[#526b67]">Rapport statique généré à partir du code et des contrôles du dépôt. Un statut UNKNOWN signifie que le test n’a pas été exécuté ou ne peut pas être vérifié ici.</p></div>
         <Badge className={`${badgeClass(status)} px-4 py-2 text-sm`}><span className="mr-2"><Icon value={status}/></span>{status}</Badge>
       </div>
       <div className="mt-8 grid gap-5 md:grid-cols-3">
