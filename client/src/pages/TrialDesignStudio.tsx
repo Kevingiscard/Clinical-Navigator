@@ -182,7 +182,7 @@ export default function TrialDesignStudio() {
   }, [study, completeness]);
 
   const exportDesign = () => {
-    const payload = { application: "Clinical Navigator", version: "4.0", exportedAt: new Date().toISOString(), study, completeness, challenge };
+    const payload = { application: "KAKÈLAB", version: "4.0", exportedAt: new Date().toISOString(), study, completeness, challenge };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = `${(study.title || "clinical-trial-design").toLowerCase().replace(/[^a-z0-9]+/g, "-")}.json`; a.click(); URL.revokeObjectURL(url);
   };
