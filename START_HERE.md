@@ -1,6 +1,6 @@
-# Clinical Navigator — site complet
+# KAKÈLAB — site complet
 
-Cette archive contient la version du projet Clinical Navigator extraite du checkpoint du 15 août 2026.
+Cette archive contient la version du projet KAKÈLAB extraite du checkpoint du 15 août 2026.
 
 ## Lancer localement
 
