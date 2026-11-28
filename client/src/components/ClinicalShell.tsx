@@ -13,7 +13,7 @@ function GroupPanel({ group, align, onNavigate }: { group: NavGroup; align: "lef
   return (
     <div id={`nav-panel-${group.id}`} className={`absolute top-full z-50 mt-1 w-[21rem] rounded-2xl border border-[#d7e4de] bg-white p-2 shadow-xl shadow-[#0d2b36]/10 ${align === "right" ? "right-0" : "left-0"}`}>
       <p className="px-3 pb-1.5 pt-2 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#6a8580]">{group.tagline}</p>
-      {group.items.map(item => {
+      {group.items.filter(item => !item.inactive).map(item => {
         const active = normalizePath(location) === item.href;
         return (
           <Link key={item.href} href={item.href} onClick={onNavigate} aria-current={active ? "page" : undefined} className={`block rounded-xl px-3 py-2.5 no-underline transition-colors ${active ? "bg-[#e7f3ed]" : "hover:bg-[#f0f6f3]"}`}>
@@ -114,7 +114,7 @@ export function ClinicalShell({ children }: { children: React.ReactNode }) {
             <div key={group.id}>
               <p className="px-3 pb-1 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#6a8580]">{t(group.labelKey)}</p>
               <div className="grid gap-0.5">
-                {group.items.map(item => (
+                {group.items.filter(item => !item.inactive).map(item => (
                   <Link onClick={() => setOpen(false)} key={item.href} href={item.href} className={`flex items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-sm font-semibold ${current === item.href ? "bg-[#e7f3ed] text-[#0d5b52]" : "text-[#29454a] hover:bg-[#e7f3ed]"}`}>
                     {t(item.labelKey)}
                     {item.inactive ? <span className="rounded-md bg-[#f3ecd9] px-1.5 py-0.5 text-[0.6rem] font-bold uppercase tracking-wide text-[#7a6527]">Inactif ici</span> : null}
@@ -151,7 +151,7 @@ export function ClinicalShell({ children }: { children: React.ReactNode }) {
             <div key={group.id}>
               <p className="mb-3 text-xs font-bold uppercase tracking-[0.15em] text-[#4f716c]">{t(group.labelKey)}</p>
               <div className="grid gap-2 text-sm">
-                {group.items.map(item => <Link key={item.href} href={item.href} className="text-[#355a57] hover:text-[#0d2b36]">{t(item.labelKey)}</Link>)}
+                {group.items.filter(item => !item.inactive).map(item => <Link key={item.href} href={item.href} className="text-[#355a57] hover:text-[#0d2b36]">{t(item.labelKey)}</Link>)}
               </div>
             </div>
           ))}
