@@ -19,7 +19,7 @@ function Shell({ eyebrow, title, intro, children }: { eyebrow: string; title: st
 function Badge({ status }: { status: FeatureStatus }) { return <span className={`pf-badge pf-badge-${status}`}>{statusLabels[status]}</span>; }
 
 export function PlatformPage() {
-  return <Shell eyebrow="La plateforme" title="Ce que Clinical Navigator fait, et ce qui arrive." intro="Chaque fonction porte son état réel : disponible, démonstration ou prévu. Rien n'est présenté comme actif s'il ne l'est pas.">
+  return <Shell eyebrow="La plateforme" title="Ce que KAKÈLAB fait, et ce qui arrive." intro="Chaque fonction porte son état réel : disponible, démonstration ou prévu. Rien n'est présenté comme actif s'il ne l'est pas.">
     <section className="container pf-section" aria-labelledby="pf-feat"><h2 id="pf-feat">Fonctionnalités</h2>
       <div className="pf-grid">{features.map(f => <article key={f.id} className="pf-card"><Badge status={f.status} /><h3>{f.title}</h3><p>{f.text}</p>{f.href ? <Link className="pf-link" href={f.href}>Ouvrir <ArrowRight size={15} aria-hidden="true" /></Link> : <span className="pf-soon">Pas encore ouvert</span>}</article>)}</div>
     </section>
