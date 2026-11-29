@@ -1,3 +1,4 @@
+import { saveFile } from "@/lib/saveFile";
 import { ArrowLeft, ArrowRight, Bot, CheckCircle2, ChevronRight, CircleHelp, Download, Filter, RotateCcw, Search, ShieldCheck } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link, useRoute } from "wouter";
@@ -85,7 +86,7 @@ export default function ModuleHubPageEn() {
   }, [aiQuery, sourceResources]);
   const updateCheck = (id: string, value: boolean) => { const next = { ...checked, [id]: value }; setChecked(next); localStorage.setItem(`cn-module-checklist-${module.id}`, JSON.stringify(next)); };
   const reset = () => { setQuery(""); setType(ALL); setLevel(ALL); setAudience(ALL); setJurisdiction(ALL); };
-  const exportChecklist = () => { const payload = { application: "KAKÈLAB", module: module.id, exportedAt: new Date().toISOString(), checklist: checklistResources.map(resource => ({ id: resource.id, title: resource.title, completed: Boolean(checked[resource.id]) })) }; const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" })); const anchor = document.createElement("a"); anchor.href = url; anchor.download = `${module.slug}-checklist.json`; anchor.click(); URL.revokeObjectURL(url); };
+  const exportChecklist = () => { const payload = { application: "KAKÈLAB", module: module.id, exportedAt: new Date().toISOString(), checklist: checklistResources.map(resource => ({ id: resource.id, title: resource.title, completed: Boolean(checked[resource.id]) })) }; saveFile(`${module.slug}-checklist.json`, JSON.stringify(payload, null, 2)); };
   const runAi = () => setAiAnswer(answerOffline(aiQuery || `resources ${module.title}`, "en"));
 
   return <EnShell current="modules" frHref={`/fr/modules/${module.slug}`}>
