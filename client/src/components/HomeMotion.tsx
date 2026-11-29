@@ -89,7 +89,6 @@ export function StudioJourney({ lang }: { lang: "fr" | "en" }) {
     <div className="cn-section-heading"><div><p className="cn-eyebrow">{fr ? "Le parcours de l'atelier" : "The workshop path"}</p><h2 id="cn-journey-title">{fr ? "Concevoir un essai en 13 étapes." : "Design a trial in 13 steps."}</h2></div><p>{fr ? "De la question scientifique à l'audit de cohérence. Chaque étape garde un brouillon local, sans donnée patient." : "From the scientific question to the consistency audit. Each step keeps a local draft, with no patient data."}</p></div>
     <ol className="cn-journey-list" data-cn-nofold="1" tabIndex={0} aria-label={fr ? "Les 13 étapes de l'atelier, défilement horizontal possible" : "The 13 workshop steps, horizontally scrollable"}>{steps.map((s, i) => <li key={s[0]} style={{ ["--i" as string]: i }}><span className="cn-journey-n">{i + 1}</span><span className="cn-journey-t"><strong>{s[1]}</strong><small>{s[2]}</small></span></li>)}</ol>
     <p className="cn-journey-cta"><Link className="cn-action-primary" href={href}>{fr ? "Ouvrir l'atelier" : "Open the workshop"} <ArrowRight size={18} aria-hidden="true" /></Link></p>
-    <p className="cn-journey-cta"><Link className="cn-action-primary" href={href}>{fr ? "Ouvrir l'atelier" : "Open the workshop"} <ArrowRight size={18} aria-hidden="true" /></Link></p>
   </section>;
 }
 
