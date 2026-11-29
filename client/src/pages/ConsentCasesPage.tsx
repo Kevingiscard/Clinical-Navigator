@@ -137,7 +137,7 @@ export default function ConsentCasesPage() {
           </article>
         ))}
       </div>
-      <p className="mt-6 text-xs [overflow-wrap:anywhere] leading-5 text-[#718682]">Sources datées du 21/11/2026 : loi n° 2010-40, art. 20 à 32 et 43 et suivants (https://sgg.gouv.bj/doc/loi-2010-40/download) ; lignes directrices ABMed EC-LD-0001 v1, §1.2.2 et §1.9.1 (https://abmed.bj/lirePDF/c8e5bd19-8591-4079-bcb7-c4485be766db) ; loi n° 2017-20 modifiée par la loi n° 2020-35 et guide APDP (https://apiprod.apdp.bj/storage/981ba962bcdcc7a77b21b05e784b69e1/GUIDE-DE-MISE-EN-CONFORMITE_Pt_YD_revu.pdf) ; corpus J'aime Ma Langue (https://huggingface.co/datasets/JaimeMaLangue/JML-fon-speech-v1). Détail et citations complètes dans docs/consentement-cas-de-figure.md. Voir aussi la page <Link className="underline" href="/fr/consentement-audio">Explication audio du consentement</Link>.</p>
+      <p className="mt-6 text-xs [overflow-wrap:anywhere] leading-5 text-[#566a66]">Sources datées du 21/11/2026 : loi n° 2010-40, art. 20 à 32 et 43 et suivants (https://sgg.gouv.bj/doc/loi-2010-40/download) ; lignes directrices ABMed EC-LD-0001 v1, §1.2.2 et §1.9.1 (https://abmed.bj/lirePDF/c8e5bd19-8591-4079-bcb7-c4485be766db) ; loi n° 2017-20 modifiée par la loi n° 2020-35 et guide APDP (https://apiprod.apdp.bj/storage/981ba962bcdcc7a77b21b05e784b69e1/GUIDE-DE-MISE-EN-CONFORMITE_Pt_YD_revu.pdf) ; corpus J'aime Ma Langue (https://huggingface.co/datasets/JaimeMaLangue/JML-fon-speech-v1). Détail et citations complètes dans docs/consentement-cas-de-figure.md. Voir aussi la page <Link className="underline" href="/fr/consentement-audio">Explication audio du consentement</Link>.</p>
     </section>
   </ClinicalShell>;
 }
