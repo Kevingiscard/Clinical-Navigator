@@ -1,8 +1,8 @@
-# Clinical Navigator 3.0 — matrice initiale de couverture
+# KAKÈLAB 3.0 — matrice initiale de couverture
 
 ## Objet et règle de sûreté
 
-Cette matrice rapproche la spécification fournie de l’état constaté du projet. Clinical Navigator est un outil de préparation, de structuration et d’orientation. Il ne prend pas de décision clinique, scientifique, statistique ou réglementaire au nom d’un professionnel qualifié. Aucune donnée de santé individuelle, aucun document source et aucun identifiant de participant ne doivent être saisis dans le produit.
+Cette matrice rapproche la spécification fournie de l’état constaté du projet. KAKÈLAB est un outil de préparation, de structuration et d’orientation. Il ne prend pas de décision clinique, scientifique, statistique ou réglementaire au nom d’un professionnel qualifié. Aucune donnée de santé individuelle, aucun document source et aucun identifiant de participant ne doivent être saisis dans le produit.
 
 | Domaine de la spécification | État constaté | Décision d’exécution |
 | --- | --- | --- |
