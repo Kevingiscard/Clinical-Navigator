@@ -1,0 +1,23 @@
+/* Typographie sobre, KAKÈLAB. Chargée APRÈS les autres CSS. Les familles de police et les couleurs ne changent pas.
+   6 tailles fixes pour les titres et les textes de cartes ; les autres tailles du site restent telles quelles. */
+:root{
+  --t-xs:13px; --t-sm:15px; --t-md:17px; --t-lg:22px; --t-xl:clamp(26px,3.6vw,34px); --t-2xl:clamp(32px,5.2vw,52px);
+  --w-text:400; --w-title:500;
+}
+body{line-height:1.6}
+main :is(p,li){line-height:1.6;text-wrap:pretty}
+main :is(p,li):not([class*="font-bold"]):not([class*="font-semibold"]):not([class*="uppercase"]):not([class*="tracking"]){font-weight:var(--w-text)}
+/* titres : poids léger, sans italique, équilibrés, jamais coupés au milieu d'un mot */
+:is(h1,h2,h3,h4):not([class*="uppercase"]):not([class*="tracking"]){font-weight:var(--w-title)!important;font-style:normal!important;text-wrap:balance;overflow-wrap:break-word}
+:is(h1,h2,h3,h4) :is(em,i,cite){font-style:normal!important}
+:is(h1,h2):not([class*="uppercase"]):not([class*="tracking"]){letter-spacing:-.02em!important;line-height:1.1!important}
+:is(h3,h4):not([class*="uppercase"]):not([class*="tracking"]){letter-spacing:-.01em;line-height:1.2}
+/* niveaux : grand titre de page > titre de section > titre de carte */
+main h1{font-size:var(--t-2xl)}
+.cn-editorial h2{font-size:var(--t-xl)}
+.cn-editorial :is(.cn-path-card,.cn-module-card,.cn-trust-notes) h3{font-size:var(--t-lg);min-height:0}
+/* texte des cartes et des boutons : 1 px de moins que le texte autour */
+main :is([class*="rounded-2xl"][class*="border"],.pf-card) p:not([class*="text-"]){font-size:calc(1rem - 1px)}
+main :is([class*="rounded-2xl"][class*="border"],.pf-card) .text-sm,main :is(button,a)[class*="text-sm"]{font-size:calc(.875rem - 1px)}
+/* plus d'air entre les sections */
+main>section+section,main>div>section+section{margin-top:clamp(24px,4vw,48px)}
