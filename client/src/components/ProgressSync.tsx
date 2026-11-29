@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createCode, forgetProgress, loadProgress, saveProgress } from "@/lib/blobApi";
 
 // Clés de progression envoyées (mêmes règles que le serveur) : jamais le thème, la langue ni le code lui-même.
-const SYNC_KEY = /^(cn_(visits|campus_progress)_v1|cn-module-checklist-[a-z0-9-]{1,60}|clinical-navigator-design(-draft)?)$/;
+const SYNC_KEY = /^(cn_(visits|campus_progress)_v1|cn-module-checklist-[a-z0-9-]{1,60}|(clinical-navigator|kakelab)-design(-draft|-en)?)$/;
 const CODE = /^[a-hj-km-np-z2-9]{16}$/;
 
 function collect(): Record<string, string> {
