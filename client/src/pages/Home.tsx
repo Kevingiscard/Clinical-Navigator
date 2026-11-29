@@ -50,7 +50,6 @@ function SiteOverviewSection() {
         {navGroups.map(group => <details key={group.id} className="cn-map-col">
           <summary><span><span className="cn-map-col-title">{t(group.labelKey)}</span><span className="cn-map-col-tagline">{group.tagline}</span></span><span className="cn-fold-plus" aria-hidden="true">+</span></summary>
           <ul>{group.items.filter(item => !item.inactive).map(item => <li key={item.href}><Link href={item.href}>{t(item.labelKey)}{item.inactive ? <span className="cn-map-inactive">inactif ici</span> : null}</Link></li>)}</ul>
-          <ul>{group.items.filter(item => !item.inactive).map(item => <li key={item.href}><Link href={item.href}>{t(item.labelKey)}{item.inactive ? <span className="cn-map-inactive">inactif ici</span> : null}</Link></li>)}</ul>
         </details>)}
       </div>
       <p className="cn-map-counts">{modules.length} modules · {scenarios.length} scénarios · {navGroups.reduce((total, group) => total + group.items.length, 0)} pages de rubrique, sans compter les guides, modèles et outils.</p>
