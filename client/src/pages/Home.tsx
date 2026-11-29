@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { ArrowRight, BookOpenCheck, CheckCircle2, ClipboardCheck, Compass, GraduationCap, Search, ShieldCheck, Wrench } from "lucide-react";
 import { Link } from "wouter";
-import { HomeShowcase, ReadingProgress, StudioJourney, useScrollReveal } from "@/components/HomeMotion";
+import { Collapsible, HomeShowcase, ReadingProgress, StudioJourney, useScrollReveal } from "@/components/HomeMotion";
 import "@/styles/editorial.css";
 
 const paths = [
@@ -47,11 +47,11 @@ function SiteOverviewSection() {
     <div className="container">
       <div className="cn-section-heading cn-section-heading-light"><div><p className="cn-eyebrow">Se repérer</p><h2 id="cn-map-title">Tout le site, en quatre rubriques.</h2></div><Link className="cn-action-text cn-action-text-light" href="/fr/plan-du-site">Plan du site détaillé <ArrowRight size={17} aria-hidden="true"/></Link></div>
       <div className="cn-map-grid">
-        {navGroups.map(group => <div key={group.id} className="cn-map-col">
-          <p className="cn-map-col-title">{t(group.labelKey)}</p>
-          <p className="cn-map-col-tagline">{group.tagline}</p>
+        {navGroups.map(group => <details key={group.id} className="cn-map-col">
+          <summary><span><span className="cn-map-col-title">{t(group.labelKey)}</span><span className="cn-map-col-tagline">{group.tagline}</span></span><span className="cn-fold-plus" aria-hidden="true">+</span></summary>
           <ul>{group.items.filter(item => !item.inactive).map(item => <li key={item.href}><Link href={item.href}>{t(item.labelKey)}{item.inactive ? <span className="cn-map-inactive">inactif ici</span> : null}</Link></li>)}</ul>
-        </div>)}
+          <ul>{group.items.filter(item => !item.inactive).map(item => <li key={item.href}><Link href={item.href}>{t(item.labelKey)}{item.inactive ? <span className="cn-map-inactive">inactif ici</span> : null}</Link></li>)}</ul>
+        </details>)}
       </div>
       <p className="cn-map-counts">{modules.length} modules · {scenarios.length} scénarios · {navGroups.reduce((total, group) => total + group.items.length, 0)} pages de rubrique, sans compter les guides, modèles et outils.</p>
     </div>
@@ -70,7 +70,7 @@ export default function Home() {
       <div className="cn-scope-strip"><div className="container"><ShieldCheck size={21}/><p><strong>Un appui à la réflexion, pas une validation.</strong> Ni conseil médical individuel, ni autorisation réglementaire. Les décisions critiques demandent une revue compétente.</p><Link href="/fr/limites">Lire les limites ↗</Link></div></div>
       <HomeShowcase lang="fr" stats={[{ value: modules.length, label: "modules" },{ value: scenarios.length, label: "scénarios" },{ value: 13, label: "étapes dans l'atelier" }]}/>
       <OrientationSection/>
-      <div className="container"><IllustratedPrimer/></div>
+      <Collapsible id="cn-primer-block" targetId="cn-primer-title" eyebrow="Le carnet méthodologique" title="Leçons, glossaire et auto-test" hint="Quatre leçons illustrées, termes clés et une question de compréhension. Cliquez pour déplier."><IllustratedPrimer/></Collapsible>
       <section className="container cn-library" aria-labelledby="cn-library-title"><div className="cn-section-heading"><div><p className="cn-eyebrow">La bibliothèque de travail</p><h2 id="cn-library-title">Les briques du quotidien.</h2></div><Link className="cn-action-text" href="/fr/modules">Tous les modules <ArrowRight size={17}/></Link></div><p className="cn-module-legend" style={{fontSize:".88rem",color:"#49556d",margin:"0 0 14px"}}>Vérifié : contrôlé à la source à la date indiquée. À vérifier : pas encore contrôlé, à lire avec prudence.</p><div className="cn-module-grid">{modules.slice(0,6).map((m,i)=><Link href={`/fr/modules/${m.id}`} key={m.id} className="cn-module-card"><div className="cn-module-top"><span>0{i+1}</span><span>{({VERIFIED:"Vérifié",NEEDS_REVIEW:"À vérifier",DRAFT:"Brouillon",OUTDATED:"À actualiser"} as Record<string,string>)[m.status] ?? m.status}</span></div><h3>{m.title}</h3><p>{m.summary}</p><div className="cn-topic-list">{m.topics.slice(0,3).map(t=><span key={t}>{t}</span>)}</div><ArrowRight className="cn-module-arrow" size={18}/></Link>)}</div></section>
       <section className="container cn-paths" aria-labelledby="cn-platform-title"><div className="cn-section-heading"><div><p className="cn-eyebrow">La plateforme</p><h2 id="cn-platform-title">Ce qui marche aujourd'hui, ce qui arrive.</h2></div><p>Chaque fonction affiche son état réel. Sans compte, sans donnée patient.</p></div><div className="cn-path-grid">{[{n:"01",t:"Fonctionnalités et cas d'usage",x:"Par rôle : investigateur, ARC, chef de projet, formateur.",h:"/fr/plateforme"},{n:"02",t:"Gratuit",x:"Tout est gratuit, sans compte.",h:"/fr/gratuit"},{n:"03",t:"Questions fréquentes",x:"Limites, données, IA : des réponses courtes.",h:"/fr/faq"},{n:"04",t:"Contact",x:"Signaler une erreur ou demander un contenu.",h:"/fr/contact"}].map(c=><Link key={c.n} href={c.h} className="cn-path-card"><div className="cn-path-top"><span>{c.n}</span></div><h3>{c.t}</h3><p>{c.x}</p><span className="cn-card-action">Voir<ArrowRight size={17}/></span></Link>)}</div></section>
       <StudioJourney lang="fr"/>
