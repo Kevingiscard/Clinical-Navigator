@@ -23,7 +23,6 @@ function setLink(rel: string, attrs: Record<string, string>) {
 
 export function useEnglishMeta(key: string, title: string, description: string, paths?: { en: string; fr: string }) {
   useEffect(() => {
-  useEffect(() => {
     const route = paths ?? enRoutes[key];
     const enUrl = `${ORIGIN}${route.en === "/en" ? "/en/" : `${route.en}/`}`;
     const frUrl = `${ORIGIN}${route.fr === "/" ? "/" : `${route.fr}/`}`;
