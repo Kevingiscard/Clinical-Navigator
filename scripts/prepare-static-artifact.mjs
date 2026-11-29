@@ -16,6 +16,6 @@ routes.add("/fr/modules/outils");
 routes.add("/en/modules/sources");
 routes.add("/en/modules/outils");
 const templatesFile = readFileSync(join(root, "shared", "templates.ts"), "utf8");
-for (const match of templatesFile.matchAll(/^  \{\n    id: "([^"]+)"/gm)) routes.add(`/fr/modeles/${match[1]}`);
+for (const match of templatesFile.matchAll(/^  \{\n    id: "([^"]+)"/gm)) { routes.add(`/fr/modeles/${match[1]}`); routes.add(`/en/templates/${match[1]}`); }
 for (const route of [...routes].sort()) { const directory = join(output, route.replace(/^\//, "")); mkdirSync(directory, { recursive: true }); copyFileSync(index, join(directory, "index.html")); }
 console.log(`Prepared static artifact: 404.html + ${routes.size} route copies.`);
