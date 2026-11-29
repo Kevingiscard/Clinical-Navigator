@@ -1,8 +1,8 @@
-# Clinical Navigator 4.0 — état final de livraison
+# KAKÈLAB 4.0 — état final de livraison
 
 ## Produit
 
-Clinical Navigator est une plateforme française de navigation opérationnelle et de conception méthodologique d'essais cliniques.
+KAKÈLAB est une plateforme française de navigation opérationnelle et de conception méthodologique d'essais cliniques.
 
 ## Cœur livré
 
