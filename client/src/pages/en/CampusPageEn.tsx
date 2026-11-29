@@ -216,6 +216,7 @@ export default function CampusPageEn() {
           <div className="mt-5 flex flex-wrap gap-4">
             <Link href="/fr/probleme" className="inline-flex items-center gap-2 text-sm font-bold text-[#1c7566] hover:text-[#0d2b36]"><BookOpenCheck className="h-4 w-4" aria-hidden="true" />Describe my situation (in French)</Link>
             <Link href="/en/glossary" className="inline-flex items-center gap-2 text-sm font-bold text-[#1c7566] hover:text-[#0d2b36]">Glossary<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+            <Link href="/en/trial-standards" className="inline-flex items-center gap-2 text-sm font-bold text-[#1c7566] hover:text-[#0d2b36]">Trial standards<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             <Link href="/en/roles" className="inline-flex items-center gap-2 text-sm font-bold text-[#1c7566] hover:text-[#0d2b36]">Paths by role<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             <Link href="/fr/plan-du-site" className="inline-flex items-center gap-2 text-sm font-bold text-[#1c7566] hover:text-[#0d2b36]">See the site map (in French)<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
           </div>
