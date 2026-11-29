@@ -27,7 +27,7 @@ const wings = [
     icon: Hammer,
     title: "Build",
     text: "Put a project together step by step: question, design, documents and checks, in the guided workshop.",
-    href: "/fr/concevoir-un-essai",
+    href: "/en/trial-design",
     action: "Enter the workshop",
   },
 ];
@@ -38,7 +38,7 @@ const guidedCase = [
     title: "Clarify the question",
     does: "The workshop helps move from 'patients do not come back' to a structured question: population, intervention, comparison, outcome.",
     doesNot: "It judges neither the scientific relevance nor the real feasibility on the ground.",
-    href: "/fr/concevoir-un-essai",
+    href: "/en/trial-design",
     action: "Open the workshop",
   },
   {
@@ -66,7 +66,7 @@ const guidedCase = [
     title: "Have it reviewed before any submission",
     does: "The file assembled in the workshop gives a competent reviewer a clear basis: question, design, documents, sources.",
     doesNot: "No online review is equivalent to validation by a committee or an authorised authority.",
-    href: "/fr/concevoir-un-essai",
+    href: "/en/trial-design",
     action: "Assemble my file",
   },
 ];
@@ -74,11 +74,11 @@ const guidedCase = [
 const pathSteps = [
   { id: "bases", title: "Lay the foundations", text: "Core concepts: phases, roles, participant safety.", href: "/en/training", action: "Training · Beginner level" },
   { id: "reflexes", title: "Check your reflexes", text: "Starting quiz, role-play, a different second quiz, explained review.", href: "/en/practice-quiz", action: "Test yourself" },
-  { id: "question", title: "Define your question", text: "Turn an idea into a structured question, with objectives and outcome measures.", href: "/fr/concevoir-un-essai", action: "Design workshop" },
+  { id: "question", title: "Define your question", text: "Turn an idea into a structured question, with objectives and outcome measures.", href: "/en/trial-design", action: "Design workshop" },
   { id: "cas", title: "Explore the scenarios", text: "See how concrete situations are handled: visits, consent, deviations, safety.", href: "/fr/explorer", action: "Explore the scenarios" },
   { id: "cadre", title: "Place the Benin & regional framework", text: "Authorities, ethics, consent: identify the structures and what remains to be confirmed in the texts.", href: "/fr/afrique-ouest", action: "Benin & West Africa" },
   { id: "documents", title: "Prepare the documents", text: "Ready-to-adapt templates: letters, grids and outlines, with a filled-in example.", href: "/fr/modeles", action: "Document templates" },
-  { id: "revue", title: "Have it checked by competent people", text: "Assemble what a reviewer expects: a project structured in the workshop, prepared documents, cited sources and precise questions. The online audit prepares this review without replacing it; it is inactive on this instance.", href: "/fr/concevoir-un-essai", action: "Review my project in the workshop" },
+  { id: "revue", title: "Have it checked by competent people", text: "Assemble what a reviewer expects: a project structured in the workshop, prepared documents, cited sources and precise questions. The online audit prepares this review without replacing it; it is inactive on this instance.", href: "/en/trial-design", action: "Review my project in the workshop" },
 ];
 
 function loadProgress(): string[] {
