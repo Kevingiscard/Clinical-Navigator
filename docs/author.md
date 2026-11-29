@@ -4,7 +4,7 @@
 
 Clinical Research Coordinator · ingénierie IA · développement full-stack.
 
-Clinical Navigator est un projet conçu à l'intersection de la recherche clinique, de la méthodologie, de la qualité, de la réglementation, de la donnée et du développement logiciel.
+KAKÈLAB est un projet conçu à l'intersection de la recherche clinique, de la méthodologie, de la qualité, de la réglementation, de la donnée et du développement logiciel.
 
 ### Parcours présenté par le projet
 
@@ -27,4 +27,4 @@ Clinical Navigator est un projet conçu à l'intersection de la recherche cliniq
 - Scrum Master ;
 - ICH E6(R3) / Good Clinical Practice.
 
-Le site ne doit jamais transformer ce parcours en titre réglementaire, qualification de biostatisticien ou certification de Clinical Navigator.
+Le site ne doit jamais transformer ce parcours en titre réglementaire, qualification de biostatisticien ou certification de KAKÈLAB.
