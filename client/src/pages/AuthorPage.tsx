@@ -25,10 +25,6 @@ const content = {
     [
       "3",
       "pays engagés dans GERONTE-FRONE : France, Irlande, Pays-Bas"
-    ],
-    [
-      "HSK 4",
-      "niveau officiel de mandarin"
     ]
   ],
   "route": [
@@ -61,8 +57,7 @@ const content = {
   "quality": [
     "Formation d'attaché de recherche clinique, Sup Santé (2023).",
     "Certificats FORMATIS : bonnes pratiques cliniques (BPC/GCP), règlement européen 536/2014, RGPD.",
-    "ICH-GCP, révision R2.",
-    "Mandarin : niveau officiel HSK 4."
+    "ICH-GCP, révision R2."
   ],
   "linkedin": "https://www.linkedin.com/in/giscard-kevin-hounsinou-bb978baa/"
 };
