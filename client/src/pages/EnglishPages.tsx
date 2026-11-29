@@ -125,7 +125,7 @@ export function EnAuthor() {
       <div className="pa-route">{c.route.map(([y, b]) => <div className="pa-step" key={y}><span className="pa-step-year">{y}</span><span className="pa-step-body">{b}</span></div>)}</div>
       <section><p className="pa-kicker">The project</p><h2>KAKÈLAB, the logical next step</h2><blockquote className="pa-quote"><p className="pa-quote-text">{c.quote}</p><p className="pa-quote-src">The goal of the site, in his words.</p></blockquote>{c.project.map(p => <p key={p}>{p}</p>)}</section>
       <section className="pa-reperes"><p className="pa-kicker">Landmarks</p><h2>Quality training and languages</h2><ul>{c.quality.map(p => <li key={p}>{p}</li>)}</ul></section>
-      <section className="pa-contact"><p className="pa-kicker">Contact</p><h2>Get in touch</h2><a href={c.linkedin} target="_blank" rel="noreferrer">LinkedIn profile ↗</a></section>
+      <section className="pa-contact"><p className="pa-kicker">Contact</p><h2>Get in touch</h2><a href={instagramUrl} target="_blank" rel="noreferrer">Instagram @kevin48life ↗</a></section>
     </div>
   </article></EnShell>;
 }
