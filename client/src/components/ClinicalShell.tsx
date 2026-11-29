@@ -3,6 +3,7 @@ import { BookOpenCheck, ChevronDown, ChevronRight, CircleHelp, Compass, Menu, Sh
 import { ContactBlock } from "@/components/ContactBlock";
 import { ReportError } from "@/components/ReportError";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { SiteSearch } from "@/components/SiteSearch";
 import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
 import { breadcrumbFor, navGroups, normalizePath, type NavGroup } from "@/lib/navigation";
@@ -102,6 +103,7 @@ export function ClinicalShell({ children }: { children: React.ReactNode }) {
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          <SiteSearch />
           <LanguageSwitcher />
           <Link href="/fr/probleme" className="hidden rounded-lg bg-[#0d2b36] px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-[#164451] sm:inline-flex">Démarrer <ChevronRight className="ml-1 h-4 w-4" /></Link>
           <button ref={menuButton} type="button" onClick={() => setOpen(!open)} className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#cfe0da] text-[#0d2b36] lg:hidden" aria-expanded={open} aria-controls="cn-mobile-nav" aria-label={open ? "Fermer la navigation" : "Ouvrir la navigation"}>{open ? <X /> : <Menu />}</button>
