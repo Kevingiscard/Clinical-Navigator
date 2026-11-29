@@ -1,3 +1,4 @@
+import { saveFile } from "@/lib/saveFile";
 import { useEffect, useMemo, useState } from 'react';
 import { ClinicalShell } from '@/components/ClinicalShell';
 import { Badge } from '@/components/ui/badge';
@@ -14,7 +15,7 @@ export default function DiagnosticsPage() {
   useEffect(() => { fetch(import.meta.env.BASE_URL + 'diagnostics/latest.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject(new Error('Diagnostics unavailable'))).then(setData).catch(() => setData({ status: { overall: 'UNKNOWN' }, errors: ['Rapport diagnostique indisponible depuis l’hébergement statique.'], warnings: [] })); }, []);
   const json = useMemo(() => JSON.stringify(data ?? {}, null, 2), [data]);
   const copy = async () => { try { await navigator.clipboard.writeText(json); } catch {} };
-  const download = () => { const blob = new Blob([json], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'kakelab-diagnostics.json'; a.click(); URL.revokeObjectURL(a.href); };
+  const download = () => { saveFile('kakelab-diagnostics.json', json); };
   const status = data?.status?.overall ?? 'UNKNOWN';
   return <ClinicalShell>
     <div className="container max-w-6xl py-10">
