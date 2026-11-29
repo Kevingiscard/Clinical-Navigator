@@ -1,4 +1,4 @@
-# Maintenance automatique — Clinical Navigator
+# Maintenance automatique — KAKÈLAB
 
 ## Ce qui est automatisé
 
@@ -19,7 +19,7 @@
 
 ## Limite importante
 
-Aucun système logiciel ne peut garantir une réparation automatique sûre de toute erreur métier ou scientifique. Clinical Navigator applique donc une politique de réparation déterministe : erreurs transitoires, cache, build, dépendances et régressions testables peuvent être automatisés ; les changements réglementaires, méthodologiques, statistiques critiques ou migrations destructives restent soumis à revue humaine.
+Aucun système logiciel ne peut garantir une réparation automatique sûre de toute erreur métier ou scientifique. KAKÈLAB applique donc une politique de réparation déterministe : erreurs transitoires, cache, build, dépendances et régressions testables peuvent être automatisés ; les changements réglementaires, méthodologiques, statistiques critiques ou migrations destructives restent soumis à revue humaine.
 
 ## Dernière version saine
 
