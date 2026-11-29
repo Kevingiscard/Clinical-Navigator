@@ -64,7 +64,7 @@ export default function ConsentAudioPage() {
       <div className="rounded-2xl border border-[#d8e7e1] bg-white p-6 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-serif text-2xl font-bold text-[#11373d]">Écouter en français</h2>
-          <p className="text-xs text-[#718682]">Voix de synthèse du navigateur ou du système, produite localement ou par un service selon l'appareil, qualité variable ; ce n'est pas une traduction validée.</p>
+          <p className="text-xs text-[#566a66]">Voix de synthèse du navigateur ou du système, produite localement ou par un service selon l'appareil, qualité variable ; ce n'est pas une traduction validée.</p>
         </div>
         {supported === false && <p className="mt-3 rounded-lg bg-[#f5f7f6] p-3 text-sm text-[#596a66]">La synthèse vocale n'est pas disponible sur cet appareil ou ce navigateur ; les textes restent lisibles ci-dessous.</p>}
         {supported && hasFrVoice === false && <p className="mt-3 rounded-lg bg-[#f5f7f6] p-3 text-sm text-[#596a66]">Aucune voix française n'est installée sur cet appareil ; la lecture peut être indisponible ou utiliser une autre langue.</p>}
@@ -100,7 +100,7 @@ export default function ConsentAudioPage() {
           <li><strong className="text-[#264b4c]">Droits sur les modèles et contenus :</strong> le corpus J'aime Ma Langue est ouvert sous licence CC-BY-SA-4.0 ; les modèles vocaux ne sont pas publiés sous licence identifiable à ce jour : leur usage ne peut pas être présumé.</li>
           <li><strong className="text-[#264b4c]">Responsabilité :</strong> le promoteur et l'investigateur restent responsables du processus de consentement (loi 2010-40, art. 26 et 29). Ce qui précède est une orientation documentaire, pas un avis juridique ; chaque étude et chaque pays exige une vérification propre.</li>
         </ul>
-        <p className="mt-4 text-xs [overflow-wrap:anywhere] text-[#718682]">Sources datées du 21/11/2026 : loi n° 2010-40 (sgg.gouv.bj), lignes directrices ABMed EC-LD-0001 v1 (abmed.bj), loi n° 2017-20 modifiée par la loi n° 2020-35 (sgg.gouv.bj), huggingface.co/JaimeMaLangue. Détail dans docs/consentement-audio-encadrement.md.</p>
+        <p className="mt-4 text-xs [overflow-wrap:anywhere] text-[#566a66]">Sources datées du 21/11/2026 : loi n° 2010-40 (sgg.gouv.bj), lignes directrices ABMed EC-LD-0001 v1 (abmed.bj), loi n° 2017-20 modifiée par la loi n° 2020-35 (sgg.gouv.bj), huggingface.co/JaimeMaLangue. Détail dans docs/consentement-audio-encadrement.md.</p>
       </div>
 
       <Alert className="mt-6 border-[#c9e2d6] bg-[#eff9f4] text-[#1b4a43]">
