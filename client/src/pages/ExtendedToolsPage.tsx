@@ -70,5 +70,5 @@ function Schedule() { const [b, setB] = useState("2026-01-05"), [txt, setTxt] = 
 
 export default function ExtendedToolsPage() {
   return <ClinicalShell><section className="border-b border-[#dce9e4] bg-[#edf5f1]"><div className="container py-10"><p className="text-xs font-bold uppercase tracking-[0.15em] text-[#365f56]">Outils étendus</p><h1 className="mt-3 font-serif text-4xl font-bold text-[#17383a]">Outils de calcul et de planification, gratuits et hors ligne</h1><p className="mt-3 max-w-3xl text-[#2d4d4e]">Tout se calcule dans votre navigateur. Aucune donnée n'est envoyée, aucune donnée de patient n'est demandée. Les résultats sont indicatifs : à faire valider par un méthodologiste, un biostatisticien ou l'autorité compétente.</p><p className="mt-3"><Link href="/fr/outils" className="font-semibold text-[#17383a] underline">Retour aux outils pratiques</Link></p></div></section>
-    <main id="main-content" className="container grid gap-6 py-8"><Dropout /><NonInf /><Diag /><Wilson /><Rand /><Flow /><Accountability /><Sae /><Budget /><Schedule /></main></ClinicalShell>;
+    <div className="container grid gap-6 py-8"><Dropout /><NonInf /><Diag /><Wilson /><Rand /><Flow /><Accountability /><Sae /><Budget /><Schedule /></div></ClinicalShell>;
 }
