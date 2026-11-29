@@ -1,6 +1,6 @@
 # Décision de fournisseur e-mail transactionnel
 
-Pour Clinical Navigator, **Resend** est le choix recommandé pour l’envoi de rapports administratifs Excel : le produit est orienté API transactionnelle, son offre gratuite est pérenne dans la limite de **100 e-mails par jour** et **3 000 e-mails par mois**, ce qui convient largement à des exports administratifs occasionnels. Les messages entrants et sortants comptent toutefois dans le quota. [1]
+Pour KAKÈLAB, **Resend** est le choix recommandé pour l’envoi de rapports administratifs Excel : le produit est orienté API transactionnelle, son offre gratuite est pérenne dans la limite de **100 e-mails par jour** et **3 000 e-mails par mois**, ce qui convient largement à des exports administratifs occasionnels. Les messages entrants et sortants comptent toutefois dans le quota. [1]
 
 | Fournisseur | Offre gratuite vérifiée | Avantage | Réserve |
 |---|---:|---|---|
