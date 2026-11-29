@@ -1,3 +1,4 @@
+import { readMigrated } from "@/lib/storageKeys";
 import { ClinicalShell } from "@/components/ClinicalShell";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -114,7 +115,7 @@ export default function TrialDesignPage() {
   const { isAuthenticated } = useAuth();
   const [active, setActive] = useState(0);
   const [form, setForm] = useState<Record<string, Record<string, string>>>(() => {
-    try { return JSON.parse(localStorage.getItem("clinical-navigator-design-draft") || JSON.stringify(defaultForm)); } catch { return defaultForm; }
+    try { return JSON.parse(readMigrated("kakelab-design-draft", "clinical-navigator-design-draft") || JSON.stringify(defaultForm)); } catch { return defaultForm; }
   });
   const [saved, setSaved] = useState(false);
   const [sample, setSample] = useState<any>(null);
@@ -124,7 +125,7 @@ export default function TrialDesignPage() {
   const next = () => setActive(index => Math.min(index + 1, steps.length - 1));
   const previous = () => setActive(index => Math.max(index - 1, 0));
   const update = (key: string, value: string) => { setForm(current => ({ ...current, [step.key]: { ...current[step.key], [key]: value } })); setSaved(false); };
-  const saveLocal = () => { localStorage.setItem("clinical-navigator-design-draft", JSON.stringify(form)); setSaved(true); };
+  const saveLocal = () => { localStorage.setItem("kakelab-design-draft", JSON.stringify(form)); setSaved(true); };
   const exportDesign = () => {
     const payload = { product: "KAKÈLAB", exportedAt: new Date().toISOString(), status: healthState.status, health: healthState.score, design: form };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = "kakelab-study-design.json"; a.click(); URL.revokeObjectURL(url);
