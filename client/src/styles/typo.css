@@ -1,7 +1,7 @@
 /* Typographie sobre, KAKÈLAB. Chargée APRÈS les autres CSS. Les familles de police et les couleurs ne changent pas.
    6 tailles fixes pour les titres et les textes de cartes ; les autres tailles du site restent telles quelles. */
 :root{
-  --t-xs:13px; --t-sm:15px; --t-md:17px; --t-lg:22px; --t-xl:clamp(26px,3.6vw,34px); --t-2xl:clamp(32px,5.2vw,52px);
+  --t-xs:12px; --t-sm:14px; --t-md:16px; --t-lg:22px; --t-xl:clamp(26px,3.6vw,34px); --t-2xl:clamp(32px,5.2vw,52px);
   --w-text:400; --w-title:500;
 }
 body{line-height:1.6}
@@ -17,8 +17,8 @@ main h1{font-size:var(--t-2xl)}
 .cn-editorial h2{font-size:var(--t-xl)}
 .cn-editorial :is(.cn-path-card,.cn-module-card,.cn-trust-notes) h3{font-size:var(--t-lg);min-height:0}
 /* texte des cartes et des boutons : 1 px de moins que le texte autour */
-main :is([class*="rounded-2xl"][class*="border"],.pf-card) p:not([class*="text-"]){font-size:calc(1rem - 1px)}
-main :is([class*="rounded-2xl"][class*="border"],.pf-card) .text-sm,main :is(button,a)[class*="text-sm"]{font-size:calc(.875rem - 1px)}
+main :is([class*="rounded-2xl"][class*="border"],.pf-card) p:not([class*="text-"]){font-size:var(--t-sm)}
+main :is([class*="rounded-2xl"][class*="border"],.pf-card) .text-sm,main :is(button,a)[class*="text-sm"]{font-size:var(--t-xs)}
 /* page plus courte, sans rien retirer : espacements verticaux resserrés (le contenu reste intégral et dans le même ordre) */
 main :is(.py-10,.py-12,.py-14,.py-16,.py-20){padding-block:1.75rem}
 main :is(.pt-10,.pt-12,.pt-16){padding-top:1.5rem}
@@ -34,3 +34,30 @@ main :is([class*="rounded-2xl"][class*="border"]):is(.p-6,.sm\:p-7){padding:1.1r
 .cn-hero-grid{padding-block:36px;gap:36px}
 .cn-editorial .cn-fold-block{padding-block:10px}
 @media(max-width:640px){main :is(.p-5,.p-6){padding:1rem}}
+/* mobile : rangées de cartes en défilement horizontal (tout le contenu reste, glissez pour voir la suite) */
+@media(max-width:640px){
+ .cn-editorial :is(.cn-path-grid,.cn-module-grid){display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x proximity;gap:12px;padding-bottom:6px;overscroll-behavior-x:contain}
+ .cn-editorial .cn-path-grid{border:0;background:none;border-radius:0;overflow-x:auto}
+ .cn-editorial .cn-path-card{scroll-snap-align:start;border:1px solid var(--line);border-radius:10px;background:#fffef9}
+ .cn-editorial .cn-module-card{scroll-snap-align:start}
+ .cn-editorial .cn-orient-grid{display:flex;overflow-x:auto;gap:8px;scroll-snap-type:x proximity;padding-bottom:6px}
+ .cn-editorial .cn-orient-grid>*{flex:0 0 auto;scroll-snap-align:start}
+ .cn-editorial .cn-journey .cn-journey-list{grid-template-columns:repeat(2,1fr)}
+ .cn-editorial .cn-stats{grid-template-columns:repeat(3,1fr)}
+ .cn-editorial .cn-stats strong{font-size:var(--t-xl)}
+}
+
+/* échelle de texte : 12 / 14 / 16 / 22 / 34 / 52 px ; le texte des cartes descend d'un cran */
+.text-xs{font-size:var(--t-xs)}.text-sm{font-size:var(--t-sm)}.text-base,.text-lg{font-size:var(--t-md)}.text-xl,.text-2xl{font-size:var(--t-lg)}.text-3xl,.text-4xl{font-size:var(--t-xl)}.text-5xl,.text-6xl{font-size:var(--t-2xl)}
+[class*="text-[11px]"],[class*="text-[0.6"],[class*="text-[0.7"],[class*="text-[0.8rem]"],[class*="text-[13px]"]{font-size:var(--t-xs)}
+
+/* Impression propre : contenu seul, texte noir sur blanc, liens lisibles. */
+@media print {
+  header, footer, nav, button, [role="dialog"], [data-cn-nofold], .sr-only, [aria-label="Sauvegarde locale du brouillon"], [aria-label="Local draft backup"] { display: none !important; }
+  body, main { background: #fff !important; color: #000 !important; }
+  main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 12px; word-break: break-all; }
+  details > summary { list-style: none; font-weight: 700; }
+  h1, h2, h3 { break-after: avoid; }
+  table, figure, svg, li { break-inside: avoid; }
+  * { box-shadow: none !important; animation: none !important; transition: none !important; }
+}
