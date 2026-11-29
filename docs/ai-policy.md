@@ -1,6 +1,6 @@
 # Politique IA et moteur d’orientation
 
-Le noyau de Clinical Navigator ne dépend pas d’une génération libre pour déterminer une conduite à tenir. Il utilise un matching déterministe de scénarios et des champs de contenu structurés. Cette approche privilégie l’explicabilité : l’utilisateur voit le scénario rapproché, sa priorité, les actions, les acteurs, les sources, les délais contextuels et les limites.
+Le noyau de KAKÈLAB ne dépend pas d’une génération libre pour déterminer une conduite à tenir. Il utilise un matching déterministe de scénarios et des champs de contenu structurés. Cette approche privilégie l’explicabilité : l’utilisateur voit le scénario rapproché, sa priorité, les actions, les acteurs, les sources, les délais contextuels et les limites.
 
 | Niveau | Fonction autorisée | Fonction interdite |
 |---|---|---|
