@@ -15,6 +15,7 @@ export const enRoutes: Record<string, { en: string; fr: string }> = {
   learning: { en: "/en/training", fr: "/fr/formation" },
   campus: { en: "/en/campus", fr: "/fr/campus" },
   glossary: { en: "/en/glossary", fr: "/fr/ressources" },
+  standards: { en: "/en/trial-standards", fr: "/fr/referentiels-essais" },
   roles: { en: "/en/roles", fr: "/fr/campus/roles" },
   quiz: { en: "/en/practice-quiz", fr: "/fr/entrainement" },
   workshops: { en: "/en/campus-workshops", fr: "/fr/campus/ateliers" },
