@@ -27,6 +27,7 @@ export const enRoutes: Record<string, { en: string; fr: string }> = {
   extended: { en: "/en/extended-tools", fr: "/fr/outils-etendus" },
   templates: { en: "/en/templates", fr: "/fr/modeles" },
   watch: { en: "/en/watch", fr: "/fr/veille" },
+  problem: { en: "/en/problem", fr: "/fr/probleme" },
   home: { en: "/en", fr: "/" },
 };
 
