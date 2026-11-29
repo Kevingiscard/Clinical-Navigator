@@ -1,3 +1,4 @@
+import { saveFile } from "@/lib/saveFile";
 import { useState } from "react";
 import { Link, useRoute } from "wouter";
 import { ArrowLeft, Check, Copy, Download } from "lucide-react";
@@ -16,12 +17,7 @@ export default function TemplatesPageEn() {
     try { await navigator.clipboard.writeText(body); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard unavailable */ }
   };
   const download = (doc: { id: string; body: string }) => {
-    const url = URL.createObjectURL(new Blob([doc.body], { type: "text/plain;charset=utf-8" }));
-    const anchor = window.document.createElement("a");
-    anchor.href = url;
-    anchor.download = `${doc.id}.txt`;
-    anchor.click();
-    URL.revokeObjectURL(url);
+    saveFile(`${doc.id}.txt`, doc.body, "text/plain");
   };
 
   return <EnShell current="templates" frHref={document ? `/fr/modeles/${document.id}` : undefined}>
