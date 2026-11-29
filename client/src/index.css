@@ -12,3 +12,7 @@
 
 .cn-skip-link { position:fixed;top:8px;left:8px;z-index:100;padding:12px 16px;background:white;color:#0d2b36;border:2px solid #0d2b36;transform:translateY(-180%); }
 .cn-skip-link:focus { transform:translateY(0); }
+
+/* Mode sombre optionnel (bouton en bas à gauche). Le mode clair n'est pas modifié. */
+html.cn-dark { filter: invert(1) hue-rotate(180deg); background: #fff; }
+html.cn-dark img, html.cn-dark video, html.cn-dark picture, html.cn-dark canvas, html.cn-dark iframe { filter: invert(1) hue-rotate(180deg); }
