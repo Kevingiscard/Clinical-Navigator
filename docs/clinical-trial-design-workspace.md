@@ -1,6 +1,6 @@
 # Clinical Trial Design Workspace
 
-Le **Clinical Trial Design Workspace** est le pilier « Concevoir un essai » de Clinical Navigator. Il permet de créer un projet d’étude versionné et de structurer progressivement les éléments méthodologiques, de la question clinique à la vérification finale. Le workspace traite exclusivement des hypothèses et décisions de design ; aucune donnée de participant, document source ou donnée de santé individuelle ne doit y être saisie.
+Le **Clinical Trial Design Workspace** est le pilier « Concevoir un essai » de KAKÈLAB. Il permet de créer un projet d’étude versionné et de structurer progressivement les éléments méthodologiques, de la question clinique à la vérification finale. Le workspace traite exclusivement des hypothèses et décisions de design ; aucune donnée de participant, document source ou donnée de santé individuelle ne doit y être saisie.
 
 | Groupe | Étapes disponibles | Résultat attendu |
 |---|---|---|
