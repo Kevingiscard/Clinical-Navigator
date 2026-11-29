@@ -93,5 +93,4 @@ export const enAuthor = {
     "He is also the sole author of Café Bénin, a complete site about coffee, designed and written by himself.",
   ],
   quality: ["Clinical research associate training, Sup Santé (2023).", "FORMATIS certificates: good clinical practice (GCP), European Regulation 536/2014, GDPR.", "ICH-GCP, revision R2."],
-  linkedin: "https://www.linkedin.com/in/giscard-kevin-hounsinou-bb978baa/",
 };
