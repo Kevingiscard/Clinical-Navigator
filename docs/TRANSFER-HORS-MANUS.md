@@ -1,4 +1,4 @@
-# Transfert de Clinical Navigator hors de l’hébergement actuel
+# Transfert de KAKÈLAB hors de l’hébergement actuel
 
 ## Contenu de l’archive
 
@@ -26,7 +26,7 @@ Les variables préfixées `BUILT_IN_FORGE_` et `VITE_FRONTEND_FORGE_` sont propr
 
 Les migrations versionnées sont dans `drizzle/`. Appliquez-les à une base de données vide ou contrôlée dans l’ordre numérique, après avoir vérifié leur compatibilité avec votre moteur MySQL. La migration `0007_crazy_blink.sql` ajoute notamment l’historique des références méthodologiques et leurs dates de revue.
 
-> Ne transférez aucune donnée patient, donnée de santé individuelle, clé, jeton OAuth ou journal de session. Clinical Navigator est conçu pour des informations génériques et de projet non identifiantes.
+> Ne transférez aucune donnée patient, donnée de santé individuelle, clé, jeton OAuth ou journal de session. KAKÈLAB est conçu pour des informations génériques et de projet non identifiantes.
 
 ## Déploiement externe
 
