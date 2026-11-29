@@ -1,3 +1,4 @@
+import { saveFile } from "@/lib/saveFile";
 import { readMigrated } from "@/lib/storageKeys";
 import { ClinicalShell } from "@/components/ClinicalShell";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -128,7 +129,7 @@ export default function TrialDesignPage() {
   const saveLocal = () => { localStorage.setItem("kakelab-design-draft", JSON.stringify(form)); setSaved(true); };
   const exportDesign = () => {
     const payload = { product: "KAKÈLAB", exportedAt: new Date().toISOString(), status: healthState.status, health: healthState.score, design: form };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = "kakelab-study-design.json"; a.click(); URL.revokeObjectURL(url);
+    saveFile("kakelab-study-design.json", JSON.stringify(payload, null, 2));
   };
 
   return <ClinicalShell>
