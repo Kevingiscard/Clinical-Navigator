@@ -169,7 +169,7 @@ export function ClinicalShell({ children }: { children: React.ReactNode }) {
           <div><ContactBlock compact /></div>
         </div>
       </div>
-      <div className="border-t border-[#d8e5df] py-4 text-center text-xs text-[#365f56]">KAKÈLAB · Créé et développé par <Link href="/fr/auteur" className="underline">Kevin HOUNSINOU</Link>, médecin, coordinateur de recherche clinique · Contenu sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" className="underline" rel="noopener noreferrer" target="_blank">CC BY 4.0</a> · Contenu versionné · Ne saisissez aucune donnée permettant d’identifier directement un participant.</div>
+      <div className="border-t border-[#d8e5df] py-4 text-center text-xs text-[#365f56]">KAKÈLAB · Créé et développé par <Link href="/fr/auteur" className="underline">Kevin HOUNSINOU</Link>, médecin, coordinateur de recherche clinique · Contenu sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" className="underline" rel="noopener noreferrer" target="_blank">CC BY 4.0</a> · <Link href="/fr/statut-et-versions" className="underline">Statut et versions</Link> · <Link href="/fr/methode-editoriale" className="underline">Méthode</Link> · <Link href="/fr/comment-citer" className="underline">Comment citer</Link> · Ne saisissez aucune donnée permettant d’identifier directement un participant.</div>
     </footer>
   </div>;
 }
