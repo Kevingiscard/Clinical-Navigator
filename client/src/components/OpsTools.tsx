@@ -1,3 +1,4 @@
+import { saveFile } from "@/lib/saveFile";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { criticality, defaultCriteria, feasibility, isOverdue, levelOf, risksToCsv, validateAction, validateRisk, type ActionItem, type Criterion, type Risk } from "@/lib/opsTools";
@@ -16,7 +17,7 @@ function RiskMatrix() {
   const [risks, setRisks] = useState<Risk[]>([]);
   const [error, setError] = useState("");
   const add = () => { const e = validateRisk(form); if (e) { setError(e); return; } setError(""); setRisks([...risks, { id: uid(), ...form, label: form.label.trim(), control: form.control.trim() }]); setForm(blank); };
-  const download = () => { const url = URL.createObjectURL(new Blob(["\ufeff" + risksToCsv(risks)], { type: "text/csv;charset=utf-8" })); const a = document.createElement("a"); a.href = url; a.download = "matrice-de-risques.csv"; a.click(); URL.revokeObjectURL(url); };
+  const download = () => { saveFile("matrice-de-risques.csv", "\ufeff" + risksToCsv(risks), "text/csv"); };
   return <Card title="Matrice de risques" subtitle="Notez la probabilité, l’impact et la détectabilité de 1 à 5. La criticité est leur produit (1 à 125). Les niveaux sont pédagogiques : utilisez les seuils de votre procédure qualité.">
     <Input value={form.label} maxLength={200} onChange={e => setForm({ ...form, label: e.target.value })} aria-label="Description du risque" placeholder="Ex. Retard de recrutement dans un centre" />
     <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3"><Note label="Probabilité" value={form.p} onChange={p => setForm({ ...form, p })} /><Note label="Impact" value={form.i} onChange={i => setForm({ ...form, i })} /><Note label="Détectabilité" value={form.d} onChange={d => setForm({ ...form, d })} /></div>
