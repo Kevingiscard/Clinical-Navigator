@@ -60,7 +60,7 @@ export const enHome = {
   scope: "A support for reflection, not a validation.", scopeText: "No individual medical advice and no regulatory authorisation. Critical decisions need a competent review.", scopeLink: "Read the limits",
   doorsTitle: "What brings you here?", doorsIntro: "The tools and learning content are written in French. The pages that explain the project, its method and its limits are available in English.",
   doors: [
-    { title: "I am new to clinical research", text: "Understand the notions, progress by level, test yourself.", href: "/fr/campus", label: "Enter the campus (French)" },
+    { title: "I am new to clinical research", text: "Understand the notions, progress by level, test yourself.", href: "/en/campus", label: "Enter the campus" },
     { title: "I have a concrete situation", text: "Be guided step by step, in plain language, with no patient data.", href: "/fr/probleme", label: "Describe my situation (French)" },
     { title: "I am preparing or checking a trial", text: "Guided workshop, planning tools, consistency review.", href: "/fr/concevoir-un-essai", label: "Open the workshop (French)" },
     { title: "I am looking for a document or a reference", text: "Free resources, templates, sources and regional structures.", href: "/fr/ressources", label: "Explore resources (French)" },
@@ -70,7 +70,7 @@ export const enHome = {
 };
 
 export const enLabels: Record<string, string> = {
-  status: "Status and versions", method: "Editorial method", cite: "How to cite", sources: "Sources", limits: "Limits", privacy: "Privacy", terms: "Terms of use", how: "How it works", about: "About", author: "Author", contact: "Contact", tools: "Practical tools", extended: "Extended tools", trialtools: "Trial design tools", home: "Home",
+  status: "Status and versions", method: "Editorial method", cite: "How to cite", sources: "Sources", limits: "Limits", privacy: "Privacy", terms: "Terms of use", how: "How it works", about: "About", author: "Author", contact: "Contact", tools: "Practical tools", extended: "Extended tools", trialtools: "Trial design tools", campus: "Campus", home: "Home",
 };
 
 export const enAuthor = {
