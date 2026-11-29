@@ -1,6 +1,6 @@
 # Confidentialité et sécurité
 
-Clinical Navigator a été conçu pour traiter des descriptions **générales** de situations de recherche clinique. L’application ne nécessite aucune donnée patient ou document source pour organiser une démarche opérationnelle.
+KAKÈLAB a été conçu pour traiter des descriptions **générales** de situations de recherche clinique. L’application ne nécessite aucune donnée patient ou document source pour organiser une démarche opérationnelle.
 
 | Mesure | Mise en œuvre | Limite |
 |---|---|---|
