@@ -43,7 +43,7 @@ export default function TemplatesPage() {
             <h2 className="mt-3 font-serif text-2xl font-bold text-[#143a40]">{document.title}</h2>
             <p className="mt-1 text-sm text-[#365f56]">{document.summary}</p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button variant="outline" onClick={() => copy(document.body)} className="border-[#c9ddd6] bg-white text-[#23464a]">{copied ? <Check className="mr-2 h-4 w-4" /> : <Copy className="mr-2 h-4 w-4" />}{copied ? "Copié" : "Copier"}</Button>
             <Button onClick={() => download(document)} className="bg-[#0d2b36]"><Download className="mr-2 h-4 w-4" />Télécharger (.txt)</Button>
             <a className="inline-flex h-9 items-center rounded-md border border-[#c9ddd6] bg-white px-4 text-sm font-medium text-[#23464a]" href={`/api/stats?action=doc&id=modele-${document.id}`} download>Fichier .md (en ligne)</a>
