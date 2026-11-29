@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App";
 import { STATIC_ONLY } from "./lib/runtime";
+import "./lib/i18n";
 import "./index.css";
 
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
