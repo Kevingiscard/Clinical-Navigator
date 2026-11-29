@@ -1,3 +1,4 @@
+import { saveFile } from "@/lib/saveFile";
 import { readMigrated } from "@/lib/storageKeys";
 import { DraftBackup } from "@/components/DraftBackup";
 import { ClinicalShell } from "@/components/ClinicalShell";
@@ -185,8 +186,7 @@ export default function TrialDesignStudio() {
 
   const exportDesign = () => {
     const payload = { application: "KAKÈLAB", version: "4.0", exportedAt: new Date().toISOString(), study, completeness, challenge };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = `${(study.title || "clinical-trial-design").toLowerCase().replace(/[^a-z0-9]+/g, "-")}.json`; a.click(); URL.revokeObjectURL(url);
+    saveFile(`${(study.title || "clinical-trial-design").toLowerCase().replace(/[^a-z0-9]+/g, "-")}.json`, JSON.stringify(payload, null, 2));
   };
 
   const activeIndex = steps.findIndex(([id]) => id === step);
