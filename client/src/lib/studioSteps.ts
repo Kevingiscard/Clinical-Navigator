@@ -1,0 +1,31 @@
+/** Libellés des 13 étapes de l'atelier « Concevoir un essai ». Copie de TrialDesignStudio.tsx et TrialDesignStudioEn.tsx, vérifiée par studioSteps.test.ts. */
+export const STUDIO_STEPS_FR = [
+  ["question", "Question", "Question scientifique et PICO(T)"],
+  ["objective", "Objectifs", "Objectif principal, secondaires et hypothèses"],
+  ["population", "Population", "Population cible et éligibilité"],
+  ["intervention", "Intervention", "Intervention et comparateur"],
+  ["outcome", "Endpoints", "Endpoint, temporalité et estimand"],
+  ["design", "Design", "Design, randomisation et aveugle"],
+  ["sample", "Effectif", "Hypothèses, calcul et sensibilité"],
+  ["schedule", "Calendrier", "Visites, fenêtres et évaluations"],
+  ["operations", "Opérations", "Centres, recrutement et charge"],
+  ["statistics", "Statistiques", "Analyse, données manquantes et sensibilité"],
+  ["quality", "Qualité", "CTQ, risques, QTL et monitoring"],
+  ["protocol", "Protocole", "SPIRIT 2025, SAP et registration"],
+  ["audit", "Audit", "Challenge, cohérence et score de préparation"],
+] as const;
+export const STUDIO_STEPS_EN = [
+  ["question", "Question", "Scientific question and PICO(T)"],
+  ["objective", "Objectives", "Primary and secondary objectives and hypotheses"],
+  ["population", "Population", "Target population and eligibility"],
+  ["intervention", "Intervention", "Intervention and comparator"],
+  ["outcome", "Endpoints", "Endpoint, timing and estimand"],
+  ["design", "Design", "Design, randomisation and blinding"],
+  ["sample", "Sample size", "Assumptions, calculation and sensitivity"],
+  ["schedule", "Schedule", "Visits, windows and assessments"],
+  ["operations", "Operations", "Sites, recruitment and workload"],
+  ["statistics", "Statistics", "Analysis, missing data and sensitivity"],
+  ["quality", "Quality", "CTQ, risks, QTL and monitoring"],
+  ["protocol", "Protocol", "SPIRIT 2025, SAP and registration"],
+  ["audit", "Audit", "Challenge, consistency and readiness score"],
+] as const;
