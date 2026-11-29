@@ -24,7 +24,7 @@ export function SiteSearch() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
   return <>
-    <button type="button" onClick={() => setOpen(true)} aria-label="Rechercher dans le site (Ctrl+K)" className="inline-flex h-10 w-10 items-center justify-center gap-2 rounded-lg border border-[#cfe0da] xl:w-auto xl:px-3 text-sm font-semibold text-[#0d2b36] transition hover:bg-[#eaf3ef]">
+    <button type="button" onClick={() => setOpen(true)} aria-label="Rechercher Ctrl K" className="inline-flex h-10 w-10 items-center justify-center gap-2 rounded-lg border border-[#cfe0da] xl:w-auto xl:px-3 text-sm font-semibold text-[#0d2b36] transition hover:bg-[#eaf3ef]">
       <Search className="h-4 w-4" aria-hidden="true" /><span className="hidden xl:inline">Rechercher</span><kbd className="hidden rounded border border-[#cfe0da] px-1.5 text-[0.7rem] text-[#58716f] xl:inline">Ctrl K</kbd>
     </button>
     <Dialog open={open} onOpenChange={value => { setOpen(value); if (!value) setQuery(""); }}>
