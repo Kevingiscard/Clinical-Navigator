@@ -1,6 +1,6 @@
 # Maintenance périodique contrôlée
 
-Clinical Navigator expose un endpoint réservé aux tâches planifiées : `POST /api/scheduled/source-review`. Il vérifie les liens des sources documentaires intégrées et retourne un rapport de disponibilité. Il n’effectue **aucune modification automatique** de statut, aucune publication, aucune interprétation réglementaire et aucune notification externe.
+KAKÈLAB expose un endpoint réservé aux tâches planifiées : `POST /api/scheduled/source-review`. Il vérifie les liens des sources documentaires intégrées et retourne un rapport de disponibilité. Il n’effectue **aucune modification automatique** de statut, aucune publication, aucune interprétation réglementaire et aucune notification externe.
 
 Le déclencheur planifié ne doit être créé qu’après publication de l’application, car l’infrastructure de tâches planifiées cible l’URL de production. Une fois le projet publié, un administrateur peut créer une tâche au format UTC à six champs, par exemple `0 0 3 * * 1` pour une revue hebdomadaire chaque lundi à 03:00 UTC. La création et la gestion du déclencheur restent volontairement séparées du code applicatif afin d’imposer une validation humaine et un point de restauration avant activation.
 
