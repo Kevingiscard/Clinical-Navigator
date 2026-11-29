@@ -175,7 +175,7 @@ export default function CampusWorkshopsPageEn() {
         </ul>
         <div className="mt-5 flex flex-wrap gap-4 text-sm font-bold">
           <Link href="/en/campus" className="inline-flex items-center gap-2 text-[#a9dac6] hover:text-white">Back to the campus <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-          <Link href="/fr/afrique-ouest" className="inline-flex items-center gap-2 text-[#a9dac6] hover:text-white">Benin and regional landmarks (in French) <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          <Link href="/en/west-africa" className="inline-flex items-center gap-2 text-[#a9dac6] hover:text-white">Benin and regional landmarks (in French) <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </div>
       </aside>
     </section>
