@@ -1,6 +1,6 @@
 # Gouvernance des données analytiques et exports
 
-Clinical Navigator ne collecte pas « toutes les données possibles ». La collecte est limitée aux données nécessaires au fonctionnement, à la sécurité, à l’analyse d’usage consentie et à l’administration du service. Les données de recherche clinique, les données de santé, les documents source et les informations permettant d’identifier un participant sont interdites.
+KAKÈLAB ne collecte pas « toutes les données possibles ». La collecte est limitée aux données nécessaires au fonctionnement, à la sécurité, à l’analyse d’usage consentie et à l’administration du service. Les données de recherche clinique, les données de santé, les documents source et les informations permettant d’identifier un participant sont interdites.
 
 | Catégorie | Données exportables | Base de collecte | Exclusions explicites |
 |---|---|---|---|
