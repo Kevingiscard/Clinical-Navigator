@@ -2,7 +2,7 @@
 
 ## Contrat produit
 
-Clinical Navigator distingue le mode public statique du mode Professional avec backend. Le mode static-only ne crée ni session serveur ni compte distant. Les routes qui nécessitent une identité persistante doivent afficher `RequiresBackend` plutôt qu’appeler tRPC ou afficher un spinner infini.
+KAKÈLAB distingue le mode public statique du mode Professional avec backend. Le mode static-only ne crée ni session serveur ni compte distant. Les routes qui nécessitent une identité persistante doivent afficher `RequiresBackend` plutôt qu’appeler tRPC ou afficher un spinner infini.
 
 Le mode Professional utilise l’adaptateur OAuth/OIDC configuré par l’environnement du dépôt. Le fournisseur concret doit être choisi par l’opérateur du déploiement ; aucune promesse de magic link, passkeys, MFA ou multi-fournisseur ne doit être affichée tant que ces mécanismes ne sont pas configurés et testés dans cet environnement.
 
