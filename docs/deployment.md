@@ -1,6 +1,6 @@
 # Déploiement production
 
-Clinical Navigator peut être servi comme frontend statique sur GitHub Pages ou comme application full-stack sur Vercel. La cible Vercel utilise `api/index.ts` comme fonction serverless et `server/_core/app.ts` comme fabrique Express sans `app.listen()`.
+KAKÈLAB peut être servi comme frontend statique sur GitHub Pages ou comme application full-stack sur Vercel. La cible Vercel utilise `api/index.ts` comme fonction serverless et `server/_core/app.ts` comme fabrique Express sans `app.listen()`.
 
 ## Vérifications locales
 
