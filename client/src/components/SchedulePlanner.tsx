@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { CalendarClock } from "lucide-react";
 import "@/styles/schedule.css";
 
@@ -62,10 +63,12 @@ export default function SchedulePlanner({ lang }: { lang: Lang }) {
   const [tab, setTab] = useState(0);
   const [drag, setDrag] = useState<{ r: number; i: number; d: number } | null>(null);
   const [toast, setToast] = useState<{ text: string; undo: () => void } | null>(null);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const [live, setLive] = useState("");
   const tabsRef = useRef<HTMLDivElement>(null); const pillRef = useRef<HTMLSpanElement>(null);
   const trackRef = useRef<HTMLDivElement>(null); const timer = useRef<number | undefined>(undefined);
-  const x0 = useRef(0);
+  const x0 = useRef(0); const toastRef = useRef<HTMLDivElement>(null);
 
   const movePill = () => { const t = tabsRef.current?.querySelectorAll<HTMLElement>("[role=tab]")[tab]; const p = pillRef.current; if (t && p) { p.style.width = t.offsetWidth + "px"; p.style.transform = `translateX(${t.offsetLeft}px)`; } };
   useLayoutEffect(movePill, [tab]);
@@ -76,7 +79,8 @@ export default function SchedulePlanner({ lang }: { lang: Lang }) {
   const horizon = Math.max(16, maxEnd + 6);
   const realEnd = Math.max(...rows.map(r => layout(r).slice(-1)[0].end));
 
-  const say = (text: string, undo: () => void) => { setToast({ text, undo }); setLive(text); window.clearTimeout(timer.current); timer.current = window.setTimeout(() => setToast(null), 6000); };
+  const lift = () => { let top = window.innerHeight; document.querySelectorAll("aside[role=region]").forEach(el => { if (getComputedStyle(el).position === "fixed") top = Math.min(top, el.getBoundingClientRect().top); }); const b = Math.max(16, window.innerHeight - top + 12); toastRef.current?.style.setProperty("--sp-b", b + "px"); };
+  const say = (text: string, undo: () => void) => { lift(); setToast({ text, undo }); setLive(text); window.clearTimeout(timer.current); timer.current = window.setTimeout(() => setToast(null), 6000); };
   const setGap = (r: number, i: number, gap: number) => setRows(rs => rs.map((row, ri) => ri !== r ? row : { ...row, blocks: row.blocks.map((b, bi) => bi === i ? { ...b, gap: Math.max(0, gap) } : b) }));
   const shift = (r: number, i: number, d: number) => {
     const before = rows[r].blocks[i].gap; const after = Math.max(0, before + d); const delta = after - before; if (!delta) return;
@@ -132,10 +136,12 @@ export default function SchedulePlanner({ lang }: { lang: Lang }) {
             </li>
           )))}
         </ul>
-        <div className="sp-toast" data-on={Boolean(toast)} aria-hidden={!toast}>
+        {mounted && createPortal(
+        <div className="sp-toast" role="region" aria-label={lang === "fr" ? "Notification de décalage" : "Shift notification"} ref={toastRef} data-on={Boolean(toast)} aria-hidden={!toast}>
           <span>{toast?.text}</span>
           <button type="button" className="sp-undo" tabIndex={toast ? 0 : -1} onClick={() => { toast?.undo(); setToast(null); }}>{s.undo}</button>
-        </div>
+        </div>,
+          document.body)}
         <p className="sr-only" role="status" aria-live="polite">{live}</p>
       </div>
 
