@@ -4,7 +4,7 @@ Ce kit prépare une communication organique sans publier de message, créer de c
 
 ## Message de présentation
 
-> Clinical Navigator aide les équipes de recherche clinique à structurer une situation opérationnelle : quoi vérifier, qui impliquer, quels documents consulter et quelles limites garder en tête. Le produit ne remplace ni le protocole, ni les SOP, ni les responsabilités cliniques ou réglementaires. Il ne demande aucune donnée patient.
+> KAKÈLAB aide les équipes de recherche clinique à structurer une situation opérationnelle : quoi vérifier, qui impliquer, quels documents consulter et quelles limites garder en tête. Le produit ne remplace ni le protocole, ni les SOP, ni les responsabilités cliniques ou réglementaires. Il ne demande aucune donnée patient.
 
 ## Formats de contenu à adapter
 
