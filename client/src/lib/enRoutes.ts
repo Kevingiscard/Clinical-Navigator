@@ -12,6 +12,7 @@ export const enRoutes: Record<string, { en: string; fr: string }> = {
   contact: { en: "/en/contact", fr: "/fr/contact" },
   author: { en: "/en/author", fr: "/fr/auteur" },
   tools: { en: "/en/tools", fr: "/fr/outils" },
+  campus: { en: "/en/campus", fr: "/fr/campus" },
   trialtools: { en: "/en/trial-design-tools", fr: "/fr/concevoir-un-essai/outils" },
   extended: { en: "/en/extended-tools", fr: "/fr/outils-etendus" },
   home: { en: "/en", fr: "/" },
