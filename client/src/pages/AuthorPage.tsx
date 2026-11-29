@@ -1,3 +1,4 @@
+import { instagramUrl } from "@/lib/contactInfo";
 import { ClinicalShell } from "@/components/ClinicalShell";
 import portrait from "@/assets/author-portrait.webp";
 import "@/styles/author-portrait.css";
@@ -58,8 +59,7 @@ const content = {
     "Formation d'attaché de recherche clinique, Sup Santé (2023).",
     "Certificats FORMATIS : bonnes pratiques cliniques (BPC/GCP), règlement européen 536/2014, RGPD.",
     "ICH-GCP, révision R2."
-  ],
-  "linkedin": "https://www.linkedin.com/in/giscard-kevin-hounsinou-bb978baa/"
+  ]
 };
 export default function AuthorPage() {
  return <ClinicalShell><article className="pa-page" lang="fr">
@@ -71,7 +71,7 @@ export default function AuthorPage() {
    <div className="pa-route">{content.route.map(([y,b])=><div className="pa-step" key={y}><span className="pa-step-year">{y}</span><span className="pa-step-body">{b}</span></div>)}</div>
    <section><p className="pa-kicker">Le projet</p><h2>KAKÈLAB, la suite logique</h2><blockquote className="pa-quote"><p className="pa-quote-text">{content.quote}</p><p className="pa-quote-src">L'objectif du site, dans ses mots.</p></blockquote>{content.project.map(p=><p key={p}>{p}</p>)}</section>
    <section className="pa-reperes"><p className="pa-kicker">Ses repères</p><h2>Formation qualité et langues</h2><ul>{content.quality.map(p=><li key={p}>{p}</li>)}</ul></section>
-   <section className="pa-contact"><p className="pa-kicker">Le contacter</p><h2>Échanger avec lui</h2><a href={content.linkedin} target="_blank" rel="noreferrer">Profil LinkedIn ↗</a></section>
+   <section className="pa-contact"><p className="pa-kicker">Le contacter</p><h2>Échanger avec lui</h2><a href={instagramUrl} target="_blank" rel="noreferrer">Instagram @kevin48life ↗</a></section>
   </div>
  </article></ClinicalShell>;
 }
