@@ -1,6 +1,6 @@
 # Sources documentaires initiales
 
-Clinical Navigator ne présente pas ces ressources comme des procédures locales ou des décisions réglementaires. Elles constituent la base documentaire initiale à relier à chaque contenu, à versionner et à soumettre à une revue du contexte applicable.
+KAKÈLAB ne présente pas ces ressources comme des procédures locales ou des décisions réglementaires. Elles constituent la base documentaire initiale à relier à chaque contenu, à versionner et à soumettre à une revue du contexte applicable.
 
 | Identifiant | Source | Statut d’utilisation | Portée |
 |---|---|---|---|
