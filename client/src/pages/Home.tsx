@@ -61,7 +61,6 @@ function SiteOverviewSection() {
 export default function Home() {
   useScrollReveal();
   return <ClinicalShell>
-  return <ClinicalShell>
     <ReadingProgress/>
     <div className="cn-editorial">
       <section className="cn-hero"><div className="container cn-hero-grid">
