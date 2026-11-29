@@ -18,7 +18,6 @@ export function StaticModeNotice() {
           <Info className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           {en ? "Public version, no account: the French-language guided paths “I have a problem” and “Design a trial” work without a server." : "Version publique sans compte : les parcours « J’ai un problème » et « Concevoir un essai » sont utilisables, sans serveur."}
         </span>
-        </span>
         <button type="button" onClick={close} aria-label={en ? "Close this message" : "Fermer ce message"} className="shrink-0 rounded p-1 hover:bg-[#e5e5e5]">
           <X className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
