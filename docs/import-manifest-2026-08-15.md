@@ -1,8 +1,8 @@
-# Manifeste d’import — Clinical Navigator
+# Manifeste d’import — KAKÈLAB
 
 ## Source retenue
 
-L’import provient de l’archive `Clinical-Navigator-site-2026-08-15.zip`. L’archive `Clinical-Navigator-site-2026-08-15(1).zip` est un doublon binaire de cette version. Elle contient les parcours de navigation, les modules cliniques, les outils de conception d’essai, les tests Vitest et les ressources de documentation de Clinical Navigator.
+L’import provient de l’archive `Clinical-Navigator-site-2026-08-15.zip`. L’archive `Clinical-Navigator-site-2026-08-15(1).zip` est un doublon binaire de cette version. Elle contient les parcours de navigation, les modules cliniques, les outils de conception d’essai, les tests Vitest et les ressources de documentation de KAKÈLAB.
 
 ## Éléments importés
 
@@ -17,7 +17,7 @@ Les répertoires `client`, `server`, `shared`, `drizzle` et `docs`, ainsi que la
 
 ## Éléments exclus ou retirés
 
-Les dépendances installées (`node_modules`), la sortie de compilation (`dist`), les dossiers Git, les variables d’environnement, les métadonnées d’exécution, les journaux et le fichier de sauvegarde `vite.config.ts.bak` ne font pas partie de la publication source. L’ancienne migration `drizzle/0000_jittery_mongoose.sql`, non référencée par le journal Drizzle et incompatible avec l’application Clinical Navigator, a été retirée.
+Les dépendances installées (`node_modules`), la sortie de compilation (`dist`), les dossiers Git, les variables d’environnement, les métadonnées d’exécution, les journaux et le fichier de sauvegarde `vite.config.ts.bak` ne font pas partie de la publication source. L’ancienne migration `drizzle/0000_jittery_mongoose.sql`, non référencée par le journal Drizzle et incompatible avec l’application KAKÈLAB, a été retirée.
 
 ## Adaptation locale contrôlée
 
