@@ -1,18 +1,20 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
+import { useIsEnglish } from "@/lib/useIsEnglish";
 
 const DISCLAIMER_KEY = "cn_disclaimer_v1";
 const CONSENT_KEY = "cn_consent_v1";
 
 export function MedicalDisclaimerBanner() {
+  const en = useIsEnglish();
   const [visible, setVisible] = useState(false);
   useEffect(() => { try { setVisible(localStorage.getItem(DISCLAIMER_KEY) !== "accepted"); } catch { setVisible(true); } }, []);
   if (!visible) return null;
   return (
-    <aside className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-3xl rounded-2xl border border-[#b9d8cc] bg-[#0d2b36] p-4 text-white shadow-2xl" role="region" aria-label="Avertissement médical">
-      <p className="text-sm leading-6">KAKÈLAB est un outil d'aide à la réflexion. Il ne remplace pas l'avis d'un professionnel de santé.</p>
-      <Button className="mt-3 bg-[#b7e0cf] text-[#0d2b36] hover:bg-white" onClick={() => { try { localStorage.setItem(DISCLAIMER_KEY, "accepted"); } catch { /* Reading remains available when storage is blocked. */ } setVisible(false); }}>J'ai compris</Button>
+    <aside className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-3xl rounded-2xl border border-[#b9d8cc] bg-[#0d2b36] p-4 text-white shadow-2xl" role="region" aria-label={en ? "Medical notice" : "Avertissement médical"}>
+      <p className="text-sm leading-6">{en ? "KAKÈLAB is a decision-support aid. It does not replace the advice of a health professional." : "KAKÈLAB est un outil d'aide à la réflexion. Il ne remplace pas l'avis d'un professionnel de santé."}</p>
+      <Button className="mt-3 bg-[#b7e0cf] text-[#0d2b36] hover:bg-white" onClick={() => { try { localStorage.setItem(DISCLAIMER_KEY, "accepted"); } catch { /* Reading remains available when storage is blocked. */ } setVisible(false); }}>{en ? "I understand" : "J'ai compris"}</Button>
     </aside>
   );
 }
