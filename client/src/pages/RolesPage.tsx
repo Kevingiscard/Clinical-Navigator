@@ -35,7 +35,7 @@ export default function RolesPage() {
         <button type="button" className={"pf-chip" + (sel === "" ? " is-on" : "")} aria-pressed={sel === ""} onClick={() => setSel("")}>Tous les rôles</button>
         {roles.map(r => <button key={r.id} type="button" className={"pf-chip" + (sel === r.id ? " is-on" : "")} aria-pressed={sel === r.id} onClick={() => setSel(r.id)}>{r.name}</button>)}
       </div>
-      <div className="pf-grid" aria-live="polite">{shown.map(r => <article key={r.id} className="pf-card" id={r.id}><p className="pf-role">{r.name}</p><h3>{r.goal}</h3><ol className="pf-steps">{r.steps.map(s => <li key={s.href + s.label}><Link href={s.href}>{s.label} <ArrowRight size={14} aria-hidden="true" /></Link></li>)}</ol></article>)}</div>
+      <div className="pf-grid" aria-live="polite">{shown.map(r => <article key={r.id} className="pf-card" id={r.id}><p className="pf-role">{r.name}</p><h3 aria-level={2}>{r.goal}</h3><ol className="pf-steps">{r.steps.map(s => <li key={s.href + s.label}><Link href={s.href}>{s.label} <ArrowRight size={14} aria-hidden="true" /></Link></li>)}</ol></article>)}</div>
     </section>
     <section className="container pf-section" id="metiers">
       <h2 className="pf-h2">Métiers complémentaires</h2>
@@ -46,7 +46,7 @@ export default function RolesPage() {
         {poles.map(p => <button key={p.id} type="button" className={"pf-chip" + (pole === p.id ? " is-on" : "")} aria-pressed={pole === p.id} onClick={() => setPole(p.id)}>{p.name}</button>)}
       </div>
       <p role="status" className="pf-count">{extra.length} métier{extra.length > 1 ? "s" : ""} affiché{extra.length > 1 ? "s" : ""}.</p>
-      <div className="pf-grid">{extra.map(r => <article key={r.id} className="pf-card" id={r.id}><p className="pf-role">{poles.find(p => p.id === r.pole)?.name}</p><h3>{r.name}</h3><p>{r.focus}</p>{r.refs.length > 0 ? <ul className="pf-steps">{r.refs.map(x => <li key={x.url}><a href={x.url} target="_blank" rel="noopener noreferrer">{x.label}</a></li>)}</ul> : null}<p className="pf-confirm"><strong>À confirmer.</strong> {(c => c.charAt(0).toUpperCase() + c.slice(1))(r.confirm.replace(/^À confirmer : /, ""))}</p></article>)}</div>
+      <div className="pf-grid">{extra.map(r => <article key={r.id} className="pf-card" id={r.id}><p className="pf-role">{poles.find(p => p.id === r.pole)?.name}</p><h3 aria-level={2}>{r.name}</h3><p>{r.focus}</p>{r.refs.length > 0 ? <ul className="pf-steps">{r.refs.map(x => <li key={x.url}><a href={x.url} target="_blank" rel="noopener noreferrer">{x.label}</a></li>)}</ul> : null}<p className="pf-confirm"><strong>À confirmer.</strong> {(c => c.charAt(0).toUpperCase() + c.slice(1))(r.confirm.replace(/^À confirmer : /, ""))}</p></article>)}</div>
     </section>
     <section className="pf-note"><div className="container"><ShieldCheck size={20} aria-hidden="true" /><p><strong>Données fictives uniquement.</strong> Ces parcours aident à réfléchir et à s'entraîner. Le protocole, les procédures de votre structure et les textes locaux en vigueur priment toujours.</p></div></section>
   </div></ClinicalShell>;
