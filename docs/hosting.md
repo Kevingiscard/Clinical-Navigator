@@ -1,6 +1,7 @@
-# Hébergement de Clinical Navigator
+# Hébergement de KAKÈLAB
 
-Clinical Navigator est déployable selon deux modes explicites. Le mode statique sert les parcours publics sans backend et signale les fonctions compte/données/admin indisponibles ; le mode full-stack active les routes tRPC et les fonctions serveur uniquement lorsqu’un backend réellement joignable est configuré.
+
+KAKÈLAB est déployable selon deux modes explicites. Le mode statique sert les parcours publics sans backend et signale les fonctions compte/données/admin indisponibles ; le mode full-stack active les routes tRPC et les fonctions serveur uniquement lorsqu’un backend réellement joignable est configuré.
 
 ## Build recommandé
 
