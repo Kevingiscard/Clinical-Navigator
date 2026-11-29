@@ -49,6 +49,7 @@ export const navGroups: NavGroup[] = [
     tagline: "Documents, références et outils gratuits à adapter.",
     items: [
       { href: "/fr/ressources", labelKey: "resources", description: "Catalogue de ressources gratuites étiquetées et glossaire." },
+      { href: "/fr/referentiels-essais", labelKey: "standards", description: "ICH E6(R3), SPIRIT 2025, CONSORT 2025 : ce que publient les sites officiels, avec dates." },
       { href: "/fr/modeles", labelKey: "templates", description: "Modèles de documents prêts à adapter, avec exemple rempli." },
       { href: "/fr/consentement-audio", labelKey: "consentAudio", description: "Explication audio par la synthèse vocale du navigateur." },
     ],
