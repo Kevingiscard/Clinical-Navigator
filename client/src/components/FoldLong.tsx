@@ -40,7 +40,7 @@ export function FoldLong() {
   const [loc] = useLocation();
   useEffect(() => {
     let timer = 0;
-    const run = () => { window.clearTimeout(timer); timer = window.setTimeout(() => { const root = document.querySelector("main"); if (root) fold(root); }, 250); };
+    const run = () => { window.clearTimeout(timer); timer = window.setTimeout(() => { if (/\/(confidentialite|privacy|mentions-legales|conditions|terms|mes-donnees)\/?$/.test(window.location.pathname)) return; const root = document.querySelector("main"); if (root) fold(root); }, 250); };
     const obs = new MutationObserver(run);
     obs.observe(document.body, { childList: true, subtree: true });
     run();
