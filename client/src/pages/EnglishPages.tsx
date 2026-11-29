@@ -11,7 +11,7 @@ import "@/styles/author-portrait.css";
 
 const ORIGIN = "https://labkake-africa.pages.dev";
 const ISSUES_URL = "https://github.com/Kevingiscard/Clinical-Navigator/issues/new";
-const navKeys = ["status", "method", "cite", "sources", "limits", "privacy", "terms", "how", "about", "author", "contact"];
+const navKeys = ["tools", "status", "method", "cite", "sources", "limits", "privacy", "terms", "how", "about", "author", "contact"];
 
 function setLink(rel: string, attrs: Record<string, string>) {
   const el = document.createElement("link");
@@ -21,7 +21,7 @@ function setLink(rel: string, attrs: Record<string, string>) {
   document.head.appendChild(el);
 }
 
-function useEnglishMeta(key: string, title: string, description: string) {
+export function useEnglishMeta(key: string, title: string, description: string) {
   useEffect(() => {
     const route = enRoutes[key];
     const enUrl = `${ORIGIN}${route.en === "/en" ? "/en/" : `${route.en}/`}`;
@@ -47,7 +47,7 @@ function useEnglishMeta(key: string, title: string, description: string) {
   }, [key, title, description]);
 }
 
-function EnShell({ children, current }: { children: ReactNode; current: string }) {
+export function EnShell({ children, current }: { children: ReactNode; current: string }) {
   const frHref = enRoutes[current].fr;
   return <div lang="en">
     <header className="sticky top-0 z-40 border-b border-[#dfe9e6]/90 bg-[#f8fbfa]/95">
@@ -57,7 +57,7 @@ function EnShell({ children, current }: { children: ReactNode; current: string }
           <span className="leading-none"><span className="block text-[0.7rem] font-bold uppercase tracking-[0.18em] text-[#58716f]">Clinical research</span><span className="mt-1 block font-serif text-xl font-bold tracking-tight text-[#0d2b36]">KAKÈLAB</span></span>
         </Link>
         <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold text-[#123c40]">
-          {["status", "method", "limits", "author"].map(key => <Link key={key} href={enRoutes[key].en} aria-current={current === key ? "page" : undefined} className={current === key ? "underline" : "no-underline hover:underline"}>{enLabels[key]}</Link>)}
+          {["tools", "status", "method", "limits", "author"].map(key => <Link key={key} href={enRoutes[key].en} aria-current={current === key ? "page" : undefined} className={current === key ? "underline" : "no-underline hover:underline"}>{enLabels[key]}</Link>)}
           <Link href={frHref} aria-label="Lire cette page en français" className="rounded-lg border border-[#cfe0da] px-3 py-1.5 text-xs font-bold text-[#294d4b] no-underline hover:bg-[#eaf3ef]">Français</Link>
         </nav>
       </div>
