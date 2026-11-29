@@ -50,10 +50,19 @@ export const navGroups: NavGroup[] = [
     items: [
       { href: "/fr/ressources", labelKey: "resources", description: "Catalogue de ressources gratuites étiquetées et glossaire." },
       { href: "/fr/modeles", labelKey: "templates", description: "Modèles de documents prêts à adapter, avec exemple rempli." },
-      { href: "/fr/consentement-cas", labelKey: "consentCases", description: "Neuf situations concrètes du consentement au Bénin." },
       { href: "/fr/consentement-audio", labelKey: "consentAudio", description: "Explication audio par la synthèse vocale du navigateur." },
-      { href: "/fr/veille", labelKey: "research", description: "Actualité réglementaire et scientifique, avec dates de revue." },
+    ],
+  },
+  {
+    id: "benin",
+    labelKey: "navBenin",
+    tagline: "Structures, éthique et consentement au Bénin et dans la région, avec dates de consultation.",
+    items: [
       { href: "/fr/afrique-ouest", labelKey: "westAfrica", description: "Structures, autorités et repères réglementaires au Bénin et dans la région." },
+      { href: "/fr/consentement-cas", labelKey: "consentCases", description: "Neuf situations concrètes du consentement au Bénin." },
+      { href: "/fr/consentement-cas", labelKey: "consentCases", description: "Neuf situations concrètes du consentement au Bénin." },
+      { href: "/fr/veille", labelKey: "research", description: "Actualité réglementaire et scientifique, avec dates de revue." },
+      { href: "/fr/veille", labelKey: "research", description: "Actualité réglementaire et scientifique, avec dates de revue." },
     ],
   },
   {
