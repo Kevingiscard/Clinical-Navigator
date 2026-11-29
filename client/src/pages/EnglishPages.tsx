@@ -11,7 +11,7 @@ import "@/styles/author-portrait.css";
 
 const ORIGIN = "https://labkake-africa.pages.dev";
 const ISSUES_URL = "https://github.com/Kevingiscard/Clinical-Navigator/issues/new";
-const navKeys = ["tools", "extended", "trialtools", "campus", "workshops", "quiz", "roles", "learning", "status", "method", "cite", "sources", "limits", "privacy", "terms", "how", "about", "author", "contact"];
+const navKeys = ["tools", "extended", "trialtools", "campus", "workshops", "quiz", "roles", "glossary", "learning", "status", "method", "cite", "sources", "limits", "privacy", "terms", "how", "about", "author", "contact"];
 
 function setLink(rel: string, attrs: Record<string, string>) {
   const el = document.createElement("link");
