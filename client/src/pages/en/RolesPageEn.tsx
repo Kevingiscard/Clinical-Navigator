@@ -9,7 +9,7 @@ import "@/styles/platform.css";
 type Step = { label: string; href: string };
 type Role = { id: string; name: string; goal: string; steps: Step[] };
 
-const GLOSS: Step = { label: "Glossary and resources (in French)", href: "/fr/ressources" };
+const GLOSS: Step = { label: "Glossary", href: "/en/glossary" };
 const roles: Role[] = [
   { id: "investigateur", name: "Investigator", goal: "Know how to react to a serious event, a delicate consent or a deviation.", steps: [{ label: "Workshops on fictional cases", href: "/en/campus-workshops" }, { label: "Consent cases (in French)", href: "/fr/consentement-cas" }, { label: "Practice quiz", href: "/en/practice-quiz" }, GLOSS] },
   { id: "arc", name: "CRA", goal: "Prepare a visit and check the consistency of source records.", steps: [{ label: "Workshops: source record and deviation", href: "/en/campus-workshops" }, { label: "Audit a trial (in French)", href: "/fr/auditer-un-essai" }, { label: "Practice quiz", href: "/en/practice-quiz" }, GLOSS] },
