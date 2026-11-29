@@ -1,3 +1,4 @@
+import { readMigrated } from "@/lib/storageKeys";
 import { EnShell, useEnglishMeta } from "@/pages/EnglishPages";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -149,12 +150,12 @@ function formatPct(v: number) { return `${(v * 100).toFixed(1)}%`; }
 
 export default function TrialDesignStudioEn() {
   useEnglishMeta("design", "Design a trial end to end", "A guided, in-browser workshop to structure a clinical trial design: question, endpoints, estimand, design, sample size, schedule, statistics, quality, protocol and audit. Nothing is sent to a server.");
-  const [study, setStudy] = useState<StudyState>(() => { try { return { ...initial, ...JSON.parse(localStorage.getItem("clinical-navigator-design-en") || "{}") }; } catch { return initial; } });
+  const [study, setStudy] = useState<StudyState>(() => { try { return { ...initial, ...JSON.parse(readMigrated("kakelab-design-en", "clinical-navigator-design-en") || "{}") }; } catch { return initial; } });
   const [step, setStep] = useState<StepId>("question");
   const [savedAt, setSavedAt] = useState<string | null>(null);
   const [challengeOpen, setChallengeOpen] = useState(false);
 
-  useEffect(() => { localStorage.setItem("clinical-navigator-design-en", JSON.stringify(study)); setSavedAt(new Date().toLocaleString("en-GB")); }, [study]);
+  useEffect(() => { localStorage.setItem("kakelab-design-en", JSON.stringify(study)); setSavedAt(new Date().toLocaleString("en-GB")); }, [study]);
 
   const update = <K extends keyof StudyState>(key: K, value: StudyState[K]) => setStudy(prev => ({ ...prev, [key]: value }));
   const alpha = Math.max(0.0001, Math.min(0.5, Number(study.alpha) || 0.05));
@@ -192,7 +193,7 @@ export default function TrialDesignStudioEn() {
   const currentStep = steps[activeIndex];
 
   return <EnShell current="design">
-    <section className="border-b border-[#dce9e4] bg-[#edf5f1]"><div className="container py-8"><Link href="/en" className="inline-flex items-center gap-2 text-sm font-bold text-[#1c7566]"><ArrowLeft className="h-4 w-4" />Home</Link><div className="mt-6 flex flex-wrap items-end justify-between gap-5"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-[#365f56]">Clinical Trial Design Studio · v4.0</p><h1 className="mt-2 font-serif text-4xl font-bold tracking-tight text-[#0d2b36] sm:text-5xl">Design a trial end to end</h1><p className="mt-3 max-w-3xl text-lg leading-8 text-[#526b67]">A guided workshop that links question, endpoints, estimand, design, sample size, schedule, statistics, quality, protocol, registration and audit. The calculations are planning tools and require methodological validation.</p></div><div className="flex items-center gap-2"><Button onClick={exportDesign} variant="outline" className="border-[#b8d7cd]"><Download className="mr-2 h-4 w-4" />Export</Button><Button onClick={() => { localStorage.setItem("clinical-navigator-design-en", JSON.stringify(study)); setSavedAt(new Date().toLocaleString("en-GB")); }} className="bg-[#0d2b36]"><Save className="mr-2 h-4 w-4" />Save</Button></div></div>{savedAt && <p className="mt-3 text-xs text-[#6a817c]">Local draft saved · {savedAt}</p>}</div></section>
+    <section className="border-b border-[#dce9e4] bg-[#edf5f1]"><div className="container py-8"><Link href="/en" className="inline-flex items-center gap-2 text-sm font-bold text-[#1c7566]"><ArrowLeft className="h-4 w-4" />Home</Link><div className="mt-6 flex flex-wrap items-end justify-between gap-5"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-[#365f56]">Clinical Trial Design Studio · v4.0</p><h1 className="mt-2 font-serif text-4xl font-bold tracking-tight text-[#0d2b36] sm:text-5xl">Design a trial end to end</h1><p className="mt-3 max-w-3xl text-lg leading-8 text-[#526b67]">A guided workshop that links question, endpoints, estimand, design, sample size, schedule, statistics, quality, protocol, registration and audit. The calculations are planning tools and require methodological validation.</p></div><div className="flex items-center gap-2"><Button onClick={exportDesign} variant="outline" className="border-[#b8d7cd]"><Download className="mr-2 h-4 w-4" />Export</Button><Button onClick={() => { localStorage.setItem("kakelab-design-en", JSON.stringify(study)); setSavedAt(new Date().toLocaleString("en-GB")); }} className="bg-[#0d2b36]"><Save className="mr-2 h-4 w-4" />Save</Button></div></div>{savedAt && <p className="mt-3 text-xs text-[#6a817c]">Local draft saved · {savedAt}</p>}</div></section>
 
     <section className="container py-8"><div className="grid gap-6 lg:grid-cols-[270px_1fr]">
       <aside className="h-fit rounded-2xl border border-[#dbe8e3] bg-white p-4 shadow-sm lg:sticky lg:top-24"><div className="mb-4 rounded-xl bg-[#0d2b36] p-4 text-white"><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#a6d6c6]">Design Health</p><p className="mt-2 text-3xl font-bold">{completeness}%</p><p className="mt-1 text-xs text-[#c7ddd7]">Indicative structural completeness</p></div><div className="grid gap-1">{steps.map(([id, label], index) => <button type="button" key={id} onClick={() => setStep(id)} className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm ${step === id ? "bg-[#e7f3ed] font-bold text-[#0d5b52]" : "text-[#526d68] hover:bg-[#f3f7f5]"}`}><span className={`flex h-6 w-6 items-center justify-center rounded-full text-xs ${index <= activeIndex ? "bg-[#2b8372] text-white" : "bg-[#eaf0ee] text-[#4f6660]"}`}>{index + 1}</span>{label}</button>)}</div></aside>
