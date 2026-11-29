@@ -85,13 +85,13 @@ export const enAuthor = {
     "In 2023, the course turns to France and clinical research: an internship as a clinical research associate at CLINACT, during which he monitors four clinical trials, and a clinical research associate training course at Sup Santé the same year.",
     "From January 2024 to January 2026, the University of Bordeaux entrusts him with the operational coordination of the GERONTE-FRONE study: twelve investigator centres in France, with partners in Ireland and the Netherlands. Follow-up of inclusions, data entry in the eCRF (MACRO v4), follow-up of serious adverse events: the daily reality of a multicentre trial.",
   ],
-  stats: [["12", "investigator centres coordinated for the GERONTE-FRONE study"], ["4", "clinical trials monitored during his CLINACT internship"], ["3", "countries involved in GERONTE-FRONE: France, Ireland, the Netherlands"], ["HSK 4", "official Mandarin level"]],
+  stats: [["12", "investigator centres coordinated for the GERONTE-FRONE study"], ["4", "clinical trials monitored during his CLINACT internship"], ["3", "countries involved in GERONTE-FRONE: France, Ireland, the Netherlands"]],
   route: [["2019 · Jiamusi, China", "Bachelor of medicine and surgery"], ["2022 · Jiamusi, China", "Master of clinical medicine, oncology track"], ["2022-2023 · Cotonou, Benin", "ENABEL: project manager, palliative care"], ["2023 · France", "Clinical research associate internship, CLINACT; CRA training, Sup Santé"], ["2024-2026 · Bordeaux, France", "Coordination of the GERONTE-FRONE study, University of Bordeaux"]],
   quote: "\"Bring Europe's resources to West Africa.\"",
   project: [
     "KAKÈLAB is a free site that brings together, in one place, the tools, training and resources of clinical research, adapted to Benin and West Africa. It is meant for all levels and all roles, patients included.",
     "He is also the sole author of Café Bénin, a complete site about coffee, designed and written by himself.",
   ],
-  quality: ["Clinical research associate training, Sup Santé (2023).", "FORMATIS certificates: good clinical practice (GCP), European Regulation 536/2014, GDPR.", "ICH-GCP, revision R2.", "Mandarin: official level HSK 4."],
+  quality: ["Clinical research associate training, Sup Santé (2023).", "FORMATIS certificates: good clinical practice (GCP), European Regulation 536/2014, GDPR.", "ICH-GCP, revision R2."],
   linkedin: "https://www.linkedin.com/in/giscard-kevin-hounsinou-bb978baa/",
 };
