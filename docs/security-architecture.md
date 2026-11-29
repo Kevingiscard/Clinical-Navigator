@@ -1,6 +1,6 @@
 # Architecture de sécurité
 
-Clinical Navigator applique une défense en profondeur adaptée à un outil méthodologique qui ne doit pas recevoir de données patient.
+KAKÈLAB applique une défense en profondeur adaptée à un outil méthodologique qui ne doit pas recevoir de données patient.
 
 | Couche | Contrôle |
 |---|---|
