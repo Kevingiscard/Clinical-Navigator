@@ -52,7 +52,7 @@ const guidedCase = [
     title: "Check the applicable framework",
     does: "The Benin & West Africa page lists the structures to know and what must be confirmed in the texts in force.",
     doesNot: "It replaces neither the opinion of the ethics committee nor the current official procedure.",
-    href: "/fr/afrique-ouest",
+    href: "/en/west-africa",
     action: "See the regional landmarks",
   },
   {
@@ -76,7 +76,7 @@ const pathSteps = [
   { id: "reflexes", title: "Check your reflexes", text: "Starting quiz, role-play, a different second quiz, explained review.", href: "/en/practice-quiz", action: "Test yourself" },
   { id: "question", title: "Define your question", text: "Turn an idea into a structured question, with objectives and outcome measures.", href: "/en/trial-design", action: "Design workshop" },
   { id: "cas", title: "Explore the scenarios", text: "See how concrete situations are handled: visits, consent, deviations, safety.", href: "/fr/explorer", action: "Explore the scenarios" },
-  { id: "cadre", title: "Place the Benin & regional framework", text: "Authorities, ethics, consent: identify the structures and what remains to be confirmed in the texts.", href: "/fr/afrique-ouest", action: "Benin & West Africa" },
+  { id: "cadre", title: "Place the Benin & regional framework", text: "Authorities, ethics, consent: identify the structures and what remains to be confirmed in the texts.", href: "/en/west-africa", action: "Benin & West Africa" },
   { id: "documents", title: "Prepare the documents", text: "Ready-to-adapt templates: letters, grids and outlines, with a filled-in example.", href: "/fr/modeles", action: "Document templates" },
   { id: "revue", title: "Have it checked by competent people", text: "Assemble what a reviewer expects: a project structured in the workshop, prepared documents, cited sources and precise questions. The online audit prepares this review without replacing it; it is inactive on this instance.", href: "/en/trial-design", action: "Review my project in the workshop" },
 ];
