@@ -214,7 +214,7 @@ export default function CampusPageEn() {
           <div className="flex items-center gap-3"><Compass className="h-5 w-5 text-[#2c8271]" aria-hidden="true" /><h2 className="font-serif text-2xl font-bold text-[#143c41]">Lost along the way?</h2></div>
           <p className="mt-3 flex-1 text-sm leading-6 text-[#4d6661]">If a step raises a concrete question, describe the situation in the guided path: it points to the checks to prepare, in plain language.</p>
           <div className="mt-5 flex flex-wrap gap-4">
-            <Link href="/fr/probleme" className="inline-flex items-center gap-2 text-sm font-bold text-[#1c7566] hover:text-[#0d2b36]"><BookOpenCheck className="h-4 w-4" aria-hidden="true" />Describe my situation (in French)</Link>
+            <Link href="/en/problem" className="inline-flex items-center gap-2 text-sm font-bold text-[#1c7566] hover:text-[#0d2b36]"><BookOpenCheck className="h-4 w-4" aria-hidden="true" />Describe my situation</Link>
             <Link href="/en/glossary" className="inline-flex items-center gap-2 text-sm font-bold text-[#1c7566] hover:text-[#0d2b36]">Glossary<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             <Link href="/en/scenarios" className="inline-flex items-center gap-2 text-sm font-bold text-[#1c7566] hover:text-[#0d2b36]">Scenarios<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             <Link href="/en/modules" className="inline-flex items-center gap-2 text-sm font-bold text-[#1c7566] hover:text-[#0d2b36]">Thematic modules<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
