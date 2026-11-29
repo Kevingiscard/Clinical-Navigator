@@ -21,7 +21,7 @@ const n2=(p1:number,p2:number,a:number,pow:number)=>{const za=invNorm(1-a/2),zb=
 const cont=(delta:number,sd:number,a:number,pow:number)=>Math.ceil(2*Math.pow((invNorm(1-a/2)+invNorm(pow))*sd/delta,2));
 const events=(hr:number,a:number,pow:number)=>Math.ceil(Math.pow(invNorm(1-a/2)+invNorm(pow),2)/Math.pow(Math.log(hr),2));
 function Tool({title,icon,children}:{title:string;icon:React.ReactNode;children:React.ReactNode}){return <section className="rounded-2xl border border-[#dbe8e3] bg-white p-6 shadow-sm"><div className="flex items-center gap-2 text-[#2a8171]">{icon}<h2 className="font-serif text-xl font-bold text-[#173e43]">{title}</h2></div><div className="mt-5">{children}</div></section>}
-function Field({label,children}:{label:string;children:React.ReactNode}){return <div className="grid gap-2"><Label className="font-semibold text-[#2d4d4e]">{label}</Label>{children}</div>}
+function Field({label,children}:{label:string;children:React.ReactNode}){return <label className="grid gap-2"><span className="font-semibold text-[#2d4d4e]">{label}</span>{children}</label>}
 export default function TrialToolsLab(){
  const [p1,setP1]=useState('0.30'),[p2,setP2]=useState('0.50'),[alpha,setAlpha]=useState('0.05'),[power,setPower]=useState('0.80');
  const [delta,setDelta]=useState('5'),[sd,setSd]=useState('10');
