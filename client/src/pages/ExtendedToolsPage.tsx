@@ -1,3 +1,4 @@
+import { saveFile } from "@/lib/saveFile";
 import { ClinicalShell } from "@/components/ClinicalShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -8,7 +9,7 @@ import { Link } from "wouter";
 const num = (s: string) => (s.trim() === "" ? NaN : Number(s.replace(",", ".")));
 const pct = (x: number) => `${(x * 100).toFixed(2)} %`;
 const fmt = (x: number) => x.toLocaleString("fr-FR", { maximumFractionDigits: 2 });
-function download(name: string, text: string) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + text], { type: "text/csv;charset=utf-8" })); a.download = name; a.click(); URL.revokeObjectURL(a.href); }
+function download(name: string, text: string) { saveFile(name, "\ufeff" + text, "text/csv"); }
 function Tool({ id, title, hub, children }: { id: string; title: string; hub: string; children: ReactNode }) {
   return <section id={id} aria-labelledby={`${id}-t`} className="rounded-2xl border border-[#dbe8e3] bg-white p-6 shadow-sm"><p className="text-xs font-bold uppercase tracking-wide text-[#3f635b]">{hub}</p><h2 id={`${id}-t`} className="mt-1 font-serif text-2xl font-bold text-[#17383a]">{title}</h2><div className="mt-4 grid gap-4">{children}</div></section>;
 }
