@@ -70,7 +70,7 @@ export const enHome = {
 };
 
 export const enLabels: Record<string, string> = {
-  status: "Status and versions", method: "Editorial method", cite: "How to cite", sources: "Sources", limits: "Limits", privacy: "Privacy", terms: "Terms of use", how: "How it works", about: "About", author: "Author", contact: "Contact", home: "Home",
+  status: "Status and versions", method: "Editorial method", cite: "How to cite", sources: "Sources", limits: "Limits", privacy: "Privacy", terms: "Terms of use", how: "How it works", about: "About", author: "Author", contact: "Contact", tools: "Practical tools", home: "Home",
 };
 
 export const enAuthor = {
