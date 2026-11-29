@@ -11,7 +11,7 @@ import "@/styles/author-portrait.css";
 
 const ORIGIN = "https://labkake-africa.pages.dev";
 const ISSUES_URL = "https://github.com/Kevingiscard/Clinical-Navigator/issues/new";
-const navKeys = ["tools", "extended", "trialtools", "campus", "workshops", "quiz", "roles", "glossary", "standards", "scenarios", "learning", "status", "method", "cite", "sources", "limits", "privacy", "terms", "how", "about", "author", "contact"];
+const navKeys = ["tools", "extended", "trialtools", "campus", "workshops", "quiz", "roles", "glossary", "standards", "scenarios", "modules", "learning", "status", "method", "cite", "sources", "limits", "privacy", "terms", "how", "about", "author", "contact"];
 
 function setLink(rel: string, attrs: Record<string, string>) {
   const el = document.createElement("link");
@@ -21,9 +21,10 @@ function setLink(rel: string, attrs: Record<string, string>) {
   document.head.appendChild(el);
 }
 
-export function useEnglishMeta(key: string, title: string, description: string) {
+export function useEnglishMeta(key: string, title: string, description: string, paths?: { en: string; fr: string }) {
   useEffect(() => {
-    const route = enRoutes[key];
+  useEffect(() => {
+    const route = paths ?? enRoutes[key];
     const enUrl = `${ORIGIN}${route.en === "/en" ? "/en/" : `${route.en}/`}`;
     const frUrl = `${ORIGIN}${route.fr === "/" ? "/" : `${route.fr}/`}`;
     const previousLang = document.documentElement.lang;
@@ -44,11 +45,11 @@ export function useEnglishMeta(key: string, title: string, description: string) 
       document.documentElement.lang = previousLang || "fr";
       document.querySelectorAll("link[data-en-page]").forEach(node => node.remove());
     };
-  }, [key, title, description]);
+  }, [key, title, description, paths?.en, paths?.fr]);
 }
 
-export function EnShell({ children, current }: { children: ReactNode; current: string }) {
-  const frHref = enRoutes[current].fr;
+export function EnShell({ children, current, frHref: frHrefProp }: { children: ReactNode; current: string; frHref?: string }) {
+  const frHref = frHrefProp ?? enRoutes[current].fr;
   return <div lang="en">
     <header className="sticky top-0 z-40 border-b border-[#dfe9e6]/90 bg-[#f8fbfa]/95">
       <div className="container flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
