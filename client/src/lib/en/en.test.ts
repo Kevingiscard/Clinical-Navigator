@@ -7,6 +7,8 @@ import { simulateEnrollment as frSim } from "@/lib/enrollment";
 import { simulateEnrollment as enSim } from "@/lib/en/enrollmentEn";
 import { CHECKLISTS as FR } from "@/lib/checklists";
 import { CHECKLISTS as EN } from "@/lib/en/checklistsEn";
+import * as FX from "@/lib/extTools";
+import * as EX from "@/lib/en/extToolsEn";
 
 describe("English copies compute exactly like the French originals", () => {
   it("visit window", () => {
@@ -34,5 +36,26 @@ describe("English copies compute exactly like the French originals", () => {
   });
   it("checklists have the same structure", () => {
     expect(EN.map(c => [c.id, c.items.length])).toEqual(FR.map(c => [c.id, c.items.length]));
+  });
+  it("extended tools compute exactly like the French originals", () => {
+    expect(EX.wilsonCI(10, 100, 0.95)).toEqual(FX.wilsonCI(10, 100, 0.95));
+    expect(EX.inflateForDropout(200, 15)).toEqual(FX.inflateForDropout(200, 15));
+    expect(EX.nonInferiorityBinary(0.8, 0.8, 0.1, 0.025, 0.8)).toEqual(FX.nonInferiorityBinary(0.8, 0.8, 0.1, 0.025, 0.8));
+    expect(EX.diagnosticAccuracySample(0.9, 0.9, 0.1, 0.05)).toEqual(FX.diagnosticAccuracySample(0.9, 0.9, 0.1, 0.05));
+    const ra = FX.randomizationList(["A", "B"], [1, 1], [4, 6], 24, ["S1", "S2"], 2026), rb = EX.randomizationList(["A", "B"], [1, 1], [4, 6], 24, ["S1", "S2"], 2026);
+    expect(ra.ok && rb.ok && JSON.stringify(ra.rows) === JSON.stringify(rb.rows)).toBe(true);
+    if (rb.ok) expect(EX.randToCsv(rb.rows).split("\n")[0]).toContain("order;stratum;block;arm");
+    const f = { assessed: 100, excluded: 20, randomised: 80, arms: [{ name: "A", allocated: 40, received: 39, lost: 3, analysed: 37 }, { name: "B", allocated: 40, received: 40, lost: 2, analysed: 38 }] };
+    expect(EX.checkFlow(f)).toEqual(FX.checkFlow(f));
+    expect(EX.checkFlow({ ...f, excluded: 5 }).length).toBe(FX.checkFlow({ ...f, excluded: 5 }).length);
+    const ac = { received: 100, dispensed: 60, returnedByParticipants: 5, destroyed: 10, returnedToSponsor: 5, lostOrDamaged: 2, counted: 28 };
+    expect(EX.reconcile(ac)).toEqual(FX.reconcile(ac));
+    expect(EX.saeDeadlines("2026-11-01", "mortel-menace", EX.SAE_DEFAULTS)).toEqual(FX.saeDeadlines("2026-11-01", "mortel-menace", FX.SAE_DEFAULTS));
+    const bl = [{ label: "v", unit: 25000, qty: 12 }];
+    expect(EX.budget(bl, bl, 120, 10, 5)).toEqual(FX.budget(bl, bl, 120, 10, 5));
+    const vs = [{ name: "V1", day: 7, before: 1, after: 2 }];
+    expect(EX.visitSchedule("2026-01-05", vs)).toEqual(FX.visitSchedule("2026-01-05", vs));
+    const bad = EX.wilsonCI(5, 0, 0.95); expect(bad.ok).toBe(false);
+    if (!bad.ok) expect(bad.error).toBe("Enter whole numbers: 0 ≤ events ≤ total, total > 0.");
   });
 });
