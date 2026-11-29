@@ -1,6 +1,6 @@
 # Architecture
 
-Clinical Navigator repose sur une application React, un serveur Express et des procédures tRPC typées. Le moteur d’orientation est déterministe : il rapproche les éléments généraux saisis d’un catalogue de scénarios versionnés, puis rend les actions, délais contextuels, acteurs, sources et limites explicites.
+KAKÈLAB repose sur une application React, un serveur Express et des procédures tRPC typées. Le moteur d’orientation est déterministe : il rapproche les éléments généraux saisis d’un catalogue de scénarios versionnés, puis rend les actions, délais contextuels, acteurs, sources et limites explicites.
 
 ```mermaid
 flowchart LR
