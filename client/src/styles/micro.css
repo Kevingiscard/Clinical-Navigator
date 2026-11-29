@@ -1,0 +1,22 @@
+/* Micro-animations globales, purement CSS et décoratives.
+   Tout est dans prefers-reduced-motion:no-preference : si l'utilisateur demande moins de mouvement, rien ne bouge. */
+@media (prefers-reduced-motion:no-preference){
+ @keyframes mm-view{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
+ @keyframes mm-card{from{transform:translateY(10px)}to{transform:none}}
+ /* fondu entre deux vues : <main> est recréé à chaque changement de page */
+ main#main-content{animation:mm-view .3s ease-out backwards}
+ /* apparition douce des cartes (pas d'état final transformé : rien ne reste figé) */
+ main :is(.pf-card,.cn-path-card,.cn-module-card,.cn-card-action,[class*="rounded-2xl"][class*="border"]){animation:mm-card .45s ease-out backwards}
+ /* retour visuel au survol et au clic */
+ main :is(a,button,summary,[role="tab"],[role="button"]){transition:transform .15s ease,box-shadow .2s ease,background-color .2s ease,color .2s ease,border-color .2s ease}
+ header :is(a,button),footer a{transition:transform .15s ease,background-color .2s ease,color .2s ease}
+ main :is(button:not(:disabled),[role="button"],a[class*="rounded-"]):active,header :is(a,button):active{transform:scale(.97)}
+ main :is(.pf-card,.cn-path-card,.cn-module-card,.cn-card-action):hover,main a[class*="rounded-2xl"][class*="border"]:hover{box-shadow:0 8px 22px rgba(13,43,54,.10)}
+ /* chevrons et flèches : petit décalage au survol d'un lien */
+ main a:hover>svg:last-child{transform:translateX(2px);transition:transform .15s ease}
+ main a>svg:last-child{transition:transform .15s ease}
+ html{scroll-behavior:smooth}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ main :is(.pf-card,.cn-path-card,.cn-module-card,.cn-card-action):hover,main a[class*="rounded-2xl"][class*="border"]:hover{transform:translateY(-2px)}
+}
