@@ -6,6 +6,9 @@ import { ArrowRight, Map } from "lucide-react";
 
 const secondaryPages = [
   { href: "/fr/a-propos", label: "À propos", description: "Présentation générale du projet." },
+  { href: "/fr/statut-et-versions", label: "Statut et versions", description: "Version actuelle et journal des changements." },
+  { href: "/fr/methode-editoriale", label: "Méthode éditoriale", description: "Sources, corrections et limites." },
+  { href: "/fr/comment-citer", label: "Comment citer", description: "Citation suggérée et licence CC BY 4.0." },
   { href: "/fr/contact", label: "Contact", description: "Joindre l'équipe éditoriale, sans données patient." },
   { href: "/fr/soutenir", label: "Soutenir le projet", description: "Comment soutenir KAKÈLAB." },
   { href: "/fr/confidentialite", label: "Confidentialité", description: "Ce qui reste sur votre appareil et pourquoi." },
