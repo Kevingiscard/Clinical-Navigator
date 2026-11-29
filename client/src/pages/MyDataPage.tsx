@@ -7,7 +7,7 @@ const LABELS: Array<{ test: RegExp; what: string }> = [
   { test: /^cn_visits_v1$/, what: "Les 8 dernières pages vues (pour « reprendre là où j'en étais »)" },
   { test: /^cn_campus_progress_v1$/, what: "Progression du campus (leçons terminées)" },
   { test: /^cn-module-checklist-/, what: "Cases cochées dans une checklist de module" },
-  { test: /^clinical-navigator-design/, what: "Brouillon de l'atelier « Concevoir un essai »" },
+  { test: /^(clinical-navigator|kakelab)-design/, what: "Brouillon de l'atelier « Concevoir un essai »" },
   { test: /^cn_disclaimer_v1$/, what: "Avertissement médical déjà lu" },
   { test: /^cn_static_notice_v1$/, what: "Bandeau d'information fermé" },
   { test: /^theme$/, what: "Thème d'affichage (clair ou sombre)" },
