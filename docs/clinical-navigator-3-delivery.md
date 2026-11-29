@@ -1,4 +1,4 @@
-# Clinical Navigator 3.0 — état de livraison
+# KAKÈLAB 3.0 — état de livraison
 
 ## Résultat livré
 
@@ -37,7 +37,7 @@ Le projet a été étendu à partir de la spécification fournie pour consolider
 
 ## Capacités volontairement non revendiquées
 
-Clinical Navigator ne prétend pas être un système IRT/IWRS, un eCRF, un EDC, une base de données de santé, un portail de soumission CTIS, un registre d’essais, un système de pharmacovigilance, un outil de randomisation certifié, ni une autorité réglementaire. La plateforme ne doit recevoir ni identifiant de participant, ni donnée de santé individuelle, ni document source.
+KAKÈLAB ne prétend pas être un système IRT/IWRS, un eCRF, un EDC, une base de données de santé, un portail de soumission CTIS, un registre d’essais, un système de pharmacovigilance, un outil de randomisation certifié, ni une autorité réglementaire. La plateforme ne doit recevoir ni identifiant de participant, ni donnée de santé individuelle, ni document source.
 
 La spécification jointe s’interrompt au début de la définition détaillée d’un incident. Les structures d’incident, release, backup et auto-réparation sont donc préparées de manière prudente, sans inventer les exigences manquantes. Une version complète de la fin du document permettrait de les affiner avant toute activation.
 
