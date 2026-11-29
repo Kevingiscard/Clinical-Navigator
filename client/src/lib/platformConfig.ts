@@ -56,6 +56,6 @@ export const faq: Faq[] = [
   { q: "Y a-t-il une intelligence artificielle ?", a: "Pas d'IA générative active. Le guide actuel rapproche des contenus du site et s'abstient quand la correspondance est faible. Un assistant avec références ne sera activé qu'après un test réel." },
   { q: "D'où viennent les informations réglementaires ?", a: "Des pages officielles des autorités, avec leur date de consultation. Ce qui n'est pas confirmé est indiqué comme tel." },
   { q: "Est-ce vraiment gratuit ?", a: "Oui. Tout est gratuit." },
-  { q: "Où sont stockées mes données ?", a: "Sur votre appareil (navigateur) pour la progression. Le site est servi par Tencent EdgeOne. Voir la page Mes données." },
+  { q: "Où sont stockées mes données ?", a: "Sur votre appareil (navigateur) pour la progression. Le site est servi par Cloudflare Pages. Voir la page Mes données." },
   { q: "Comment signaler une erreur ou demander un contenu ?", a: "Via la page Contact, qui renvoie vers le suivi public du projet sur GitHub. Ne joignez aucune donnée patient." },
 ];
