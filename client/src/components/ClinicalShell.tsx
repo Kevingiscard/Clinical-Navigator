@@ -84,7 +84,7 @@ export function ClinicalShell({ children }: { children: React.ReactNode }) {
             </span>
           </Link>
         </div>
-        <nav ref={navRef} className="hidden items-center gap-1 lg:flex" aria-label="Navigation principale">
+        <nav ref={navRef} className="hidden items-center gap-0.5 lg:flex xl:gap-1" aria-label="Navigation principale">
           {navGroups.map((group, index) => (
             <div key={group.id} className="relative">
               <button
@@ -93,7 +93,7 @@ export function ClinicalShell({ children }: { children: React.ReactNode }) {
                 aria-expanded={openGroup === group.id}
                 aria-controls={`nav-panel-${group.id}`}
                 onClick={() => setOpenGroup(openGroup === group.id ? null : group.id)}
-                className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${groupIsActive(group) ? "bg-[#e7f3ed] text-[#0d5b52]" : "text-[#49615f] hover:bg-[#edf3f0] hover:text-[#0d2b36]"}`}
+                className={`flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-[13px] font-medium xl:gap-1.5 xl:px-3 xl:text-sm transition-colors ${groupIsActive(group) ? "bg-[#e7f3ed] text-[#0d5b52]" : "text-[#49615f] hover:bg-[#edf3f0] hover:text-[#0d2b36]"}`}
               >
                 {t(group.labelKey)}
                 <ChevronDown className={`h-3.5 w-3.5 transition-transform ${openGroup === group.id ? "rotate-180" : ""}`} aria-hidden="true" />
@@ -105,7 +105,7 @@ export function ClinicalShell({ children }: { children: React.ReactNode }) {
         <div className="flex items-center gap-1 sm:gap-2">
           <SiteSearch />
           <LanguageSwitcher />
-          <Link href="/fr/probleme" className="hidden rounded-lg bg-[#0d2b36] px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-[#164451] sm:inline-flex">Démarrer <ChevronRight className="ml-1 h-4 w-4" /></Link>
+          <Link href="/fr/probleme" className="hidden rounded-lg bg-[#0d2b36] px-3 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-[#164451] sm:inline-flex xl:px-4">Démarrer <ChevronRight className="ml-1 h-4 w-4" /></Link>
           <button ref={menuButton} type="button" onClick={() => setOpen(!open)} className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#cfe0da] text-[#0d2b36] lg:hidden" aria-expanded={open} aria-controls="cn-mobile-nav" aria-label={open ? "Fermer la navigation" : "Ouvrir la navigation"}>{open ? <X /> : <Menu />}</button>
         </div>
       </div>
@@ -141,7 +141,7 @@ export function ClinicalShell({ children }: { children: React.ReactNode }) {
         })}
       </ol>
     </nav> : null}
-    <main id="main-content" tabIndex={-1}>{children}</main>
+    <main key={location} id="main-content" tabIndex={-1}>{children}</main>
     <footer className="mt-16 border-t border-[#dfe9e6] bg-[#edf4f1]">
       <div className="container py-12">
         <div className="max-w-xl">
