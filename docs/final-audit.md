@@ -1,4 +1,4 @@
-# Audit final initial — Clinical Navigator
+# Audit final initial — KAKÈLAB
 
 **Date de l’audit :** 2026-08-16  
 **Branche :** `feat/v2-finale`  
@@ -28,7 +28,7 @@
 | AUD-017 | Les tests de conception complète en 17 étapes, calculs statistiques et moteur de cohérence ne sont pas tous présents. | P2 | `client/src/pages/TrialDesign*`, `server/studyDesign*` | Les fonctionnalités existent partiellement, mais le chaînage exhaustif demandé n’est pas démontré. | Cartographier les étapes et ajouter règles/test dédiés avant toute promesse de validation. | unit/integration design tests | OPEN |
 | AUD-018 | L’application utilise encore des avertissements Browserslist et gros chunks lazy. | P3 | build | Données de compatibilité anciennes et modules lourds de la zone outils. | Mettre à jour Browserslist contrôlée et poursuivre le code-splitting. | build/budget/Lighthouse | OPEN |
 | AUD-019 | Aucun test offline de service worker avec réseau coupé n’a été exécuté dans la validation actuelle. | P1 | PWA | Les fichiers sont générés et vérifiés ; l’installation et la mise à jour réelle exigent un test navigateur dédié. | Ajouter test Playwright service worker/cache/offline et mise à jour contrôlée. | PWA E2E | OPEN |
-| AUD-020 | La release ne peut pas être appelée certifiée, validée FDA/EMA, HDS, ISO ou HIPAA. | P0 | claims globaux | Aucune certification externe officielle n’a été fournie. | Utiliser `Clinical Navigator — Production Candidate` et publier les limites. | claims scan + revue humaine | REQUIRED |
+| AUD-020 | La release ne peut pas être appelée certifiée, validée FDA/EMA, HDS, ISO ou HIPAA. | P0 | claims globaux | Aucune certification externe officielle n’a été fournie. | Utiliser `KAKÈLAB — Production Candidate` et publier les limites. | claims scan + revue humaine | REQUIRED |
 
 ## Résultats déjà exécutés
 
