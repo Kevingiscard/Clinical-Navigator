@@ -17,6 +17,7 @@ export const enRoutes: Record<string, { en: string; fr: string }> = {
   glossary: { en: "/en/glossary", fr: "/fr/ressources" },
   standards: { en: "/en/trial-standards", fr: "/fr/referentiels-essais" },
   scenarios: { en: "/en/scenarios", fr: "/fr/scenarios" },
+  modules: { en: "/en/modules", fr: "/fr/modules" },
   roles: { en: "/en/roles", fr: "/fr/campus/roles" },
   quiz: { en: "/en/practice-quiz", fr: "/fr/entrainement" },
   workshops: { en: "/en/campus-workshops", fr: "/fr/campus/ateliers" },
@@ -28,11 +29,13 @@ export const enRoutes: Record<string, { en: string; fr: string }> = {
 export function frToEnPath(path: string): string | null {
   const clean = path.replace(/\/$/, "") || "/";
   const hit = Object.values(enRoutes).find(r => r.fr === clean);
+  if (!hit && clean.startsWith("/fr/modules/")) return `/en${clean.slice(3)}`;
   return hit ? hit.en : null;
 }
 export function enToFrPath(path: string): string | null {
   const clean = path.replace(/\/$/, "") || "/";
   const hit = Object.values(enRoutes).find(r => r.en === clean);
+  if (!hit && clean.startsWith("/en/modules/")) return `/fr${clean.slice(3)}`;
   return hit ? hit.fr : null;
 }
 
