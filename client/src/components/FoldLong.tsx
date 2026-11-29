@@ -29,7 +29,7 @@ function fold(root: Element) {
     btn.type = "button";
     btn.className = "cn-fold-btn";
     let open = false;
-    const render = () => { btn.textContent = open ? "Réduire la liste" : `Voir les ${hidden.length} autres`; btn.setAttribute("aria-expanded", String(open)); };
+    const render = () => { const en = /^\/en(\/|$)/.test(window.location.pathname); btn.textContent = open ? (en ? "Collapse the list" : "Réduire la liste") : (en ? `Show the other ${hidden.length}` : `Voir les ${hidden.length} autres`); btn.setAttribute("aria-expanded", String(open)); };
     btn.addEventListener("click", () => { open = !open; hidden.forEach(k => open ? k.removeAttribute("data-cn-fold") : k.setAttribute("data-cn-fold", "1")); render(); });
     render();
     el.insertAdjacentElement("afterend", btn);
