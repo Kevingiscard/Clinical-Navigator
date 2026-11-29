@@ -1,6 +1,6 @@
 # Export, sauvegarde et restauration
 
-Clinical Navigator sépare les éléments de travail de trois manières : le code et les contenus versionnés dans le dépôt, les données applicatives dans la base, et les médias éventuels dans le stockage objet. Une restauration fiable exige de considérer ces trois couches conjointement.
+KAKÈLAB sépare les éléments de travail de trois manières : le code et les contenus versionnés dans le dépôt, les données applicatives dans la base, et les médias éventuels dans le stockage objet. Une restauration fiable exige de considérer ces trois couches conjointement.
 
 | Élément | Contenu | Cadence recommandée | Méthode de restauration |
 |---|---|---|---|
