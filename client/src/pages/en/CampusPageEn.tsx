@@ -13,7 +13,7 @@ const wings = [
     icon: GraduationCap,
     title: "Learn",
     text: "Understand the concepts level by level, from beginner to expert, with the built-in bilingual guide.",
-    href: "/fr/formation",
+    href: "/en/training",
     action: "Follow the training",
   },
   {
@@ -72,7 +72,7 @@ const guidedCase = [
 ];
 
 const pathSteps = [
-  { id: "bases", title: "Lay the foundations", text: "Core concepts: phases, roles, participant safety.", href: "/fr/formation", action: "Training · Beginner level" },
+  { id: "bases", title: "Lay the foundations", text: "Core concepts: phases, roles, participant safety.", href: "/en/training", action: "Training · Beginner level" },
   { id: "reflexes", title: "Check your reflexes", text: "Starting quiz, role-play, a different second quiz, explained review.", href: "/fr/entrainement", action: "Test yourself" },
   { id: "question", title: "Define your question", text: "Turn an idea into a structured question, with objectives and outcome measures.", href: "/fr/concevoir-un-essai", action: "Design workshop" },
   { id: "cas", title: "Explore the scenarios", text: "See how concrete situations are handled: visits, consent, deviations, safety.", href: "/fr/explorer", action: "Explore the scenarios" },
@@ -133,7 +133,7 @@ export default function CampusPageEn() {
             <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#e8f5ef] text-[#2c8271]"><wing.icon className="h-5 w-5" aria-hidden="true" /></span>
             <h3 className="mt-4 font-serif text-2xl font-bold text-[#143c41]">{wing.title}</h3>
             <p className="mt-2 flex-1 text-sm leading-6 text-[#4d6661]">{wing.text}</p>
-            <Link href={wing.href} className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#1c7566] hover:text-[#0d2b36]">{wing.action} (in French) <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+            <Link href={wing.href} className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#1c7566] hover:text-[#0d2b36]">{wing.action}{wing.href.startsWith("/fr/") ? " (in French)" : ""} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
           </article>
         ))}
       </div>
@@ -167,7 +167,7 @@ export default function CampusPageEn() {
                   </p>
                   <p className="mt-1 text-sm leading-6 text-[#4d6661]">{step.text}</p>
                 </div>
-                <Link href={step.href} className="inline-flex items-center gap-2 self-center text-sm font-bold text-[#1c7566] hover:text-[#0d2b36]">{step.action} (in French) <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+                <Link href={step.href} className="inline-flex items-center gap-2 self-center text-sm font-bold text-[#1c7566] hover:text-[#0d2b36]">{step.action}{step.href.startsWith("/fr/") ? " (in French)" : ""} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
               </li>
             );
           })}
@@ -191,7 +191,7 @@ export default function CampusPageEn() {
                 <p className="rounded-lg bg-[#f0f8f3] p-3 text-sm leading-6 text-[#33524c]"><span className="font-bold text-[#207666]">What the site does: </span>{item.does}</p>
                 <p className="rounded-lg bg-[#fdf7ea] p-3 text-sm leading-6 text-[#6b4f1d]"><span className="font-bold">What it does not do: </span>{item.doesNot}</p>
               </div>
-              <Link href={item.href} className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-[#1c7566] hover:text-[#0d2b36]">{item.action} (in French) <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              <Link href={item.href} className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-[#1c7566] hover:text-[#0d2b36]">{item.action}{item.href.startsWith("/fr/") ? " (in French)" : ""} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </li>
           ))}
         </ol>
