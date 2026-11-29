@@ -22,6 +22,7 @@ export const enRoutes: Record<string, { en: string; fr: string }> = {
   quiz: { en: "/en/practice-quiz", fr: "/fr/entrainement" },
   workshops: { en: "/en/campus-workshops", fr: "/fr/campus/ateliers" },
   design: { en: "/en/trial-design", fr: "/fr/concevoir-un-essai" },
+  westafrica: { en: "/en/west-africa", fr: "/fr/afrique-ouest" },
   trialtools: { en: "/en/trial-design-tools", fr: "/fr/concevoir-un-essai/outils" },
   extended: { en: "/en/extended-tools", fr: "/fr/outils-etendus" },
   home: { en: "/en", fr: "/" },
