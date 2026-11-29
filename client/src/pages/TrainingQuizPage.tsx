@@ -260,7 +260,7 @@ export default function TrainingQuizPage() {
                   <p className={`text-xs font-bold uppercase tracking-wide ${t.validated ? "text-[#207666]" : "text-[#b07a2a]"}`}>{t.validated ? "Contenu vérifié, sources datées" : "Exemple à valider"}</p>
                   <h3 className="mt-2 font-serif text-lg font-bold text-[#11373d]">{t.title}</h3>
                   <p className="mt-1 text-sm leading-6 text-[#536d67]">{t.note}</p>
-                  <p className="mt-2 text-xs text-[#718682]">Quiz de départ ({t.questions.length} questions) + mise en situation{t.questionsB.length > 0 ? ` + second quiz (${t.questionsB.length} questions différentes)` : ""}</p>
+                  <p className="mt-2 text-xs text-[#566a66]">Quiz de départ ({t.questions.length} questions) + mise en situation{t.questionsB.length > 0 ? ` + second quiz (${t.questionsB.length} questions différentes)` : ""}</p>
                 </button>
                 <button onClick={() => startComposed(ai, tix)} className="mt-3 inline-block rounded-lg border border-[#b9d6ca] px-3 py-2 text-xs font-bold text-[#17645c] hover:bg-[#eef6f2]">Nouvelle session mélangée — mêmes questions de la banque, ordre et options mélangés ; aucune question n'est générée automatiquement.</button>
               </div>
@@ -323,7 +323,7 @@ export default function TrainingQuizPage() {
               </ul>
             </div>
           ) : <p className="mt-3 text-sm leading-6 text-[#536d67]">Aucune erreur. La compréhension réelle se confirme dans l'échange, pas par un score.</p>}
-          <p className="mt-4 text-xs leading-5 text-[#718682]">Votre bilan n'est pas enregistré et disparaît en quittant la page. Il ne vaut ni certification, ni qualification, ni consentement.</p>
+          <p className="mt-4 text-xs leading-5 text-[#566a66]">Votre bilan n'est pas enregistré et disparaît en quittant la page. Il ne vaut ni certification, ni qualification, ni consentement.</p>
           {(() => {
             const known = new Map<string, string>([...topic.questions, ...topic.questionsB].map(q => [qid(q.q), q.q]));
             const rows = (stats?.top ?? []).filter(r => known.has(r.q)).slice(0, 3);
@@ -339,7 +339,7 @@ export default function TrainingQuizPage() {
         </div>
       )}
 
-      <p className="mt-8 text-xs [overflow-wrap:anywhere] leading-5 text-[#718682]">Pistes d'évolution, non intégrées : banques de questions par sujet, nouvelles mises en situation à chaque session, suivi de progression (demanderait comptes ou stockage, avec son propre encadrement). Voir aussi : <Link className="underline" href="/fr/consentement-cas">chaque cas de figure du consentement</Link>.</p>
+      <p className="mt-8 text-xs [overflow-wrap:anywhere] leading-5 text-[#566a66]">Pistes d'évolution, non intégrées : banques de questions par sujet, nouvelles mises en situation à chaque session, suivi de progression (demanderait comptes ou stockage, avec son propre encadrement). Voir aussi : <Link className="underline" href="/fr/consentement-cas">chaque cas de figure du consentement</Link>.</p>
     </section>
   </ClinicalShell>;
 }
