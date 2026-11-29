@@ -60,8 +60,6 @@ export const navGroups: NavGroup[] = [
     items: [
       { href: "/fr/afrique-ouest", labelKey: "westAfrica", description: "Structures, autorités et repères réglementaires au Bénin et dans la région." },
       { href: "/fr/consentement-cas", labelKey: "consentCases", description: "Neuf situations concrètes du consentement au Bénin." },
-      { href: "/fr/consentement-cas", labelKey: "consentCases", description: "Neuf situations concrètes du consentement au Bénin." },
-      { href: "/fr/veille", labelKey: "research", description: "Actualité réglementaire et scientifique, avec dates de revue." },
       { href: "/fr/veille", labelKey: "research", description: "Actualité réglementaire et scientifique, avec dates de revue." },
     ],
   },
