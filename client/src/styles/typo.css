@@ -19,5 +19,18 @@ main h1{font-size:var(--t-2xl)}
 /* texte des cartes et des boutons : 1 px de moins que le texte autour */
 main :is([class*="rounded-2xl"][class*="border"],.pf-card) p:not([class*="text-"]){font-size:calc(1rem - 1px)}
 main :is([class*="rounded-2xl"][class*="border"],.pf-card) .text-sm,main :is(button,a)[class*="text-sm"]{font-size:calc(.875rem - 1px)}
-/* plus d'air entre les sections */
-main>section+section,main>div>section+section{margin-top:clamp(24px,4vw,48px)}
+/* page plus courte, sans rien retirer : espacements verticaux resserrés (le contenu reste intégral et dans le même ordre) */
+main :is(.py-10,.py-12,.py-14,.py-16,.py-20){padding-block:1.75rem}
+main :is(.pt-10,.pt-12,.pt-16){padding-top:1.5rem}
+main :is(.pb-10,.pb-12,.pb-16){padding-bottom:1.5rem}
+main :is(.mt-10,.mt-12,.mt-14,.mt-16){margin-top:1.5rem}
+main :is(.mb-10,.mb-12,.mb-16){margin-bottom:1.5rem}
+main :is(.space-y-10>*+*,.space-y-8>*+*,.space-y-12>*+*){margin-top:1.25rem}
+main :is(.gap-8,.gap-10,.gap-12){gap:1.25rem}
+main :is(.p-8,.sm\:p-8,.p-7,.sm\:p-7){padding:1.25rem}
+main :is([class*="rounded-2xl"][class*="border"]):is(.p-6,.sm\:p-7){padding:1.1rem}
+.cn-editorial :is(.cn-paths,.cn-library,.cn-start-section,.cn-journey){padding-block:36px}
+.cn-editorial :is(.cn-primer,.cn-trust-section,.cn-showcase){padding-block:32px}
+.cn-hero-grid{padding-block:36px;gap:36px}
+.cn-editorial .cn-fold-block{padding-block:10px}
+@media(max-width:640px){main :is(.p-5,.p-6){padding:1rem}}
