@@ -33,6 +33,7 @@ export const enRoutes: Record<string, { en: string; fr: string }> = {
 export function frToEnPath(path: string): string | null {
   const clean = path.replace(/\/$/, "") || "/";
   const hit = Object.values(enRoutes).find(r => r.fr === clean);
+  if (!hit && clean === "/fr/explorer") return "/en/scenarios";
   if (!hit && clean.startsWith("/fr/modules/")) return `/en${clean.slice(3)}`;
   if (!hit && clean.startsWith("/fr/modeles/")) return `/en/templates/${clean.slice(12)}`;
   return hit ? hit.en : null;
