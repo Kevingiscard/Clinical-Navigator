@@ -73,7 +73,7 @@ const guidedCase = [
 
 const pathSteps = [
   { id: "bases", title: "Lay the foundations", text: "Core concepts: phases, roles, participant safety.", href: "/en/training", action: "Training · Beginner level" },
-  { id: "reflexes", title: "Check your reflexes", text: "Starting quiz, role-play, a different second quiz, explained review.", href: "/fr/entrainement", action: "Test yourself" },
+  { id: "reflexes", title: "Check your reflexes", text: "Starting quiz, role-play, a different second quiz, explained review.", href: "/en/practice-quiz", action: "Test yourself" },
   { id: "question", title: "Define your question", text: "Turn an idea into a structured question, with objectives and outcome measures.", href: "/fr/concevoir-un-essai", action: "Design workshop" },
   { id: "cas", title: "Explore the scenarios", text: "See how concrete situations are handled: visits, consent, deviations, safety.", href: "/fr/explorer", action: "Explore the scenarios" },
   { id: "cadre", title: "Place the Benin & regional framework", text: "Authorities, ethics, consent: identify the structures and what remains to be confirmed in the texts.", href: "/fr/afrique-ouest", action: "Benin & West Africa" },
