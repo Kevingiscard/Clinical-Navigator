@@ -7,7 +7,7 @@ export default function MaintenancePage() {
   const [lastCheck, setLastCheck] = useState(new Date());
   const [sw, setSw] = useState("non vérifié");
   const [errors, setErrors] = useState(0);
-  useEffect(() => { const up=()=>setOnline(true),down=()=>setOnline(false); window.addEventListener("online",up);window.addEventListener("offline",down); setLastCheck(new Date()); setErrors(Number(localStorage.getItem("clinical-navigator-error-count")||"0")); if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(r=>setSw(r.length?"actif":"non enregistré"));} return ()=>{window.removeEventListener("online",up);window.removeEventListener("offline",down)}; }, []);
+  useEffect(() => { const up=()=>setOnline(true),down=()=>setOnline(false); window.addEventListener("online",up);window.addEventListener("offline",down); setLastCheck(new Date()); setErrors(Number((localStorage.getItem("kakelab-error-count")??localStorage.getItem("clinical-navigator-error-count"))||"0")); if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(r=>setSw(r.length?"actif":"non enregistré"));} return ()=>{window.removeEventListener("online",up);window.removeEventListener("offline",down)}; }, []);
   const items = useMemo(()=>[
     {name:"Application",ok:true,text:"Interface chargée et protégée par un ErrorBoundary avec tentative de récupération automatique."},
     {name:"Réseau",ok:online,text:online?"Connecté":"Mode hors ligne — les fonctions locales restent disponibles."},
