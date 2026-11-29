@@ -20,7 +20,7 @@ const wings = [
     icon: FlaskConical,
     title: "Practise",
     text: "Train on fictional cases: quizzes, role-plays and versioned scenarios, with no real data.",
-    href: "/fr/campus/ateliers",
+    href: "/en/campus-workshops",
     action: "Open the practical workshops",
   },
   {
