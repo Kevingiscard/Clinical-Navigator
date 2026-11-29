@@ -4,6 +4,7 @@ import App from "./App";
 import { STATIC_ONLY } from "./lib/runtime";
 import "./lib/i18n";
 import "./index.css";
+import "./styles/micro.css";
 
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   window.addEventListener("load", () => {
