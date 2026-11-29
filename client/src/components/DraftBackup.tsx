@@ -1,7 +1,6 @@
 import { useRef, useState } from "react";
 import { saveFile } from "@/lib/saveFile";
 import { ExportSchema } from "@/components/ExportSchema";
-import { ExportFallback } from "@/components/ExportFallback";
 import { buildBackup, parseBackup } from "@/lib/draftBackup";
 
 const T = {
@@ -39,7 +38,6 @@ export function DraftBackup({ lang, study, onImport, onReset }: { lang: "fr" | "
     <label className={btn}>{t.import}<input ref={input} type="file" accept="application/json,.json" className="sr-only" onChange={e => void importDraft(e.target.files?.[0])} /></label>
     <p className="text-xs text-[#4f6560]">{t.note}</p>
     <p role="status" aria-live="polite" className="w-full text-sm font-semibold text-[#146557]">{msg}</p>
-    <ExportFallback lang={lang} />
     <ExportSchema lang={lang} />
     {snap ? <button type="button" className={btn} onClick={undoClear}>{t.undo}</button> : null}
   </div>;
