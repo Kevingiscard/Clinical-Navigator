@@ -1,6 +1,6 @@
 # Maintenance autonome
 
-Clinical Navigator est conçu pour fonctionner hors de Manus.
+KAKÈLAB est conçu pour fonctionner hors de Manus.
 
 ## Ce qui est automatisé dans le dépôt
 
