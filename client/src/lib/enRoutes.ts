@@ -1,0 +1,27 @@
+// Mapping between French and English pages. Kept small: it is used by the language switcher on every page.
+export const enRoutes: Record<string, { en: string; fr: string }> = {
+  status: { en: "/en/status", fr: "/fr/statut-et-versions" },
+  method: { en: "/en/method", fr: "/fr/methode-editoriale" },
+  cite: { en: "/en/how-to-cite", fr: "/fr/comment-citer" },
+  sources: { en: "/en/sources", fr: "/fr/sources" },
+  limits: { en: "/en/limits", fr: "/fr/limites" },
+  privacy: { en: "/en/privacy", fr: "/fr/confidentialite" },
+  terms: { en: "/en/terms", fr: "/fr/conditions" },
+  how: { en: "/en/how-it-works", fr: "/fr/comment-ca-marche" },
+  about: { en: "/en/about", fr: "/fr/a-propos" },
+  contact: { en: "/en/contact", fr: "/fr/contact" },
+  author: { en: "/en/author", fr: "/fr/auteur" },
+  home: { en: "/en", fr: "/" },
+};
+
+export function frToEnPath(path: string): string | null {
+  const clean = path.replace(/\/$/, "") || "/";
+  const hit = Object.values(enRoutes).find(r => r.fr === clean);
+  return hit ? hit.en : null;
+}
+export function enToFrPath(path: string): string | null {
+  const clean = path.replace(/\/$/, "") || "/";
+  const hit = Object.values(enRoutes).find(r => r.en === clean);
+  return hit ? hit.fr : null;
+}
+
