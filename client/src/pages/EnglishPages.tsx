@@ -1,3 +1,6 @@
+import { PrintOpen } from "@/components/PrintOpen";
+import { ExportFallback } from "@/components/ExportFallback";
+import { PrivacySchema } from "@/components/PrivacySchema";
 import { useEffect, type ReactNode } from "react";
 import { Link } from "wouter";
 import { ArrowRight, CheckCircle2, Compass, ShieldCheck } from "lucide-react";
@@ -65,7 +68,7 @@ export function EnShell({ children, current, frHref: frHrefProp }: { children: R
         </nav>
       </div>
     </header>
-    <main id="main-content" tabIndex={-1}>{children}</main>
+    <main id="main-content" tabIndex={-1}><PrintOpen /><ExportFallback lang="en" />{children}{current === "privacy" ? <PrivacySchema lang="en" /> : null}</main>
     <footer className="mt-16 border-t border-[#dfe9e6] bg-[#edf4f1]">
       <div className="container py-10">
         <div className="flex items-center gap-2 font-serif text-xl font-bold text-[#0d2b36]"><Compass className="h-5 w-5 text-[#287c71]" aria-hidden="true" />KAKÈLAB</div>
