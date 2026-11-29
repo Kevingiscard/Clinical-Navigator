@@ -12,7 +12,8 @@ const blocks: Array<{ title: string; body: React.ReactNode }> = [
   { title: "Intelligence artificielle", body: <p>Aucune IA générative n'est active sur le site à ce jour. Si une telle fonction est ajoutée, elle sera signalée, ses réponses devront citer des sources et être relues par une personne compétente. Ne saisissez aucune donnée permettant d'identifier un participant.</p> },
   { title: "Propriété intellectuelle", body: <p>Les textes, la mise en page et le code propres à KAKÈLAB sont la propriété de leur auteur, sauf mention contraire. Les textes, définitions et documents venant de tiers restent soumis à leurs licences et sont cités avec leur source. Toute reproduction massive ou republication sans autorisation est interdite.</p> },
   { title: "Droit de réponse", body: <p>Toute personne nommée ou désignée sur le site peut demander un droit de réponse par e-mail à l'éditeur. Si l'éditeur est resté anonyme, la demande peut être adressée à l'hébergeur, qui la transmet (article 6, IV de la loi du 21 juin 2004).</p> },
-  { title: "Données personnelles", body: <p>Le site ne crée pas de compte, n'utilise aucun cookie et n'a aucun outil de mesure d'audience ni de publicité. Le détail et vos droits figurent dans la <Link className="underline" href="/fr/confidentialite">politique de confidentialité</Link>. Vous pouvez voir et effacer ce que le site garde sur votre appareil dans <Link className="underline" href="/fr/mes-donnees">Mes données</Link>.</p> },
+  { title: "Droit applicable et autorités", body: <p>Le site est édité depuis la France et s'adresse à des lecteurs en Europe et en Afrique de l'Ouest. Sont décrits dans la politique de confidentialité : le RGPD et la loi française du 6 janvier 1978 (autorité : CNIL, cnil.fr) et la loi béninoise n° 2017-20 du 20 avril 2018 portant code du numérique, Livre V (autorité : APDP, apdp.bj). Ces textes et leur application à ce site doivent être validés par un juriste avant tout usage professionnel. Contact : <ProtectedMail />.</p> },
+  { title: "Données personnelles", body: <p>Le site ne crée pas de compte, n'utilise aucun cookie et n'a aucun outil de mesure d'audience ni de publicité. L'hébergeur traite techniquement l'adresse IP des visiteurs pour diffuser les pages. Le détail et vos droits figurent dans la <Link className="underline" href="/fr/confidentialite">politique de confidentialité</Link>. Vous pouvez voir et effacer ce que le site garde sur votre appareil dans <Link className="underline" href="/fr/mes-donnees">Mes données</Link>.</p> },
 ];
 
 export default function LegalNoticePage() {
@@ -21,7 +22,7 @@ export default function LegalNoticePage() {
       <section className="border-b border-[#dce9e4] bg-[#edf5f1]"><div className="container py-12">
         <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#365f56]">Cadre légal</p>
         <h1 className="mt-3 font-serif text-4xl font-bold text-[#0d2b36]">Mentions légales</h1>
-        <p className="mt-4 max-w-3xl text-lg leading-8 text-[#3f5a56]">Mise à jour : 28 novembre 2026.</p>
+        <p className="mt-4 max-w-3xl text-lg leading-8 text-[#3f5a56]">Mise à jour : 29 novembre 2026.</p>
       </div></section>
       <section className="container max-w-3xl py-10">
         {blocks.map(b => <div key={b.title} className="mb-7"><h2 className="text-xl font-bold text-[#0d2b36]">{b.title}</h2><div className="mt-2 leading-7 text-[#18323a]">{b.body}</div></div>)}
