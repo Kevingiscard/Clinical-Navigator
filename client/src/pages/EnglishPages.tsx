@@ -4,6 +4,8 @@ import { ArrowRight, CheckCircle2, Compass, ShieldCheck } from "lucide-react";
 import { TrialIllustration } from "@/components/IllustratedPrimer";
 import { contactEmail, instagramHandle, instagramUrl } from "@/lib/contactInfo";
 import portrait from "@/assets/author-portrait.webp";
+import { MODULE_COUNT, SCENARIO_COUNT } from "@/lib/contentCounts";
+import { HomeShowcase, ReadingProgress, StudioJourney, useScrollReveal } from "@/components/HomeMotion";
 import { enAuthor, enHome, enInfo, enLabels } from "@/lib/enContent";
 import { enRoutes } from "@/lib/enRoutes";
 import "@/styles/editorial.css";
@@ -87,9 +89,10 @@ export function EnInfoPage({ kind }: { kind: string }) {
 }
 
 export function EnHome() {
+  useScrollReveal();
   useEnglishMeta("home", "Clinical research, landmarks and method", "KAKÈLAB: a free site with landmarks and method for clinical research, from the scientific question to protocol checks. No patient data.");
   const h = enHome;
-  return <EnShell current="home">
+  return <EnShell current="home"><ReadingProgress />
     <div className="cn-editorial">
       <section className="cn-hero"><div className="container cn-hero-grid">
         <div><p className="cn-eyebrow"><span className="cn-small-rule" /> {h.eyebrow}</p><h1>{h.title1}<br /><em>{h.title2}</em></h1><p className="cn-hero-intro">{h.intro}</p>
@@ -98,8 +101,10 @@ export function EnHome() {
         <figure className="cn-hero-figure"><div className="cn-figure-label"><span>The research notebook</span><span>Methodological edition / 01</span></div><TrialIllustration /><p className="cn-figure-footnote">Original educational illustration, no real data.</p></figure>
       </div></section>
       <div className="cn-scope-strip"><div className="container"><ShieldCheck size={21} aria-hidden="true" /><p><strong>{h.scope}</strong> {h.scopeText}</p><Link href="/en/limits">{h.scopeLink} ↗</Link></div></div>
+      <HomeShowcase lang="en" stats={[{ value: MODULE_COUNT, label: "modules" }, { value: SCENARIO_COUNT, label: "scenarios" }, { value: 13, label: "steps in the workshop" }]} />
       <section className="container cn-paths" aria-labelledby="en-doors"><div className="cn-section-heading"><div><h2 id="en-doors">{h.doorsTitle}</h2></div><p>{h.doorsIntro}</p></div>
         <div className="cn-path-grid">{h.doors.map((door, index) => <Link key={door.href} href={door.href} className="cn-path-card"><div className="cn-path-top"><span>0{index + 1}</span></div><h3>{door.title}</h3><p>{door.text}</p><span className="cn-card-action">{door.label}<ArrowRight size={17} aria-hidden="true" /></span></Link>)}</div></section>
+      <StudioJourney lang="en" />
       <section className="container cn-paths" aria-labelledby="en-read"><div className="cn-section-heading"><div><h2 id="en-read">{h.readTitle}</h2></div></div>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{h.readItems.map(key => <li key={key}><Link href={enRoutes[key].en} className="block rounded-xl border border-[#dbe8e3] bg-white px-4 py-3 font-semibold text-[#153e43] no-underline hover:bg-[#eaf3ef]">{enLabels[key]}</Link></li>)}</ul>
         <h3 className="mt-10 font-serif text-xl font-bold text-[#153e43]">{h.frOnlyTitle}</h3><p className="mt-2 max-w-3xl leading-7 text-[#506965]">{h.frOnlyText}</p></section>
