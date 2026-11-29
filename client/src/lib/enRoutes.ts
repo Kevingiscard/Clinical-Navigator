@@ -21,6 +21,7 @@ export const enRoutes: Record<string, { en: string; fr: string }> = {
   roles: { en: "/en/roles", fr: "/fr/campus/roles" },
   quiz: { en: "/en/practice-quiz", fr: "/fr/entrainement" },
   workshops: { en: "/en/campus-workshops", fr: "/fr/campus/ateliers" },
+  design: { en: "/en/trial-design", fr: "/fr/concevoir-un-essai" },
   trialtools: { en: "/en/trial-design-tools", fr: "/fr/concevoir-un-essai/outils" },
   extended: { en: "/en/extended-tools", fr: "/fr/outils-etendus" },
   home: { en: "/en", fr: "/" },
