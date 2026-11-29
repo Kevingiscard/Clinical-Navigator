@@ -11,6 +11,7 @@ export const enRoutes: Record<string, { en: string; fr: string }> = {
   about: { en: "/en/about", fr: "/fr/a-propos" },
   contact: { en: "/en/contact", fr: "/fr/contact" },
   author: { en: "/en/author", fr: "/fr/auteur" },
+  tools: { en: "/en/tools", fr: "/fr/outils" },
   home: { en: "/en", fr: "/" },
 };
 
