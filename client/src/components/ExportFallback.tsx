@@ -39,7 +39,7 @@ export function ExportFallback({ lang }: { lang: "fr" | "en" }) {
     catch { area.current?.select(); try { setMsg(document.execCommand("copy") ? t.copied : t.fail); } catch { setMsg(t.fail); } }
   };
   const b = "inline-flex min-h-[44px] items-center rounded-lg border border-[#c9ddd6] bg-white px-4 text-sm font-semibold text-[#24494a] hover:bg-[#f3f7f5]";
-  return <div role="region" aria-label={t.title} className="w-full max-w-xl rounded-xl border border-[#c9ddd6] bg-white p-4 shadow-sm" data-cn-nofold="1">
+  return <div className="container py-3" data-cn-nofold="1"><div role="region" aria-label={t.title} className="w-full max-w-xl rounded-xl border border-[#c9ddd6] bg-white p-4 shadow-sm">
     <p className="text-sm font-bold text-[#146557]">{t.title} : {item.name}</p>
     <p className="mt-1 text-sm text-[#4f6560]">{t.hint}</p>
     <div className="mt-3 flex flex-wrap gap-2">
@@ -50,5 +50,5 @@ export function ExportFallback({ lang }: { lang: "fr" | "en" }) {
     </div>
     <p role="status" aria-live="polite" className="mt-2 text-sm font-semibold text-[#146557]">{msg}</p>
     <textarea ref={area} readOnly aria-label={t.area} value={item.text} rows={4} className="mt-2 w-full rounded-lg border border-[#c9ddd6] p-2 font-mono text-xs" />
-  </div>;
+  </div></div>;
 }
