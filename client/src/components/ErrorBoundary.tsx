@@ -12,9 +12,9 @@ class ErrorBoundary extends Component<Props, State> {
   componentDidCatch(error: Error) {
     try {
       const payload = { message: error.message, stack: error.stack, route: window.location.pathname, at: new Date().toISOString() };
-      const current = Number(localStorage.getItem("clinical-navigator-error-count") || "0");
-      localStorage.setItem("clinical-navigator-error-count", String(current + 1));
-      localStorage.setItem("clinical-navigator-last-error", JSON.stringify(payload));
+      const current = Number((localStorage.getItem("kakelab-error-count") ?? localStorage.getItem("clinical-navigator-error-count")) || "0");
+      localStorage.setItem("kakelab-error-count", String(current + 1));
+      localStorage.setItem("kakelab-last-error", JSON.stringify(payload));
       const alreadyRecovered = sessionStorage.getItem(this.recoveryKey) === "1";
       if (!alreadyRecovered) {
         sessionStorage.setItem(this.recoveryKey, "1");
@@ -30,7 +30,7 @@ class ErrorBoundary extends Component<Props, State> {
           try {
             if ("caches" in window) {
               const keys = await caches.keys();
-              const owned = keys.filter(key => key.startsWith("clinical-navigator") || key.startsWith("workbox-precache-v2"));
+              const owned = keys.filter(key => key.startsWith("clinical-navigator") || key.startsWith("kakelab") || key.startsWith("workbox-precache-v2"));
               await Promise.all(owned.map(key => caches.delete(key)));
             }
           } catch {}
