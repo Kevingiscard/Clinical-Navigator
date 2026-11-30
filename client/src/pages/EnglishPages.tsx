@@ -15,7 +15,7 @@ import { enRoutes } from "@/lib/enRoutes";
 import "@/styles/editorial.css";
 import "@/styles/author-portrait.css";
 
-const ORIGIN = "https://labkake-africa.pages.dev";
+const ORIGIN = "https://kakelab-africa.pages.dev";
 const ISSUES_URL = "https://github.com/Kevingiscard/Clinical-Navigator/issues/new";
 const navKeys = ["tools", "extended", "trialtools", "campus", "workshops", "quiz", "roles", "glossary", "standards", "scenarios", "modules", "learning", "status", "method", "cite", "sources", "limits", "privacy", "terms", "how", "about", "author", "contact"];
 
