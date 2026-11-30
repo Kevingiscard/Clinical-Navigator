@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /fr/admin
 Disallow: /admin
-Sitemap: https://labkake-africa.pages.dev/sitemap.xml
+Sitemap: https://kakelab-africa.pages.dev/sitemap.xml
