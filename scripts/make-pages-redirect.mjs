@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const TARGET = "https://labkake-africa.pages.dev";
+const TARGET = "https://kakelab-africa.pages.dev";
 const BASE = "/Clinical-Navigator";
 const out = path.resolve("dist/redirect");
 fs.rmSync(out, { recursive: true, force: true });
