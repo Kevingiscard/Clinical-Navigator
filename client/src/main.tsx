@@ -7,6 +7,7 @@ import { initHeadingIcons } from "./lib/headingIcons";
 import "./index.css";
 import "./styles/micro.css";
 import "./styles/typo.css";
+import "./styles/concentric.css";
 
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   window.addEventListener("load", () => {
