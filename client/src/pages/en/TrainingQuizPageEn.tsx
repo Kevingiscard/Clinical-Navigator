@@ -47,7 +47,7 @@ const audiences: Audience[] = [
         validated: false,
         note: "Example content, not validated: real visits depend on each study's protocol. Only one quiz for now.",
         questions: [
-          { q: "Example: what is the first visit of a study for?", options: ["To sign without explanation", "To receive the explanations, ask questions and check that the study applies to you", "To receive the treatment directly"], answer: 1, explain: "In practice, the first step is to understand the study and check eligibility before any decision. Teaching example, to be validated by the study team.", source: null },
+          { q: "Example: what is the first visit of a study for?", options: ["To sign without explanation", "To receive the explanations, ask questions and check that the study applies to you", "To receive the treatment directly"], answer: 1, explain: "In practice, the first step is to understand the study and check eligibility before any decision. Teaching example, to be validated by the study team.", source: SRC_2010_40 + " (art. 26)" },
         ],
         questionsB: [],
       },
@@ -86,7 +86,7 @@ const audiences: Audience[] = [
         validated: false,
         note: "Example content, not validated: file requirements depend on the body and the type of study. Only one quiz for now.",
         questions: [
-          { q: "Example: which document shows that the participant understood and accepted?", options: ["The protocol", "The informed consent form (and its applicable translations)", "The study invoice"], answer: 1, explain: "The informed consent form and all its applicable translations are essential documents. Teaching example, to be validated depending on the body.", source: null },
+          { q: "Example: which document shows that the participant understood and accepted?", options: ["The protocol", "The informed consent form (and its applicable translations)", "The study invoice"], answer: 1, explain: "The informed consent form and all its applicable translations are essential documents. Teaching example, to be validated depending on the body.", source: SRC_2010_40 + " (art. 26); " + SRC_ABMED + " (§1.2.2)" },
         ],
         questionsB: [],
       },
