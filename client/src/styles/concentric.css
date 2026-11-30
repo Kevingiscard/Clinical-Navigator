@@ -1,0 +1,4 @@
+/* Coins concentriques : rayon intérieur = rayon extérieur - marge, jamais négatif. */
+main :is([class*="rounded-2xl"][class*="border"],.pf-card){--cr-out:16px;--cr-pad:17.6px}
+main .pf-card{--cr-out:12px;--cr-pad:22px}
+main :is([class*="rounded-2xl"][class*="border"],.pf-card) :is(li,p,div,button,span,a):is([class*="rounded-lg"],[class*="rounded-xl"],.pf-confirm,.pf-btn):not([class*="rounded-full"]){border-radius:max(6px,calc(var(--cr-out) - var(--cr-pad)))}
