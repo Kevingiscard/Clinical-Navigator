@@ -4,6 +4,7 @@ import { Link, useRoute } from "wouter";
 import { ArrowLeft, Check, Copy, Download } from "lucide-react";
 import { ClinicalShell } from "@/components/ClinicalShell";
 import { Button } from "@/components/ui/button";
+import { TemplateFlow } from "@/components/TemplateFlow";
 import { templateDocuments } from "@shared/templates";
 
 export default function TemplatesPage() {
@@ -30,6 +31,7 @@ export default function TemplatesPage() {
           <span className={`rounded-lg px-2.5 py-1 text-xs font-bold ${item.kind === "example" ? "bg-[#eef2fb] text-[#4a5e9e]" : "bg-[#e8f5ef] text-[#2c8271]"}`}>{item.kind === "example" ? "EXEMPLE FICTIF" : "TRAME"}</span>
           <h2 className="mt-4 text-xl font-bold text-[#173f43]">{item.title}</h2>
           <p className="mt-2 text-sm leading-6 text-[#365f56]">{item.summary}</p>
+          <TemplateFlow summary={item.summary} label="Éléments du document" />
         </Link>)}
       </div> : <div>
         <Link href="/fr/modeles" className="inline-flex items-center gap-2 text-sm font-bold text-[#1c7566]"><ArrowLeft className="h-4 w-4" />Tous les modèles</Link>
@@ -38,6 +40,7 @@ export default function TemplatesPage() {
             <span className={`rounded-lg px-2.5 py-1 text-xs font-bold ${document.kind === "example" ? "bg-[#eef2fb] text-[#4a5e9e]" : "bg-[#e8f5ef] text-[#2c8271]"}`}>{document.kind === "example" ? "EXEMPLE FICTIF" : "TRAME À ADAPTER"}</span>
             <h2 className="mt-3 font-serif text-2xl font-bold text-[#143a40]">{document.title}</h2>
             <p className="mt-1 text-sm text-[#365f56]">{document.summary}</p>
+            <TemplateFlow summary={document.summary} label="Éléments du document" />
           </div>
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" onClick={() => copy(document.body)} className="border-[#c9ddd6] bg-white text-[#23464a]">{copied ? <Check className="mr-2 h-4 w-4" /> : <Copy className="mr-2 h-4 w-4" />}{copied ? "Copié" : "Copier"}</Button>
