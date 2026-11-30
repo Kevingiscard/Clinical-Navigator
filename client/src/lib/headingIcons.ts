@@ -22,6 +22,9 @@ const ICONS: Record<string, string> = {
   layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5M3 17.5L12 22l9-4.5"/>',
   compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>',
+  inbox: '<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/>',
+  step: '<circle cx="12" cy="12" r="9"/><path d="M10 8l4 4-4 4"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
   star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
 };
 const RULES: Array<[RegExp, string]> = [
@@ -52,9 +55,33 @@ function iconFor(text: string, tag: string): string {
 }
 function build(): string {
   const svg = (inner: string) => `url("data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>${inner}</svg>`)}")`;
-  let css = '[data-ico]::before{content:"";display:inline-block;width:.95em;height:.95em;margin-inline-end:.45em;vertical-align:-.1em;background:currentColor;opacity:.72;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}h1[data-ico]::before{width:.8em;height:.8em;vertical-align:-.04em}h3[data-ico]::before{width:.9em;height:.9em}';
+  let css = '[data-ico]::before{content:"";display:inline-block;width:.95em;height:.95em;margin-inline-end:.45em;vertical-align:-.1em;background:currentColor;opacity:.72;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}h1[data-ico]::before{width:.8em;height:.8em;vertical-align:-.04em}h3[data-ico]::before{width:.9em;height:.9em}[data-ico-block]::before{float:left;margin-top:.15em}';
   for (const [name, inner] of Object.entries(ICONS)) css += `[data-ico="${name}"]{--ico:${svg(inner)}}`;
   return css;
+}
+const LEAF = "p,span,div,label,dt,legend,small,li";
+function leafIcon(el: HTMLElement, text: string): string | null {
+  if (/^(étape|etape|step)\s*\d/i.test(text)) return "step";
+  if (/^(aucun|aucune|pas de |rien |no |nothing|not found)/i.test(text) && text.length < 160) return "inbox";
+  if (/^(vérifié|verified|termin|complet|valid[ée]|réussi|ok\b|passed)/i.test(text) && text.length < 30) return "check";
+  const cls = typeof el.className === "string" ? el.className : "";
+  if (/uppercase/.test(cls) && /tracking/.test(cls) && text.length < 48) return iconFor(text, "H2");
+  return null;
+}
+function applyLeaves(scope: Element) {
+  scope.querySelectorAll<HTMLElement>(LEAF).forEach(el => {
+    if (el.hasAttribute("data-ico") || el.children.length > 0 || el.closest("[role=dialog],nav,button,a,summary,[data-no-ico]")) return;
+    if (el.querySelector("svg") || el.previousElementSibling?.tagName === "svg") return;
+    const text = (el.textContent ?? "").trim();
+    if (!text) return;
+    const n = leafIcon(el, text);
+    if (n) el.setAttribute("data-ico", n);
+  });
+  scope.querySelectorAll<HTMLElement>("[role=alert],[role=status]").forEach(el => {
+    if (el.hasAttribute("data-ico") || el.querySelector("svg") || el.closest("[data-no-ico]") || (el.textContent ?? "").trim().length < 3) return;
+    el.setAttribute("data-ico", "info");
+    el.setAttribute("data-ico-block", "");
+  });
 }
 function apply() {
   const scope = document.querySelector("main") ?? document.body;
@@ -64,6 +91,7 @@ function apply() {
     if (!text) return;
     h.setAttribute("data-ico", iconFor(text, h.tagName));
   });
+  applyLeaves(scope);
 }
 export function initHeadingIcons() {
   if (typeof document === "undefined" || document.getElementById("heading-icons")) return;
