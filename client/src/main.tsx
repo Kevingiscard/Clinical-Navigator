@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App";
 import { STATIC_ONLY } from "./lib/runtime";
 import "./lib/i18n";
+import { initHeadingIcons } from "./lib/headingIcons";
 import "./index.css";
 import "./styles/micro.css";
 import "./styles/typo.css";
@@ -24,6 +25,7 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
 }
 
 async function bootstrap() {
+  initHeadingIcons();
   const rootElement = document.getElementById("root")!;
   // Static builds alias "@/lib/trpc" to an inert stub, so the full provider
   // stack (tRPC client, React Query, superjson) only loads when a backend exists.
