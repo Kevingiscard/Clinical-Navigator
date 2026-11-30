@@ -169,6 +169,9 @@ export function ClinicalShell({ children }: { children: React.ReactNode }) {
               <Link href="/fr/mentions-legales" className="text-[#355a57] hover:text-[#0d2b36]">Mentions légales</Link>
               <Link href="/fr/mes-donnees" className="text-[#355a57] hover:text-[#0d2b36]">Mes données</Link>
               <Link href="/fr/soutenir" className="text-[#355a57] hover:text-[#0d2b36]">Soutenir le projet</Link>
+              <Link href="/fr/offres" className="text-[#355a57] hover:text-[#0d2b36]">Offres et services</Link>
+              <Link href="/fr/registre-donnees" className="text-[#355a57] hover:text-[#0d2b36]">Registre des données</Link>
+              <Link href="/fr/propriete-intellectuelle" className="text-[#355a57] hover:text-[#0d2b36]">Propriété intellectuelle</Link>
               <ReportError />
             </div>
           </div>
