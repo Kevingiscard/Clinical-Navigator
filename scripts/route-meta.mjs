@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from "
 import { join, extname } from "node:path";
 
 const root = process.argv[2] || "dist/public";
-const ORIGIN = "https://labkake-africa.pages.dev";
+const ORIGIN = "https://kakelab-africa.pages.dev";
 const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".png": "image/png", ".webmanifest": "application/manifest+json" };
 const esc = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const skip = new Set(["assets", "diagnostics"]);
