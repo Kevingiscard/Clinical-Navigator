@@ -4,6 +4,7 @@ import { Link, useRoute } from "wouter";
 import { ArrowLeft, Check, Copy, Download } from "lucide-react";
 import { EnShell, useEnglishMeta } from "@/pages/EnglishPages";
 import { Button } from "@/components/ui/button";
+import { TemplateFlow } from "@/components/TemplateFlow";
 import { templateDocumentsEn } from "./templatesDataEn";
 
 // English copy of the Templates and examples page. The French page is the reference; same ids.
@@ -32,6 +33,7 @@ export default function TemplatesPageEn() {
           <span className={`rounded-lg px-2.5 py-1 text-xs font-bold ${item.kind === "example" ? "bg-[#eef2fb] text-[#3d5088]" : "bg-[#e8f5ef] text-[#216657]"}`}>{item.kind === "example" ? "FICTITIOUS EXAMPLE" : "TEMPLATE"}</span>
           <h2 className="mt-4 text-xl font-bold text-[#173f43]">{item.title}</h2>
           <p className="mt-2 text-sm leading-6 text-[#365f56]">{item.summary}</p>
+          <TemplateFlow summary={item.summary} label="Document elements" />
         </Link>)}
       </div> : <div>
         <Link href="/en/templates" className="inline-flex items-center gap-2 text-sm font-bold text-[#1c7566]"><ArrowLeft className="h-4 w-4" aria-hidden="true" />All templates</Link>
@@ -40,6 +42,7 @@ export default function TemplatesPageEn() {
             <span className={`rounded-lg px-2.5 py-1 text-xs font-bold ${document.kind === "example" ? "bg-[#eef2fb] text-[#3d5088]" : "bg-[#e8f5ef] text-[#216657]"}`}>{document.kind === "example" ? "FICTITIOUS EXAMPLE" : "TEMPLATE TO ADAPT"}</span>
             <h2 className="mt-3 font-serif text-2xl font-bold text-[#143a40]">{document.title}</h2>
             <p className="mt-1 text-sm text-[#365f56]">{document.summary}</p>
+            <TemplateFlow summary={document.summary} label="Document elements" />
           </div>
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" onClick={() => copy(document.body)} className="border-[#c9ddd6] bg-white text-[#23464a]">{copied ? <Check className="mr-2 h-4 w-4" aria-hidden="true" /> : <Copy className="mr-2 h-4 w-4" aria-hidden="true" />}{copied ? "Copied" : "Copy"}</Button>
