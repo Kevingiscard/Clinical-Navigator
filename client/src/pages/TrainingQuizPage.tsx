@@ -48,7 +48,7 @@ const audiences: Audience[] = [
         validated: false,
         note: "Contenu d'exemple, non validé : les déroulés réels dépendent du protocole de chaque étude. Un seul quiz pour l'instant.",
         questions: [
-          { q: "Exemple — À quoi sert la première visite d'une étude ?", options: ["À signer sans explication", "À recevoir les explications, poser des questions et vérifier que l'étude vous concerne", "À recevoir directement le traitement"], answer: 1, explain: "En pratique, la première étape sert à comprendre l'étude et à vérifier l'éligibilité avant toute décision. Exemple pédagogique à valider par l'équipe de l'étude.", source: null },
+          { q: "Exemple — À quoi sert la première visite d'une étude ?", options: ["À signer sans explication", "À recevoir les explications, poser des questions et vérifier que l'étude vous concerne", "À recevoir directement le traitement"], answer: 1, explain: "En pratique, la première étape sert à comprendre l'étude et à vérifier l'éligibilité avant toute décision. Exemple pédagogique à valider par l'équipe de l'étude.", source: SRC_2010_40 + " (art. 26)" },
         ],
         questionsB: [],
       },
@@ -87,7 +87,7 @@ const audiences: Audience[] = [
         validated: false,
         note: "Contenu d'exemple, non validé : les exigences de dossier dépendent de l'instance et du type d'étude. Un seul quiz pour l'instant.",
         questions: [
-          { q: "Exemple — Quel document atteste que le participant a compris et accepté ?", options: ["Le protocole", "Le formulaire de consentement éclairé (et ses traductions applicables)", "La facture de l'étude"], answer: 1, explain: "Le FCE et toutes ses traductions applicables font partie des documents essentiels. Exemple pédagogique à valider selon l'instance.", source: null },
+          { q: "Exemple — Quel document atteste que le participant a compris et accepté ?", options: ["Le protocole", "Le formulaire de consentement éclairé (et ses traductions applicables)", "La facture de l'étude"], answer: 1, explain: "Le FCE et toutes ses traductions applicables font partie des documents essentiels. Exemple pédagogique à valider selon l'instance.", source: SRC_2010_40 + " (art. 26) ; " + SRC_ABMED + " (§1.2.2)" },
         ],
         questionsB: [],
       },
