@@ -103,10 +103,10 @@ export function RegistreDonneesPage() {
 
 export function PolitiqueContributionsPage() {
   return (
-    <MonPage eyebrow="Contributions · règles" title="Politique de contributions" intro="Règles applicables si un moyen de contribution volontaire est ouvert un jour. Aucun n'est actif aujourd'hui."
+    <MonPage eyebrow="Contributions · règles" title="Politique de contributions" intro="Règles applicables au circuit de contribution volontaire (PayPal) et à tout moyen ouvert plus tard."
       sections={[
         { title: "Nature", body: <p>Une contribution est un geste volontaire. Elle ne donne droit à aucun produit, accès Premium ou service. Elle n'est ni un don défiscalisable ni une vente.</p> },
-        { title: "Paiement et données de carte", body: <p>Le traitement serait confié à une plateforme de paiement tierce. KAKÈLAB ne recevrait ni ne stockerait aucune donnée de carte bancaire. Aucun moyen de paiement ne sera affiché tant qu'il n'est pas réellement opérationnel et testé.</p> },
+        { title: "Paiement et données de carte", body: <p>Le traitement est confié à PayPal, une plateforme de paiement tierce. KAKÈLAB ne reçoit ni ne stocke aucune donnée de carte bancaire. Aucun moyen de paiement n'est affiché tant qu'il n'est pas réellement opérationnel et testé.</p> },
         { title: "Reçus fiscaux", body: <p>Aucun reçu fiscal et aucune promesse de réduction d'impôt. Un tel reçu exige un organisme éligible d'intérêt général, ce que l'éditeur n'est pas.</p> },
         { title: "Séparation des circuits", body: <p>Contributions, ventes et sponsoring auraient chacun un circuit distinct. Voir <Link className="underline" href="/fr/offres">Offres et services</Link>.</p> },
         { title: "Contact", body: <p><ProtectedMail /></p> },
