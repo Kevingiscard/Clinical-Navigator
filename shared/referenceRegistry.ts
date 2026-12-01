@@ -211,7 +211,7 @@ export const referenceRegistry: ReferenceRecord[] = [
     official: true,
     scope: "National clinical trial guideline (114 pages): AEC application in French via service-public.bj with online fees, 60-business-day target review (30 accelerated), authorisation conditioned on annual progress report and GCP inspections, mandatory PACTR registration, ICH E6 referenced for conduct.",
     sourceUrl: "https://abmed.bj/lirePDF/c8e5bd19-8591-4079-bcb7-c4485be766db",
-    notes: "Version 1 applicable since 12 September 2025; ABMed commits to regular updates, always confirm the current version with the agency before acting.",
+    notes: "Version 1 applicable since 12 September 2025; ABMed commits to regular updates, always confirm the current version with the agency before acting. The official document header reads '12/09/2025' through page 67, then '18/12/2025' from page 68 onward; the exact effective date must be confirmed with ABMed.",
   },
   {
     id: "cners-benin",
