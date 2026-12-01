@@ -1,4 +1,4 @@
-# Clinical Navigator — Production Candidate
+# KAKÈLAB — Production Candidate
 
 ## Version
 
@@ -69,7 +69,7 @@ Toute décision concernant réglementation, inclusion, sécurité participant, s
 Pour GitHub Pages :
 
 ```bash
-VITE_BASE_PATH=/Clinical-Navigator/ VITE_STATIC_ONLY=true VITE_API_BASE_URL= pnpm build:static
+VITE_BASE_PATH=/kakelab/ VITE_STATIC_ONLY=true VITE_API_BASE_URL= pnpm build:static
 pnpm artifact:verify
 ```
 
@@ -97,7 +97,7 @@ Revoir les références au plus tard le 2027-02-16, ou immédiatement après la 
 
 ## Décision
 
-Le statut approprié reste **Clinical Navigator — Production Candidate** jusqu’à validation distante de la CI, revue humaine des sources et vérification de l’environnement de déploiement. Ne pas utiliser `certifié`, `validé FDA`, `validé EMA`, `HDS`, `ISO` ou `HIPAA` sans certificat officiel correspondant.
+Le statut approprié reste **KAKÈLAB — Production Candidate** jusqu’à validation distante de la CI, revue humaine des sources et vérification de l’environnement de déploiement. Ne pas utiliser `certifié`, `validé FDA`, `validé EMA`, `HDS`, `ISO` ou `HIPAA` sans certificat officiel correspondant.
 
 ## Mise à jour UI du 2026-08-16
 
