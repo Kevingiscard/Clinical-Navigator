@@ -40,3 +40,28 @@ jobs:
           if grep -RInE 'ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY' --exclude-dir=.git --exclude-dir=node_modules .; then
             echo 'Potential secret detected'; exit 1;
           fi
+      - name: Secret scan — git history
+        # Le scan ci-dessus ne couvre que l'arbre courant. Celui-ci balaie tout l'historique :
+        # un secret un jour committé puis retiré resterait visible sans ce contrôle.
+        # Non bloquant : la remédiation (rotation du secret, réécriture d'historique) est une décision humaine.
+        run: |
+          git fetch --unshallow 2>/dev/null || true
+          if git grep -E 'ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY' $(git rev-list --all) -- . ':(exclude)pnpm-lock.yaml' > history-secret-scan.txt 2>/dev/null; then
+            echo '::warning::Potential secret found in git history — rotate it and consider rewriting history'; cat history-secret-scan.txt;
+          else
+            echo 'No secret pattern in history' > history-secret-scan.txt;
+          fi
+      - name: Upload history scan report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: history-secret-scan
+          path: history-secret-scan.txt
+      - name: SBOM (CycloneDX)
+        run: npx --yes @cyclonedx/cyclonedx-npm --omit dev --output-file sbom.json
+      - name: Upload SBOM
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: sbom.json
