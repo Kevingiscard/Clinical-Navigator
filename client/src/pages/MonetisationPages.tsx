@@ -72,7 +72,7 @@ export function OffresPage() {
           ["Offres institutionnelles, partenariats, sponsoring, affiliation", "Toute annonce serait signalée comme telle", "Non lancé"],
         ]} /> },
         { title: "Ce qui reste libre", body: <p>Les contenus publiés sous licence CC BY 4.0 restent librement réutilisables avec attribution. Aucun contenu libre n'est placé derrière un paiement et aucune exclusivité n'est revendiquée sur eux. Seuls des services distincts (analyse sur mesure, formation, accompagnement) pourraient être payants un jour.</p> },
-        { title: "Demander un devis", body: <p>Écrire à <ProtectedMail /> en décrivant le besoin. Aucune vente ne démarrera avant : prix affiché, conditions de vente, politique de remboursement et statut d'éditeur adapté.</p> },
+        { title: "Demander un devis", body: <p>Écrire à <ProtectedMail /> en décrivant le besoin, ou consulter la page <a className="font-semibold text-[#1c5a50] underline" href="/fr/offre-sur-devis">Offre sur devis</a>. Aucune vente ne démarrera avant : prix affiché, conditions de vente, politique de remboursement et statut d'éditeur adapté.</p> },
         { title: "Engagements", body: <List items={["Aucune vente de données personnelles, de listes d'e-mails ou de téléphones.", "Aucune donnée de patient, aucun dossier médical.", "Aucune publicité intrusive, aucune inscription obligatoire pour lire.", "Aucun produit construit sur une source dont la licence n'est pas vérifiée."]} /> },
       ]} />
   );
