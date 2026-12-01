@@ -65,3 +65,26 @@ describe("carnet du navigateur", () => {
     expect(store.get(NOTEBOOK_KEY)).toContain("Mon essai");
   });
 });
+
+it("conserve la section atelier imbriquée (map de maps de chaînes) à l'export et à l'import", () => {
+  saveNotebookSection("atelier", { question: { question: "La rétention à 12 mois", primary: "" }, design: { type: "Essai randomisé" } });
+  const text = exportNotebookText();
+  const parsed = parseNotebookText(text);
+  expect(parsed.ok).toBe(true);
+  if (parsed.ok) {
+    const atelier = parsed.carnet.atelier as Record<string, Record<string, string>>;
+    expect(atelier.question.question).toBe("La rétention à 12 mois");
+    expect(atelier.design.type).toBe("Essai randomisé");
+  }
+});
+
+it("rejette les valeurs non textuelles dans une map imbriquée", () => {
+  const text = JSON.stringify({ kind: "kakelab-carnet", version: 1, exportedAt: "", carnet: { atelier: { question: { bad: 42 }, ok: { good: "oui" } } } });
+  const parsed = parseNotebookText(text);
+  expect(parsed.ok).toBe(true);
+  if (parsed.ok) {
+    const atelier = parsed.carnet.atelier as Record<string, unknown>;
+    expect(atelier.question).toBeUndefined();
+    expect(atelier.ok).toEqual({ good: "oui" });
+  }
+});
