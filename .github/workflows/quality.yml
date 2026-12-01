@@ -1,4 +1,4 @@
-name: Clinical Navigator — Quality Gate
+name: KAKÈLAB — Quality Gate
 
 on:
   push:
@@ -35,13 +35,13 @@ jobs:
         run: pnpm test
       - name: Build for GitHub Pages
         env:
-          VITE_BASE_PATH: /Clinical-Navigator/
+          VITE_BASE_PATH: /kakelab/
         run: pnpm build:static
       - name: Static smoke checks
         run: |
           test -f dist/public/index.html
           test -f dist/public/404.html || true
-          grep -q "Clinical Navigator" dist/public/index.html
+          grep -q "KAKÈLAB" dist/public/index.html
 
   e2e:
     runs-on: ubuntu-latest
