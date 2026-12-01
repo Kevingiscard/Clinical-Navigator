@@ -16,7 +16,7 @@ import "@/styles/editorial.css";
 import "@/styles/author-portrait.css";
 
 const ORIGIN = "https://kakelab-africa.pages.dev";
-const ISSUES_URL = "https://github.com/Kevingiscard/Clinical-Navigator/issues/new";
+const ISSUES_URL = "https://github.com/cafebenin/kakelab/issues/new";
 const navKeys = ["tools", "extended", "trialtools", "campus", "workshops", "quiz", "roles", "glossary", "standards", "scenarios", "modules", "learning", "status", "method", "cite", "sources", "limits", "privacy", "terms", "how", "about", "author", "contact", "offers", "install", "quote", "updatekit", "dataregister", "ip"];
 
 function setLink(rel: string, attrs: Record<string, string>) {
