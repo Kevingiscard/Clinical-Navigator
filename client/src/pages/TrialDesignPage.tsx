@@ -1,4 +1,5 @@
 import { saveFile } from "@/lib/saveFile";
+import { loadNotebook, saveNotebookSection } from "@/lib/notebook";
 import { readMigrated } from "@/lib/storageKeys";
 import { ClinicalShell } from "@/components/ClinicalShell";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -116,7 +117,9 @@ export default function TrialDesignPage() {
   const { isAuthenticated } = useAuth();
   const [active, setActive] = useState(0);
   const [form, setForm] = useState<Record<string, Record<string, string>>>(() => {
-    try { return JSON.parse(readMigrated("kakelab-design-draft", "clinical-navigator-design-draft") || JSON.stringify(defaultForm)); } catch { return defaultForm; }
+    try { const raw = readMigrated("kakelab-design-draft", "clinical-navigator-design-draft"); if (raw) return JSON.parse(raw); } catch { /* brouillon illisible */ }
+    const fromNotebook = loadNotebook().atelier; if (fromNotebook && Object.keys(fromNotebook).length) return { ...defaultForm, ...(fromNotebook as Record<string, Record<string, string>>) };
+    return defaultForm;
   });
   const [saved, setSaved] = useState(false);
   const [sample, setSample] = useState<any>(null);
@@ -126,7 +129,7 @@ export default function TrialDesignPage() {
   const next = () => setActive(index => Math.min(index + 1, steps.length - 1));
   const previous = () => setActive(index => Math.max(index - 1, 0));
   const update = (key: string, value: string) => { setForm(current => ({ ...current, [step.key]: { ...current[step.key], [key]: value } })); setSaved(false); };
-  const saveLocal = () => { localStorage.setItem("kakelab-design-draft", JSON.stringify(form)); setSaved(true); };
+  const saveLocal = () => { localStorage.setItem("kakelab-design-draft", JSON.stringify(form)); saveNotebookSection("atelier", form as unknown as Record<string, unknown>); setSaved(true); };
   const exportDesign = () => {
     const payload = { product: "KAKÈLAB", exportedAt: new Date().toISOString(), status: healthState.status, health: healthState.score, design: form };
     saveFile("kakelab-study-design.json", JSON.stringify(payload, null, 2));
