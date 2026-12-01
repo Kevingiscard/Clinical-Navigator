@@ -1,4 +1,4 @@
-import { instagramUrl } from "@/lib/contactInfo";
+import { instagramUrl, tiktokUrl } from "@/lib/contactInfo";
 import { ClinicalShell } from "@/components/ClinicalShell";
 import portrait from "@/assets/author-portrait.webp";
 import "@/styles/author-portrait.css";
@@ -70,8 +70,8 @@ export default function AuthorPage() {
    <div className="pa-stats">{content.stats.map(([n,l])=><div className="pa-stat" key={n}><div className="pa-stat-num">{n}</div><div className="pa-stat-label">{l}</div></div>)}</div>
    <div className="pa-route">{content.route.map(([y,b])=><div className="pa-step" key={y}><span className="pa-step-year">{y}</span><span className="pa-step-body">{b}</span></div>)}</div>
    <section><p className="pa-kicker">Le projet</p><h2>KAKÈLAB, la suite logique</h2><blockquote className="pa-quote"><p className="pa-quote-text">{content.quote}</p><p className="pa-quote-src">L'objectif du site, dans ses mots.</p></blockquote>{content.project.map(p=><p key={p}>{p}</p>)}</section>
-   <section className="pa-reperes"><p className="pa-kicker">Ses repères</p><h2>Formation qualité et langues</h2><ul>{content.quality.map(p=><li key={p}>{p}</li>)}</ul></section>
-   <section className="pa-contact"><p className="pa-kicker">Le contacter</p><h2>Échanger avec lui</h2><a href={instagramUrl} target="_blank" rel="noreferrer">Instagram @kevin48life ↗</a></section>
+   <section className="pa-reperes"><p className="pa-kicker">Ses repères</p><h2>Formation qualité et langues</h2><ul>{content.quality.map(p=><li key={p}>{p}</li>)}</ul><p className="pa-note">Ce portrait est écrit à partir des éléments déclarés par l'auteur ; il n'a pas fait l'objet d'une vérification indépendante.</p></section>
+   <section className="pa-contact"><p className="pa-kicker">Le contacter</p><h2>Échanger avec lui</h2><a href={instagramUrl} target="_blank" rel="noreferrer">Instagram @kevin48life ↗</a> <a href={tiktokUrl} target="_blank" rel="noreferrer">TikTok @cafedubenin ↗</a></section>
   </div>
  </article></ClinicalShell>;
 }
