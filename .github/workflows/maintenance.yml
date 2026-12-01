@@ -1,4 +1,4 @@
-name: Clinical Navigator — Scheduled Maintenance
+name: KAKÈLAB — Scheduled Maintenance
 
 on:
   schedule:
@@ -35,12 +35,12 @@ jobs:
         run: pnpm test
       - name: Production build
         env:
-          VITE_BASE_PATH: /Clinical-Navigator/
+          VITE_BASE_PATH: /kakelab/
           VITE_STATIC_ONLY: "true"
         run: pnpm build:static
       - name: Static route generation
         env:
-          VITE_BASE_PATH: /Clinical-Navigator/
+          VITE_BASE_PATH: /kakelab/
         run: pnpm routes:static
       - name: Bundle budget
         run: pnpm budget
@@ -57,11 +57,11 @@ jobs:
         id: runtime
         continue-on-error: true
         run: |
-          python3 -m http.server 4173 --directory dist/public >/tmp/clinical-navigator-http.log 2>&1 &
+          python3 -m http.server 4173 --directory dist/public >/tmp/kakelab-http.log 2>&1 &
           PID=$!
           trap 'kill $PID || true' EXIT
           sleep 2
-          curl --fail --silent http://127.0.0.1:4173/ | grep -q "Clinical Navigator"
+          curl --fail --silent http://127.0.0.1:4173/ | grep -q "KAKÈLAB"
       - name: Create maintenance issue if something failed
         if: failure() || steps.runtime.outcome == 'failure'
         env:
