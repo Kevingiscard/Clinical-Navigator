@@ -35,7 +35,7 @@ for (const file of files) {
   for (const match of text.matchAll(/onClick\s*=\s*\{\s*\(?(?:[^)]*)\)?\s*=>\s*\{\s*\}\s*\}/g)) findings.push({ type: "EMPTY_CLICK_HANDLER", file: relativeFile, value: match[0] });
 }
 for (const link of anchorLinks) if (!ids.has(link.href.slice(1))) findings.push({ type: "MISSING_ANCHOR", ...link });
-function routeExists(href) { const path = href.split(/[?#]/)[0].replace(/\/$/, "") || "/"; if (/\.(json|xml|txt|png|jpg|jpeg|svg|ico|pdf|webmanifest)$/.test(path)) return true; if (path.startsWith("/Clinical-Navigator/")) return true; return [...routes].some(route => route === path || route.includes(":") && path.startsWith(route.split(":")[0])); }
+function routeExists(href) { const path = href.split(/[?#]/)[0].replace(/\/$/, "") || "/"; if (/\.(json|xml|txt|png|jpg|jpeg|svg|ico|pdf|webmanifest)$/.test(path)) return true; if (path.startsWith("/kakelab/")) return true; return [...routes].some(route => route === path || route.includes(":") && path.startsWith(route.split(":")[0])); }
 for (const link of internalLinks) if (!routeExists(link.href) && !link.href.startsWith("/api/")) findings.push({ type: "MISSING_INTERNAL_ROUTE", ...link });
 for (const link of externalLinks) if (!/^https?:\/\/[^\s]+$/.test(link.href)) findings.push({ type: "INVALID_EXTERNAL_URL", ...link });
 const result = { generatedAt: new Date().toISOString(), status: findings.some(item => ["FAKE_HREF", "EMPTY_HREF", "MISSING_INTERNAL_ROUTE", "INVALID_EXTERNAL_URL"].includes(item.type)) ? "NEEDS_REVIEW" : "PASS", routes: [...routes].sort(), findings, internalLinks, externalLinks, anchorLinks };
