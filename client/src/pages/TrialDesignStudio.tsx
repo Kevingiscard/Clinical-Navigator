@@ -1,4 +1,5 @@
 import { saveFile } from "@/lib/saveFile";
+import { loadNotebook, saveNotebookSection } from "@/lib/notebook";
 import { readMigrated } from "@/lib/storageKeys";
 import { DraftBackup } from "@/components/DraftBackup";
 import { ClinicalShell } from "@/components/ClinicalShell";
@@ -151,12 +152,16 @@ function designEffect(m: number, icc: number) { return 1 + Math.max(0, m - 1) * 
 function formatPct(v: number) { return `${(v * 100).toFixed(1)}%`; }
 
 export default function TrialDesignStudio() {
-  const [study, setStudy] = useState<StudyState>(() => { try { return { ...initial, ...JSON.parse(readMigrated("kakelab-design", "clinical-navigator-design") || "{}") }; } catch { return initial; } });
+  const [study, setStudy] = useState<StudyState>(() => {
+    try { const raw = readMigrated("kakelab-design", "clinical-navigator-design"); if (raw) return { ...initial, ...JSON.parse(raw) }; } catch { /* brouillon illisible */ }
+    const fromNotebook = loadNotebook().atelier; if (fromNotebook && Object.keys(fromNotebook).length) return { ...initial, ...(fromNotebook as unknown as Partial<StudyState>) };
+    return initial;
+  });
   const [step, setStep] = useState<StepId>("question");
   const [savedAt, setSavedAt] = useState<string | null>(null);
   const [challengeOpen, setChallengeOpen] = useState(false);
 
-  useEffect(() => { localStorage.setItem("kakelab-design", JSON.stringify(study)); setSavedAt(new Date().toLocaleString("fr-FR")); }, [study]);
+  useEffect(() => { localStorage.setItem("kakelab-design", JSON.stringify(study)); saveNotebookSection("atelier", study as unknown as Record<string, unknown>); setSavedAt(new Date().toLocaleString("fr-FR")); }, [study]);
 
   const update = <K extends keyof StudyState>(key: K, value: StudyState[K]) => setStudy(prev => ({ ...prev, [key]: value }));
   const alpha = Math.max(0.0001, Math.min(0.5, Number(study.alpha) || 0.05));
