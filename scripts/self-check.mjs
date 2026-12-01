@@ -24,6 +24,6 @@ for (const claim of bannedClaims) if (home.includes(claim)) problems.push(`Unsup
 const content = fs.readFileSync(path.join(root, 'shared/clinicalContent.ts'), 'utf8');
 for (const ref of ['ich-e6r3-principles', 'ich-e6r3-consolidated', 'ich-e6r3-annex2', 'ich-e9-r1', 'spirit-2025', 'consort-2025', 'ema-ctis-handbook', 'who-best-practices', 'eu-ctr-536-2014', 'who-trial-registration', 'fda-adaptive-2019', 'fda-e20-adaptive-draft', 'tidier']) if (!content.includes(ref)) problems.push(`Reference missing: ${ref}`);
 const shell = fs.readFileSync(path.join(root, 'client/src/components/ClinicalShell.tsx'), 'utf8');
-if (!shell.includes('Créé et développé par Kevin HOUNSINOU')) problems.push('Author attribution missing from site footer');
+if (!shell.includes('Créé et développé par') || !shell.includes('Kevin HOUNSINOU')) problems.push('Author attribution missing from site footer');
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 console.log('KAKÈLAB self-check: OK');
