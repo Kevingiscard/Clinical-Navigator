@@ -70,6 +70,7 @@ export const enHome = {
 };
 
 export const enLabels: Record<string, string> = {
+  install: "Install", quote: "Quote on request", updatekit: "Update kit",
   support: "Support", offers: "Offers and services", dataregister: "Data register", contributionpolicy: "Contribution policy", datareuse: "Data collection and reuse", ip: "Intellectual property", retention: "Retention and security",
   status: "Status and versions", method: "Editorial method", cite: "How to cite", sources: "Sources", limits: "Limits", privacy: "Privacy", terms: "Terms of use", how: "How it works", about: "About", author: "Author", contact: "Contact", tools: "Practical tools", extended: "Extended tools", trialtools: "Trial design tools", campus: "Campus", workshops: "Practical workshops", quiz: "Test yourself", roles: "Paths by role", glossary: "Glossary", standards: "Trial standards", scenarios: "Scenarios", modules: "Modules", learning: "Training", home: "Home",
 };
