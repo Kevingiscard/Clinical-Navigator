@@ -29,7 +29,7 @@ export function createApp(): Express {
     const databaseConfigured = Boolean(process.env.DATABASE_URL);
     res.status(200).json({
       ok: true,
-      service: "clinical-navigator-api",
+      service: "kakelab-api",
       version: process.env.npm_package_version ?? "4.1.0",
       commit: process.env.VERCEL_GIT_COMMIT_SHA ?? process.env.GIT_COMMIT_SHA ?? "unknown",
       uptimeSeconds: Math.round(process.uptime()),
