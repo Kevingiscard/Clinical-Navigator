@@ -86,7 +86,7 @@ const build = {
 };
 
 const payload = {
-  product: { name: 'KAKÈLAB', version: build.version, repository: 'Kevingiscard/Clinical-Navigator', branch: build.branch },
+  product: { name: 'KAKÈLAB', version: build.version, repository: 'cafebenin/kakelab', branch: build.branch },
   build,
   status: {
     overall: result.errors.length ? 'ERROR' : ['typescript', 'unit', 'integration', 'build', 'clinicalConsistency', 'security', 'e2e', 'accessibility'].some((key) => !['PASS', 'OK'].includes(runtimeStatus(key))) || !Object.values(referenceChecks).every(Boolean) ? 'WARNING' : 'OK',
@@ -133,7 +133,7 @@ fs.writeFileSync(path.join(root, 'client/public/clinical-navigator-diagnostics.j
 fs.writeFileSync(path.join(root, 'client/public/diagnostics/version.txt'), `KAKÈLAB\nVersion: ${build.version}\nBuild: ${build.commitSha}\nBranch: ${build.branch}\nCommit: ${build.commitSha}\nGenerated: ${build.buildTime}\n`);
 fs.writeFileSync(path.join(root, 'client/public/diagnostics/manifest.json'), JSON.stringify({
   product: 'KAKÈLAB', version: build.version, build: build.commitSha, generatedAt: build.buildTime,
-  diagnostics: '/Clinical-Navigator/diagnostics/latest.json', page: '/Clinical-Navigator/fr/diagnostic'
+  diagnostics: '/kakelab/diagnostics/latest.json', page: '/kakelab/fr/diagnostic'
 }, null, 2) + '\n');
 
 console.log(`KAKÈLAB diagnostics: ${payload.status.overall}`);
