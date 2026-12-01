@@ -1,0 +1,66 @@
+/* Aperçu privé — palette pastel (inspiration post Palak). NON publié.
+   Jetons nommés façon "design tokens" : teinte-300 = pastel, teinte-700 = version foncée pour le texte. */
+:root{
+  --sage-green-300:#A8CBA0;
+  --baby-blue-300:#93C5FD;
+  --lavender-300:#C4B5FD;
+  --sage-green-700:#3E6B4F;
+  --baby-blue-700:#2B5EA7;
+  --lavender-700:#6D5BA8;
+}
+
+/* Fond global en dégradé doux sauge -> bleu -> lavande (mode clair uniquement) */
+html:not(.cn-dark) body{
+  background:linear-gradient(155deg,#f1f8ef 0%,#edf4fc 48%,#f3effa 100%);
+  background-attachment:fixed;
+}
+
+/* La page éditoriale laisse voir le dégradé */
+html:not(.cn-dark) .cn-editorial{background:transparent;}
+
+/* Hero : halo bleu ciel au lieu du gris */
+html:not(.cn-dark) .cn-hero{
+  background:radial-gradient(ellipse at 90% 75%,rgba(147,197,253,.45) 0,transparent 55%),
+             radial-gradient(ellipse at 8% 12%,rgba(168,203,160,.35) 0,transparent 50%);
+}
+
+/* Bandeaux et sections : teintes pastel */
+html:not(.cn-dark) .cn-scope-strip{background:#e0edfb;border-bottom-color:#c8dcf6;}
+html:not(.cn-dark) .cn-trust-section{background:#e2f0df;border-block-color:#c6dcc2;}
+html:not(.cn-dark) .cn-lesson-visual{background:#f0ebfa;}
+html:not(.cn-dark) .cn-comprehension{background:#efeaf8;border-color:#ddd2f2;}
+html:not(.cn-dark) .cn-topic-list span{background:#e6f1e2;}
+html:not(.cn-dark) .cn-dimension-list span{background:#d9e9f9;color:#243447;}
+html:not(.cn-dark) .cn-module-top>span:last-child{background:#e0edfb;}
+html:not(.cn-dark) .cn-path-card:hover{background:#e9f3e5;}
+html:not(.cn-dark) .cn-module-card:hover{border-color:#7fa98c;}
+html:not(.cn-dark) .cn-trust-notes>div{border-top-color:#c2d4be;}
+
+/* Cartes : blanc net sur le dégradé */
+html:not(.cn-dark) .cn-path-grid,
+html:not(.cn-dark) .cn-path-card,
+html:not(.cn-dark) .cn-lesson-picker button,
+html:not(.cn-dark) .cn-lesson-panel,
+html:not(.cn-dark) .cn-answer-buttons button,
+html:not(.cn-dark) .cn-answer-feedback,
+html:not(.cn-dark) .cn-module-card{background:#fefffe;}
+
+/* Section sombre : vert sauge très foncé (contraste conservé) */
+html:not(.cn-dark) .cn-map{background:#26382e;}
+html:not(.cn-dark) .cn-map .cn-eyebrow{color:#b9cdbd;}
+
+/* Actions : vert sauge foncé, texte blanc (contraste ~9:1) */
+html:not(.cn-dark) .cn-action-primary{background:#2F5140;}
+html:not(.cn-dark) .cn-action-primary:hover{background:#23402F;}
+html:not(.cn-dark) .cn-action-text{color:#2F5140;}
+html:not(.cn-dark) .cn-eyebrow{color:var(--sage-green-700);}
+html:not(.cn-dark) .cn-lesson-picker button[aria-pressed=true]{background:#2F5140;border-color:#2F5140;}
+html:not(.cn-dark) .cn-answer-buttons button[aria-pressed=true]{background:#2F5140;}
+html:not(.cn-dark) .cn-start-section>svg{color:var(--sage-green-700);}
+
+/* Accents décoratifs */
+html:not(.cn-dark) .cn-answer-feedback{border-left-color:var(--baby-blue-700);}
+html:not(.cn-dark) .cn-lesson-note{border-left-color:var(--lavender-300);}
+html:not(.cn-dark) .cn-lesson-copy>a,
+html:not(.cn-dark) .cn-term-list a,
+html:not(.cn-dark) .cn-answer-feedback a{color:var(--baby-blue-700);}
