@@ -4,6 +4,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { AlertTriangle, GraduationCap, RotateCcw, CheckCircle2, XCircle, Users, Stethoscope, Hammer } from "lucide-react";
 import { useEffect, useState } from "react";
+import { loadNotebook, saveNotebookSection } from "@/lib/notebook";
 import { fetchTop, qid, sendScore } from "@/lib/blobApi";
 import { Link } from "wouter";
 
@@ -107,16 +108,23 @@ const scenario = {
 
 type Phase = "audience" | "topics" | "quiz1" | "scenario" | "quiz2" | "done";
 
+const PHASES: Phase[] = ["audience", "topics", "quiz1", "scenario", "quiz2", "done"];
+
 export default function TrainingQuizPage() {
-  const [phase, setPhase] = useState<Phase>("audience");
-  const [ai, setAi] = useState(0);
-  const [ti, setTi] = useState(0);
-  const [qi, setQi] = useState(0);
+  // Carnet du navigateur : la progression du quiz survit au rechargement. Rien n'est envoyé.
+  const savedQuiz = loadNotebook().quiz;
+  const num = (v: unknown, d: number) => (typeof v === "number" && Number.isFinite(v) ? v : d);
+  const arr = (v: unknown) => (Array.isArray(v) && v.every(x => typeof x === "number") ? v as number[] : []);
+  const [phase, setPhase] = useState<Phase>(() => PHASES.includes(savedQuiz?.phase as Phase) ? savedQuiz!.phase as Phase : "audience");
+  const [ai, setAi] = useState(() => num(savedQuiz?.ai, 0));
+  const [ti, setTi] = useState(() => num(savedQuiz?.ti, 0));
+  const [qi, setQi] = useState(() => num(savedQuiz?.qi, 0));
   const [picked, setPicked] = useState<number | null>(null);
-  const [score1, setScore1] = useState(0);
-  const [missed1, setMissed1] = useState<number[]>([]);
-  const [score2, setScore2] = useState(0);
-  const [missed2, setMissed2] = useState<number[]>([]);
+  const [score1, setScore1] = useState(() => num(savedQuiz?.score1, 0));
+  const [missed1, setMissed1] = useState<number[]>(() => arr(savedQuiz?.missed1));
+  const [score2, setScore2] = useState(() => num(savedQuiz?.score2, 0));
+  const [missed2, setMissed2] = useState<number[]>(() => arr(savedQuiz?.missed2));
+  useEffect(() => { const t = window.setTimeout(() => saveNotebookSection("quiz", { phase, ai, ti, qi, score1, missed1, score2, missed2 }), 800); return () => window.clearTimeout(t); }, [phase, ai, ti, qi, score1, missed1, score2, missed2]);
   const [scenarioPicked, setScenarioPicked] = useState<number | null>(null);
   const [custom, setCustom] = useState<{ q1: Question[]; q2: Question[] } | null>(null);
 
