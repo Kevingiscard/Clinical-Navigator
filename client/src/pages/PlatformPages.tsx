@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import { Link } from "wouter";
 import "@/styles/platform.css";
 
-const ISSUES_URL = "https://github.com/Kevingiscard/Clinical-Navigator/issues/new";
+const ISSUES_URL = "https://github.com/cafebenin/kakelab/issues/new";
 
 function Shell({ eyebrow, title, intro, children }: { eyebrow: string; title: string; intro: string; children: ReactNode }) {
   return <ClinicalShell><div className="pf">
