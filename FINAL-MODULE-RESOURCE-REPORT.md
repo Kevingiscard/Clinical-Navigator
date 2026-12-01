@@ -1,4 +1,4 @@
-# Clinical Navigator — Module Resource Report
+# KAKÈLAB — Module Resource Report
 
 ## Résultat
 
@@ -27,7 +27,7 @@ Les hubs couvrent notamment conception, protocole, réglementaire, consentement,
 
 ## Liens et destinations
 
-Les destinations internes pointent vers des routes Clinical Navigator existantes. Les destinations externes sont des URLs HTTPS déjà présentes dans `referenceRegistry`. `pnpm links:audit` a produit `PASS` avec 0 finding. Le validateur module détecte les IDs, routes, URLs, sources, relations et doublons cassés.
+Les destinations internes pointent vers des routes KAKÈLAB existantes. Les destinations externes sont des URLs HTTPS déjà présentes dans `referenceRegistry`. `pnpm links:audit` a produit `PASS` avec 0 finding. Le validateur module détecte les IDs, routes, URLs, sources, relations et doublons cassés.
 
 ## Offline et données sensibles
 
