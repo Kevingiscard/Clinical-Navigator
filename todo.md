@@ -94,11 +94,11 @@
 - [x] Intégrer la spécification détaillée du parcours principal, des workflows, des 20+ modules, des outils, de l’administration, de la PWA et des routes SEO françaises fournie par l’utilisateur.
 - [ ] Implémenter un vrai moteur de cohérence chaîné reliant endpoint principal, estimand, analyse statistique, population d’analyse et hypothèses d’effectif, avec règles explicites de compatibilité et tests dédiés.
 - [ ] Créer des modèles séparés pour capacité centre, complexité opérationnelle et charge/protocol burden, avec sorties distinctes, validations dédiées et intégration UI.
-- [x] Analyser exhaustivement la spécification Clinical Navigator 3.0 fournie et produire une matrice de couverture entre exigences, état réel, limites et priorités.
+- [x] Analyser exhaustivement la spécification KAKÈLAB 3.0 fournie et produire une matrice de couverture entre exigences, état réel, limites et priorités.
 - [x] Ajouter le troisième pilier « Auditer un essai » avec contrôles scientifiques, statistiques, opérationnels et documentaires clairement limités.
 - [ ] Étendre le workspace de conception aux builders et livrables structurés manquants, sans produire de décision réglementaire ou clinique autonome.
 - [ ] Préparer les écrans d’administration System Health, incidents, releases, sécurité, sauvegardes et veille sans activer d’automatisation avant publication et validation humaine.
-- [x] Documenter les exigences externes, les validations humaines obligatoires, les sources vérifiables et les limites de sûreté du périmètre Clinical Navigator 3.0.
+- [x] Documenter les exigences externes, les validations humaines obligatoires, les sources vérifiables et les limites de sûreté du périmètre KAKÈLAB 3.0.
 - [x] Implémenter de vrais contrôles d’audit transversaux pour le pilier « Auditer un essai » : protocole ↔ SAP, endpoints ↔ analyses ↔ effectif, calendrier ↔ visites ↔ évaluations, reporting ↔ registration ↔ réglementaire.
 - [x] Ajouter des tests dédiés couvrant les écarts documentaires et opérationnels du pilier d’audit, pas seulement la présence de sections et les incompatibilités méthodologiques déjà existantes.
 - [x] Intégrer dans le workspace principal une vue structurée des références méthodologiques avec statut, version, source et date de revue.
