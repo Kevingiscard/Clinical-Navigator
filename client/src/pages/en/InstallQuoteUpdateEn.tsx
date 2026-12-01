@@ -65,7 +65,7 @@ const KIT = `UPDATE KIT — KAKELAB (paste this before any change request)
 1. IDENTITY
 - Name: KAKÈLAB, a public methodological notebook for clinical research.
 - Address: https://kakelab-africa.pages.dev (Cloudflare Pages hosting, free tier).
-- Source code: https://github.com/cafebenin/Clinical-Navigator (main branch).
+- Source code: https://github.com/cafebenin/kakelab (main branch).
 - Content licence: CC BY 4.0. French by default, entry pages in English.
 - Public contact: kevingiscard93@outlook.com.
 
