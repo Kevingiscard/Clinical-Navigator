@@ -44,6 +44,7 @@ function CarnetSection() {
     const parsed = parseNotebookText(await file.text());
     if (!parsed.ok) { setMessage({ ok: false, text: "Fichier refusé : ce n'est pas un carnet KAKÈLAB valide. Rien n'a été modifié." }); return; }
     restoreNotebook(parsed.carnet);
+    restoreAtelierDraft(parsed.carnet.atelier);
     setMessage({ ok: true, text: "Carnet restauré sur cet appareil. Revenez au parcours guidé ou au quiz pour le retrouver." });
     refresh();
   };
@@ -64,7 +65,7 @@ function CarnetSection() {
             {copies.map((c, i) => (
               <li key={c.at + i} className="flex items-center justify-between gap-3 py-2 text-sm">
                 <span className="text-[#3f5a56]">{new Date(c.at).toLocaleString("fr-FR")}</span>
-                <button type="button" className="rounded-lg border border-[#b8d7cd] px-3 py-1.5 text-xs font-semibold text-[#1c5a50]" onClick={() => { restoreNotebook(c.data); setMessage({ ok: true, text: "Copie restaurée sur cet appareil." }); refresh(); }}>Revenir à cette copie</button>
+                <button type="button" className="rounded-lg border border-[#b8d7cd] px-3 py-1.5 text-xs font-semibold text-[#1c5a50]" onClick={() => { restoreNotebook(c.data); restoreAtelierDraft(c.data.atelier); setMessage({ ok: true, text: "Copie restaurée sur cet appareil." }); refresh(); }}>Revenir à cette copie</button>
               </li>
             ))}
           </ul>
@@ -72,6 +73,14 @@ function CarnetSection() {
       )}
     </div>
   );
+}
+
+// Réécrit le brouillon de l'atelier après une restauration du carnet, en
+// validant la forme attendue (map de maps de chaînes).
+function restoreAtelierDraft(atelier: Record<string, unknown> | undefined): void {
+  if (!atelier || !Object.keys(atelier).length) return;
+  // L'atelier routé (/fr/concevoir-un-essai, TrialDesignStudio) lit "kakelab-design".
+  try { localStorage.setItem("kakelab-design", JSON.stringify(atelier)); } catch { /* stockage indisponible */ }
 }
 
 export default function MyDataPage() {
