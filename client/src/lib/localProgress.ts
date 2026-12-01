@@ -3,7 +3,7 @@
 
 export const VISITS_KEY = "cn_visits_v1";
 export const CAMPUS_KEY = "cn_campus_progress_v1";
-const KNOWN_KEYS = [VISITS_KEY, CAMPUS_KEY, "clinical-navigator-design", "clinical-navigator-design-draft", "kakelab-design", "kakelab-design-en", "kakelab-design-draft", "clinical-navigator-design-en"];
+const KNOWN_KEYS = [VISITS_KEY, CAMPUS_KEY, "kakelab-carnet-v1", "kakelab-carnet-copies-v1", "clinical-navigator-design", "clinical-navigator-design-draft", "kakelab-design", "kakelab-design-en", "kakelab-design-draft", "clinical-navigator-design-en"];
 const KNOWN_PREFIX = "cn-module-checklist-";
 
 export type Visit = { route: string; at: number };
