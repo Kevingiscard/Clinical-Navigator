@@ -10,7 +10,7 @@ const DOSSIER = `DOSSIER DE MISE A JOUR — KAKELAB (à coller avant toute deman
 1. IDENTITE
 - Nom : KAKÈLAB, carnet méthodologique public pour la recherche clinique.
 - Adresse : https://kakelab-africa.pages.dev (hébergement Cloudflare Pages, gratuit).
-- Code source : https://github.com/cafebenin/Clinical-Navigator (branche main).
+- Code source : https://github.com/cafebenin/kakelab (branche main).
 - Licence du contenu : CC BY 4.0. Français par défaut, pages d'entrée en anglais.
 - Contact public : kevingiscard93@outlook.com.
 
