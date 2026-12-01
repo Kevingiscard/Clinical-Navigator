@@ -39,5 +39,5 @@ jobs:
         run: pnpm test
       - name: Static build
         env:
-          VITE_BASE_PATH: /kakelab/
+          VITE_BASE_PATH: /kakelab/ # artefact de redirection GitHub Pages ; officiel = racine pages.dev
         run: pnpm build:static
