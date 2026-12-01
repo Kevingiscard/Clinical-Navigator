@@ -1,8 +1,8 @@
-name: Clinical Navigator — Safe Dependabot Auto-Merge
+name: KAKÈLAB — Safe Dependabot Auto-Merge
 
 on:
   workflow_run:
-    workflows: ["Clinical Navigator — Quality Gate"]
+    workflows: ["KAKÈLAB — Quality Gate"]
     types: [completed]
 
 permissions:
