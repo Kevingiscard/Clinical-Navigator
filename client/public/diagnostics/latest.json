@@ -2,7 +2,7 @@
   "product": {
     "name": "KAKÈLAB",
     "version": "4.1.0",
-    "repository": "Kevingiscard/Clinical-Navigator",
+    "repository": "cafebenin/kakelab",
     "branch": "main"
   },
   "build": {
