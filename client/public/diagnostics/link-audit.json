@@ -150,7 +150,7 @@
     },
     {
       "file": "client/src/pages/DiagnosticsPage.tsx",
-      "href": "/Clinical-Navigator/diagnostics/latest.json"
+      "href": "/diagnostics/latest.json"
     },
     {
       "file": "client/src/pages/Home.tsx",
