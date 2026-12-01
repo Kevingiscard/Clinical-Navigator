@@ -7,6 +7,6 @@ describe("API integration", () => {
     const response = await request(createApp()).get("/api/health");
     expect(response.status).toBe(200);
     expect(response.body.ok).toBe(true);
-    expect(response.body.service).toBe("clinical-navigator-api");
+    expect(response.body.service).toBe("kakelab-api");
   });
 });
