@@ -8,6 +8,7 @@ import "./index.css";
 import "./styles/micro.css";
 import "./styles/typo.css";
 import "./styles/concentric.css";
+import "./styles/pastel-preview.css";
 
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   window.addEventListener("load", () => {
