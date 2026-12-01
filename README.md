@@ -12,7 +12,7 @@
 |---|---|
 | Parcours « J’ai un problème » | Questionnaire en huit étapes, détection indicative d’identifiants directs, priorité de sécurité, réponse structurée et modes Rapide/Détaillé/Expert. |
 | Workflows | Catalogue déterministe de scénarios, actions, acteurs, documents, checks, délais contextuels, escalade, limites et références. |
-| Connaissance | 24 modules, 31 scénarios et une base pédagogique bilingue de 154 entrées réparties en 11 catégories, avec références et signalement des juridictions à vérifier. [1] [2] |
+| Connaissance | 31 modules, 44 scénarios et une base pédagogique bilingue de 174 entrées réparties en 11 catégories, avec références et signalement des juridictions à vérifier. [1] [2] |
 | Outils | Calculateur de fenêtre de visite, canevas CAPA, checklists de monitoring, d’activation et de close-out. |
 | Espace personnel | Favoris et repères génériques sauvegardés pour les utilisateurs authentifiés, avec refus des identifiants directs détectés. |
 | Gouvernance | Administration protégée, statuts de contenu, sources à revoir, backlog, feedback, analytics anonymisées et santé système. |
@@ -96,4 +96,4 @@ Aucune solution logicielle sérieuse ne peut promettre une réparation arbitrair
 
 ## Auteur
 
-KAKÈLAB est créé et développé par **Kevin HOUNSINOU**. Voir [`/fr/auteur`](https://kevingiscard.github.io/kakelab/fr/auteur) pour le parcours, les domaines d'expertise, le dépôt source et le soutien au projet.
+KAKÈLAB est créé et développé par **Kevin HOUNSINOU**. Voir [`/fr/auteur`](https://kakelab-africa.pages.dev/fr/auteur/) pour le parcours, les domaines d'expertise, le dépôt source et le soutien au projet.
