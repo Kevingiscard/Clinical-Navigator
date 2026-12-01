@@ -36,6 +36,9 @@ export const enRoutes: Record<string, { en: string; fr: string }> = {
   ip: { en: "/en/intellectual-property", fr: "/fr/propriete-intellectuelle" },
   retention: { en: "/en/retention-security", fr: "/fr/conservation-securite" },
   home: { en: "/en", fr: "/" },
+  install: { en: "/en/install", fr: "/fr/installer" },
+  quote: { en: "/en/quote", fr: "/fr/offre-sur-devis" },
+  updatekit: { en: "/en/update-kit", fr: "/fr/mise-a-jour" },
 };
 
 export function frToEnPath(path: string): string | null {
