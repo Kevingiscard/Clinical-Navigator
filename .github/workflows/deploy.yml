@@ -1,4 +1,4 @@
-name: Clinical Navigator — Build & Verify
+name: KAKÈLAB — Build & Verify
 
 # La publication se fait sur Tencent EdgeOne (console, New Deployment). GitHub Pages n'est plus utilisé.
 on:
@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: clinical-navigator-build
+  group: kakelab-build
   cancel-in-progress: true
 
 jobs:
@@ -46,7 +46,7 @@ jobs:
         run: pnpm test
       - name: Build
         env:
-          VITE_BASE_PATH: /Clinical-Navigator/
+          VITE_BASE_PATH: /kakelab/
           VITE_STATIC_ONLY: "true"
           VITE_API_BASE_URL: ""
         run: pnpm build:static
