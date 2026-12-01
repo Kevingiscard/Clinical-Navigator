@@ -81,7 +81,7 @@ export function parseNotebookText(text: string): NotebookParse {
   for (const section of ["probleme", "quiz", "atelier"] as const) {
     const v = src[section];
     if (v && typeof v === "object" && !Array.isArray(v)) {
-      const entries = Object.entries(v as Record<string, unknown>).filter(([k, val]) => /^[A-Za-z][A-Za-z0-9_]{0,63}$/.test(k) && (typeof val === "string" || typeof val === "boolean" || (typeof val === "number" && Number.isFinite(val)) || (Array.isArray(val) && val.every(x => typeof x === "number"))));
+      const entries = Object.entries(v as Record<string, unknown>).filter(([k, val]) => /^[A-Za-z][A-Za-z0-9_]{0,63}$/.test(k) && (typeof val === "string" || typeof val === "boolean" || (typeof val === "number" && Number.isFinite(val)) || (Array.isArray(val) && val.every(x => typeof x === "number")) || (typeof val === "object" && val !== null && !Array.isArray(val) && Object.entries(val as Record<string, unknown>).every(([k2, v2]) => /^[A-Za-z][A-Za-z0-9_]{0,63}$/.test(k2) && typeof v2 === "string"))));
       carnet[section] = Object.fromEntries(entries) as Record<string, unknown>;
     }
   }
