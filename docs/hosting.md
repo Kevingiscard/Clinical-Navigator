@@ -20,7 +20,7 @@ Variables runtime : `VITE_STATIC_ONLY=true` pour un hébergement sans backend ; 
 
 ## GitHub Pages (retiré)
 
-Ce mode n'est plus utilisé : le site officiel est sur Tencent EdgeOne (https://clinical-navigator.edgeone.dev). Voir `docs/redirection-github-pages.md`.
+Ce mode n'est plus utilisé : le site officiel est sur Cloudflare Pages (https://kakelab-africa.pages.dev). Voir `docs/redirection-github-pages.md`.
 Publication EdgeOne : build `pnpm build:static`, dossier `dist/public`, puis « New Deployment » dans la console après chaque commit sur `main`.
 
 ## Netlify
