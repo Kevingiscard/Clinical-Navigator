@@ -4,7 +4,7 @@ Document de référence, établi le 21/11/2026 à partir des sources primaires c
 
 Sources :
 - Loi n° 2010-40 du 08/10/2010 (recherches impliquant la personne humaine) : https://sgg.gouv.bj/doc/loi-2010-40/download (texte SGG téléchargé le 21/11/2026 ; consolidation non confirmée)
-- Lignes directrices ABMed EC-LD-0001 v1, applicables depuis le 12/09/2025 : https://abmed.bj/lirePDF/c8e5bd19-8591-4079-bcb7-c4485be766db
+- Lignes directrices ABMed EC-LD-0001 v1, applicables depuis le 12/09/2025 (en-tête du PDF : « 12/09/2025 » jusqu’à la page 67 puis « 18/12/2025 » dès la page 68 — date exacte à confirmer auprès de l’ABMed) : https://abmed.bj/lirePDF/c8e5bd19-8591-4079-bcb7-c4485be766db
 - Loi n° 2017-20 du 20/04/2018 portant code du numérique, modifiée par la loi n° 2020-35 du 06/01/2021 : https://sgg.gouv.bj/doc/loi-2017-20/download (version 2018 ; consolidation post-amendement non différenciée article par article) ; statut « en vigueur » confirmé sur https://innovation.gouv.bj/textes-juridiques et http://www.asin.bj/documents/
 - Guide de mise en conformité APDP : https://apiprod.apdp.bj/storage/981ba962bcdcc7a77b21b05e784b69e1/GUIDE-DE-MISE-EN-CONFORMITE_Pt_YD_revu.pdf
 - Corpus JML fongbé : https://huggingface.co/datasets/JaimeMaLangue/JML-fon-speech-v1 (CC-BY-SA-4.0, vérifié le 21/11/2026 ; modèles non publiés sous licence identifiable)
