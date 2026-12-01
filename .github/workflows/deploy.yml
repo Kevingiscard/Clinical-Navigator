@@ -1,6 +1,7 @@
 name: KAKÈLAB — Build & Verify
 
-# La publication se fait sur Tencent EdgeOne (console, New Deployment). GitHub Pages n'est plus utilisé.
+# Publication officielle : Cloudflare Pages (https://kakelab-africa.pages.dev), déployée depuis un artefact à la racine.
+# Ce workflow vérifie le build ; l'artefact avec base /kakelab/ sert uniquement à la copie de redirection GitHub Pages (docs/redirection-github-pages.md).
 on:
   push:
     branches: [main]
@@ -46,7 +47,7 @@ jobs:
         run: pnpm test
       - name: Build
         env:
-          VITE_BASE_PATH: /kakelab/
+          VITE_BASE_PATH: /kakelab/ # copie de redirection GitHub Pages uniquement ; l'artefact officiel est à la racine
           VITE_STATIC_ONLY: "true"
           VITE_API_BASE_URL: ""
         run: pnpm build:static
