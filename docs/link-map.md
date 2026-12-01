@@ -9,7 +9,7 @@
 | Formation | `/fr/formation` | interne | PASS |
 | Guides | `/fr/guides` | interne | PASS |
 | Sources | `/fr/sources` | interne | PASS |
-| Diagnostic JSON | `/Clinical-Navigator/diagnostics/latest.json` | asset public | PASS |
+| Diagnostic JSON | `/kakelab/diagnostics/latest.json` | asset public | PASS |
 | ICH E6(R3) | `https://database.ich.org/sites/default/files/ICH_E6%28R3%29_Step4_FinalGuideline_2025_0106.pdf` | externe | NEEDS_REVIEW HTTP périodique |
 | ICH E9(R1) | `https://database.ich.org/sites/default/files/ICH_E9-R1_Step4_Guideline_2019_1110.pdf` | externe | NEEDS_REVIEW HTTP périodique |
 | EMA CTR | `https://www.ema.europa.eu/en/human-regulatory-overview/research-development/clinical-trials-human-medicines/clinical-trials-regulation` | externe | NEEDS_REVIEW HTTP périodique |
