@@ -5,7 +5,7 @@ import { useEffect, type ReactNode } from "react";
 import { Link } from "wouter";
 import { ArrowRight, CheckCircle2, Compass, ShieldCheck } from "lucide-react";
 import { TrialIllustration } from "@/components/IllustratedPrimer";
-import { instagramHandle, instagramUrl } from "@/lib/contactInfo";
+import { instagramHandle, instagramUrl, tiktokUrl } from "@/lib/contactInfo";
 import { ProtectedMail } from "@/components/ProtectedMail";
 import portrait from "@/assets/author-portrait.webp";
 import { MODULE_COUNT, SCENARIO_COUNT } from "@/lib/contentCounts";
@@ -128,7 +128,7 @@ export function EnAuthor() {
       <div className="pa-route">{c.route.map(([y, b]) => <div className="pa-step" key={y}><span className="pa-step-year">{y}</span><span className="pa-step-body">{b}</span></div>)}</div>
       <section><p className="pa-kicker">The project</p><h2>KAKÈLAB, the logical next step</h2><blockquote className="pa-quote"><p className="pa-quote-text">{c.quote}</p><p className="pa-quote-src">The goal of the site, in his words.</p></blockquote>{c.project.map(p => <p key={p}>{p}</p>)}</section>
       <section className="pa-reperes"><p className="pa-kicker">Landmarks</p><h2>Quality training and languages</h2><ul>{c.quality.map(p => <li key={p}>{p}</li>)}</ul></section>
-      <section className="pa-contact"><p className="pa-kicker">Contact</p><h2>Get in touch</h2><a href={instagramUrl} target="_blank" rel="noreferrer">Instagram @kevin48life ↗</a></section>
+      <section className="pa-contact"><p className="pa-kicker">Contact</p><h2>Get in touch</h2><a href={instagramUrl} target="_blank" rel="noreferrer">Instagram @kevin48life ↗</a> <a href={tiktokUrl} target="_blank" rel="noreferrer">TikTok @cafedubenin ↗</a></section>
     </div>
   </article></EnShell>;
 }
@@ -136,10 +136,10 @@ export function EnAuthor() {
 export function EnContact() {
   useEnglishMeta("contact", "Contact", "Report an error or ask for content: e-mail, Instagram or a public request on GitHub. Never send patient data.");
   return <EnShell current="contact">
-    <section className="border-b border-[#dce9e4] bg-[#edf5f1]"><div className="container py-12"><p className="text-xs font-bold uppercase tracking-[0.15em] text-[#365f56]">Contact</p><h1 className="mt-3 max-w-4xl font-serif text-4xl font-bold text-[#0d2b36]">Report an error or ask for content.</h1><p className="mt-4 max-w-3xl text-lg leading-8 text-[#526b67]">There is no form in this version. Write by e-mail, by Instagram, or open a public request on GitHub.</p></div></section>
+    <section className="border-b border-[#dce9e4] bg-[#edf5f1]"><div className="container py-12"><p className="text-xs font-bold uppercase tracking-[0.15em] text-[#365f56]">Contact</p><h1 className="mt-3 max-w-4xl font-serif text-4xl font-bold text-[#0d2b36]">Report an error or ask for content.</h1><p className="mt-4 max-w-3xl text-lg leading-8 text-[#526b67]">There is no form in this version. Write by e-mail, by Instagram or TikTok, or open a public request on GitHub.</p></div></section>
     <section className="container grid max-w-3xl gap-5 py-10">
       <article className="rounded-2xl border border-[#dbe8e3] bg-white p-6 shadow-sm"><h2 className="font-serif text-2xl font-bold text-[#153e43]">Open a request</h2><p className="mt-3 leading-7 text-[#506965]">Describe the need in general terms. Do not write any name, identifier or patient data: the follow-up is public.</p><a className="mt-4 inline-block rounded-lg bg-[#0d2b36] px-4 py-2 text-sm font-bold text-white" href={ISSUES_URL} target="_blank" rel="noreferrer noopener">Open a request on GitHub</a><p className="mt-3 text-sm text-[#56716c]">A GitHub account is needed for this route.</p></article>
-      <article className="rounded-2xl border border-[#dbe8e3] bg-white p-6 shadow-sm"><h2 className="font-serif text-2xl font-bold text-[#153e43]">Write directly</h2><div className="mt-3"><p className="leading-7 text-[#506965]">E-mail: <ProtectedMail lang="en" /></p><p className="leading-7 text-[#506965]">Instagram: <a className="underline" href={instagramUrl} target="_blank" rel="noreferrer noopener">{instagramHandle}</a></p></div><p className="mt-3 text-sm text-[#56716c]">Do not send any name, identifier or patient data through these channels.</p></article>
+      <article className="rounded-2xl border border-[#dbe8e3] bg-white p-6 shadow-sm"><h2 className="font-serif text-2xl font-bold text-[#153e43]">Write directly</h2><div className="mt-3"><p className="leading-7 text-[#506965]">E-mail: <ProtectedMail lang="en" /></p><p className="leading-7 text-[#506965]">Instagram: <a className="underline" href={instagramUrl} target="_blank" rel="noreferrer noopener">{instagramHandle}</a></p><p className="leading-7 text-[#506965]">TikTok: <a className="underline" href={tiktokUrl} target="_blank" rel="noreferrer noopener">@cafedubenin</a></p></div><p className="mt-3 text-sm text-[#56716c]">Do not send any name, identifier or patient data through these channels.</p></article>
     </section>
   </EnShell>;
 }
