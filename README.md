@@ -1,6 +1,6 @@
 # KAKÈLAB
 
-[![CI](https://github.com/Kevingiscard/Clinical-Navigator/actions/workflows/ci.yml/badge.svg)](https://github.com/Kevingiscard/Clinical-Navigator/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Vercel](https://vercelbadge.vercel.app/api/Kevingiscard/Clinical-Navigator)](https://vercel.com/)
+[![CI](https://github.com/cafebenin/kakelab/actions/workflows/ci.yml/badge.svg)](https://github.com/cafebenin/kakelab/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Vercel](https://vercelbadge.vercel.app/api/cafebenin/kakelab)](https://vercel.com/)
 
 **Version 4.2 — plateforme full-stack, static-only, bilingue et sans dépendance obligatoire à Manus.**
 
@@ -96,4 +96,4 @@ Aucune solution logicielle sérieuse ne peut promettre une réparation arbitrair
 
 ## Auteur
 
-KAKÈLAB est créé et développé par **Kevin HOUNSINOU**. Voir [`/fr/auteur`](https://kevingiscard.github.io/Clinical-Navigator/fr/auteur) pour le parcours, les domaines d'expertise, le dépôt source et le soutien au projet.
+KAKÈLAB est créé et développé par **Kevin HOUNSINOU**. Voir [`/fr/auteur`](https://kevingiscard.github.io/kakelab/fr/auteur) pour le parcours, les domaines d'expertise, le dépôt source et le soutien au projet.
