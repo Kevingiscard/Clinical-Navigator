@@ -19,6 +19,9 @@ const secondaryPages = [
   { href: "/fr/conservation-securite", label: "Conservation et sécurité", description: "Durées de conservation et mesures de sécurité." },
   { href: "/fr/confidentialite", label: "Confidentialité", description: "Ce qui reste sur votre appareil et pourquoi." },
   { href: "/fr/mes-donnees", label: "Mes données", description: "Voir et supprimer ce qui est conservé localement." },
+  { href: "/fr/installer", label: "Installer", description: "Installer l'application sur téléphone (PWA), sans store." },
+  { href: "/fr/offre-sur-devis", label: "Offre sur devis", description: "Relecture ou formation sur devis, par courriel. Aucun paiement dans les écrans." },
+  { href: "/fr/mise-a-jour", label: "Dossier de mise à jour", description: "Dossier à copier pour faire modifier le site par un assistant." },
   { href: "/fr/conditions", label: "Conditions d'utilisation", description: "Le cadre d'usage du site." },
   { href: "/fr/mentions-legales", label: "Mentions légales", description: "Éditeur, hébergement et propriété." },
 ];
