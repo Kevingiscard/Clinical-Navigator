@@ -1,4 +1,4 @@
-name: Clinical Navigator — Public Health Watch
+name: KAKÈLAB — Public Health Watch
 
 on:
   schedule:
@@ -18,7 +18,7 @@ jobs:
         continue-on-error: true
         run: |
           URL="https://kakelab-africa.pages.dev/"
-          curl --fail --silent --show-error --max-time 20 "$URL" | grep -q "Clinical Navigator"
+          curl --fail --silent --show-error --max-time 20 "$URL" | grep -q "KAKÈLAB"
       - name: Open incident if unavailable
         if: steps.site.outcome == 'failure'
         env:
