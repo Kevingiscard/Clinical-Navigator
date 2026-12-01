@@ -42,7 +42,12 @@ async function bootstrap() {
       </AppProviders>
     );
   }
-  if (rootElement.hasChildNodes()) {
+  // Seule l'accueil est hydratée : les autres pages pré-rendues utilisent des
+  // composants de route en lazy, dont le premier rendu client (fallback Suspense)
+  // ne peut pas correspondre au HTML pré-rendu (erreur React #418). Pour elles,
+  // createRoot remplace le contenu pré-rendu par le même arbre, côté client.
+  const barePath = window.location.pathname.replace(/\/+$/, "");
+  if (rootElement.hasChildNodes() && barePath === "") {
     hydrateRoot(rootElement, tree);
   } else {
     createRoot(rootElement).render(tree);
