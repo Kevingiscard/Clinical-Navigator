@@ -2,6 +2,7 @@
 
 ## [4.2.0]
 ### Fixed
+- Audit fusionné (2 déc.) : clé de stockage de langue renommée kakelab-language, badge Vercel retiré du README, chemins internes retirés du fichier de diagnostics, date de mise à jour du sitemap (91 URL).
 - Lien auteur du README vers kakelab-africa.pages.dev/fr/auteur/ ; compteurs réels alignés (31 modules, 44 scénarios, 174 entrées).
 - TikTok @cafedubenin ajouté aux blocs contact (FR/EN) ; portrait marqué comme biographie déclarative.
 - Débordement horizontal corrigé à 320 px (entête : libellé de langue et surtitre masqués sous 380 px).
