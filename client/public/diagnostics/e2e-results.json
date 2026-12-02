@@ -2,11 +2,11 @@
   "config": {
     "argv": [
       "/home/ubuntu/.nvm/versions/node/v22.13.0/bin/node",
-      "/home/ubuntu/work-clinical-navigator/repo/node_modules/.pnpm/@playwright+test@1.62.1/node_modules/@playwright/test/cli.js",
+      "./repo/node_modules/.pnpm/@playwright+test@1.62.1/node_modules/@playwright/test/cli.js",
       "test"
     ],
-    "configFile": "/home/ubuntu/work-clinical-navigator/repo/playwright.config.ts",
-    "rootDir": "/home/ubuntu/work-clinical-navigator/repo/e2e",
+    "configFile": "./repo/playwright.config.ts",
+    "rootDir": "./repo/e2e",
     "failOnFlakyTests": false,
     "forbidOnly": false,
     "fullyParallel": false,
@@ -22,7 +22,7 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "/home/ubuntu/work-clinical-navigator/repo/test-results",
+        "outputDir": "./repo/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -30,7 +30,7 @@
         },
         "id": "",
         "name": "",
-        "testDir": "/home/ubuntu/work-clinical-navigator/repo/e2e",
+        "testDir": "./repo/e2e",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
