@@ -28,7 +28,7 @@ void i18n.use(initReactI18next).init({
 export function setLanguage(language: "fr" | "en") {
   void i18n.changeLanguage(language);
   if (typeof window !== "undefined") {
-    window.localStorage.setItem("clinical-navigator-language", language);
+    window.localStorage.setItem("kakelab-language", language);
     document.documentElement.lang = language;
   }
 }
