@@ -1,6 +1,6 @@
 # KAKÈLAB
 
-[![CI](https://github.com/cafebenin/kakelab/actions/workflows/ci.yml/badge.svg)](https://github.com/cafebenin/kakelab/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Vercel](https://vercelbadge.vercel.app/api/cafebenin/kakelab)](https://vercel.com/)
+[![CI](https://github.com/cafebenin/kakelab/actions/workflows/ci.yml/badge.svg)](https://github.com/cafebenin/kakelab/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Version 4.2 — plateforme full-stack, static-only, bilingue et sans dépendance obligatoire à Manus.**
 
