@@ -1,6 +1,9 @@
 # Changelog
 
 ## [4.2.0]
+### Added
+- Mesure d'audience Umami (sans cookie), facultative : chargée seulement après un clic sur « Accepter » ; aucun envoi sans choix, après refus ou avec « Ne pas me suivre ». Pages confidentialité et mentions légales (FR/EN) mises à jour.
+
 ### Fixed
 - Audit fusionné (2 déc.) : clé de stockage de langue renommée kakelab-language, badge Vercel retiré du README, chemins internes retirés du fichier de diagnostics, date de mise à jour du sitemap (91 URL).
 - Lien auteur du README vers kakelab-africa.pages.dev/fr/auteur/ ; compteurs réels alignés (31 modules, 44 scénarios, 174 entrées).
