@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { ClinicalShell } from "@/components/ClinicalShell";
 import { ProtectedMail } from "@/components/ProtectedMail";
 
-// Pages de transparence sur le soutien, les offres, les sources et les données.
+// Pages de transparence sur les sources et les données.
 // Aucune vente, aucun paiement et aucune collecte n'est active : tout est dit tel quel.
 
 type Section = { title: string; body: React.ReactNode };
@@ -27,7 +27,7 @@ function MonPage({ eyebrow, title, intro, sections, children }: { eyebrow: strin
         ))}
         {children}
         <p className="rounded-2xl bg-[#0d2b36] p-5 text-sm leading-6 text-[#c9ded7]">
-          Cette page décrit le fonctionnement réel du site. Elle n'est ni un conseil juridique ni une certification. Toute fonction commerciale reste désactivée tant qu'elle n'a pas été relue par un professionnel du droit du numérique et de la protection des données. Mise à jour : 30 novembre 2026.
+          Cette page décrit le fonctionnement réel du site. Elle n'est ni un conseil juridique ni une certification. du droit du numérique et de la protection des données. Mise à jour : 30 novembre 2026.
         </p>
       </section>
     </ClinicalShell>
@@ -44,37 +44,6 @@ function Table({ head, rows }: { head: string[]; rows: React.ReactNode[][] }) {
         <tbody>{rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} className="border-b border-[#eaf1ee] p-2 align-top">{c}</td>)}</tr>)}</tbody>
       </table>
     </div>
-  );
-}
-
-export function SoutenirPage() {
-  return (
-    <MonPage eyebrow="Contribution volontaire" title="Soutenir le projet" intro="Votre soutien peut contribuer au développement de la plateforme, à la création de ressources accessibles, à la recherche documentaire et à la diffusion des connaissances. Chaque contribution serait volontaire."
-      sections={[
-        { title: "État actuel : un circuit volontaire", body: <p>KAKÈLAB ouvre un circuit de contribution volontaire via PayPal. Aucun montant n'est imposé, aucune contrepartie n'est promise. Tout le contenu du site reste gratuit, sans compte. <a className="underline" href="https://www.paypal.me/Giscardkevin" target="_blank" rel="noopener noreferrer">Soutenir via PayPal</a>. Le paiement, la confirmation et les remboursements sont gérés par PayPal selon ses propres conditions.</p> },
-        { title: "Ce qu'une contribution ne donnerait pas", body: <List items={["Aucun accès Premium ni contenu réservé.", "Aucune prestation automatique ni contrepartie.", "Aucun reçu fiscal ni réduction d'impôt : l'éditeur n'est pas un organisme éligible au mécénat."]} /> },
-        { title: "Trois choses à ne pas confondre", body: <Table head={["Type", "Nature", "État"]} rows={[["Soutien libre", "Contribution volontaire sans contrepartie", "Actif via PayPal"], ["Abonnement de soutien", "Contribution récurrente, résiliable", "Non proposé"], ["Sponsoring", "Visibilité en contrepartie, contrat commercial", "Non proposé"]]} /> },
-        { title: "Pour proposer un soutien ou un partenariat", body: <p>Écrire à <ProtectedMail />. Ce message n'engage personne. Voir aussi <Link className="underline" href="/fr/offres">Offres et services</Link> et la <Link className="underline" href="/fr/politique-contributions">politique de contributions</Link>.</p> },
-      ]} />
-  );
-}
-
-export function OffresPage() {
-  return (
-    <MonPage eyebrow="Catalogue · rien n'est en vente" title="Offres et services" intro="KAKÈLAB reste gratuit à lire et à utiliser. Les offres ci-dessous sont des services envisagés. Aucune n'est en vente, aucun prix n'est affiché, aucun paiement n'est possible."
-      sections={[
-        { title: "Services envisagés", body: <Table head={["Offre", "Contenu", "État"]} rows={[
-          ["Rapports documentaires", "Synthèses sourcées sur un sujet de recherche clinique", "Bientôt"],
-          ["Recherche documentaire personnalisée", "Veille ou revue ciblée, sur demande", "Sur devis"],
-          ["Formations et ateliers", "Sessions sur les bonnes pratiques et la méthode", "Bientôt"],
-          ["Production de schémas", "Schémas pédagogiques sur mesure", "Sur devis"],
-          ["Outils professionnels, abonnements, API", "Non définis", "Non lancé"],
-          ["Offres institutionnelles, partenariats, sponsoring, affiliation", "Toute annonce serait signalée comme telle", "Non lancé"],
-        ]} /> },
-        { title: "Ce qui reste libre", body: <p>Les contenus publiés sous licence CC BY 4.0 restent librement réutilisables avec attribution. Aucun contenu libre n'est placé derrière un paiement et aucune exclusivité n'est revendiquée sur eux. Seuls des services distincts (analyse sur mesure, formation, accompagnement) pourraient être payants un jour.</p> },
-        { title: "Demander un devis", body: <p>Écrire à <ProtectedMail /> en décrivant le besoin, ou consulter la page <a className="font-semibold text-[#1c5a50] underline" href="/fr/offre-sur-devis">Offre sur devis</a>. Aucune vente ne démarrera avant : prix affiché, conditions de vente, politique de remboursement et statut d'éditeur adapté.</p> },
-        { title: "Engagements", body: <List items={["Aucune vente de données personnelles, de listes d'e-mails ou de téléphones.", "Aucune donnée de patient, aucun dossier médical.", "Aucune publicité intrusive, aucune inscription obligatoire pour lire.", "Aucun produit construit sur une source dont la licence n'est pas vérifiée."]} /> },
-      ]} />
   );
 }
 
@@ -101,28 +70,15 @@ export function RegistreDonneesPage() {
   );
 }
 
-export function PolitiqueContributionsPage() {
-  return (
-    <MonPage eyebrow="Contributions · règles" title="Politique de contributions" intro="Règles applicables au circuit de contribution volontaire (PayPal) et à tout moyen ouvert plus tard."
-      sections={[
-        { title: "Nature", body: <p>Une contribution est un geste volontaire. Elle ne donne droit à aucun produit, accès Premium ou service. Elle n'est ni un don défiscalisable ni une vente.</p> },
-        { title: "Paiement et données de carte", body: <p>Le traitement est confié à PayPal, une plateforme de paiement tierce. KAKÈLAB ne reçoit ni ne stocke aucune donnée de carte bancaire. Aucun moyen de paiement n'est affiché tant qu'il n'est pas réellement opérationnel et testé.</p> },
-        { title: "Reçus fiscaux", body: <p>Aucun reçu fiscal et aucune promesse de réduction d'impôt. Un tel reçu exige un organisme éligible d'intérêt général, ce que l'éditeur n'est pas.</p> },
-        { title: "Séparation des circuits", body: <p>Contributions, ventes et sponsoring auraient chacun un circuit distinct. Voir <Link className="underline" href="/fr/offres">Offres et services</Link>.</p> },
-        { title: "Contact", body: <p><ProtectedMail /></p> },
-      ]} />
-  );
-}
-
 export function CollecteReutilisationPage() {
   return (
     <MonPage eyebrow="Collecte · réutilisation" title="Collecte et réutilisation des données" intro="Le site ne collecte aucune donnée personnelle sur un serveur et n'a aucun compte. Ce qui suit est la règle à respecter avant toute évolution."
       sections={[
-        { title: "Principe", body: <p>KAKÈLAB ne vend pas de données personnelles. Il pourrait proposer plus tard des analyses, des rapports et des services construits à partir de sources dont la licence est vérifiée (voir le <Link className="underline" href="/fr/registre-donnees">registre</Link>).</p> },
+        { title: "Principe", body: <p>KAKÈLAB ne vend pas de données personnelles. Les sources utilisées et leur licence sont listées dans le <Link className="underline" href="/fr/registre-donnees">registre</Link>.</p> },
         { title: "Chaîne de traitement", body: <p>Collecte, contrôle juridique, nettoyage, anonymisation si nécessaire, analyse, validation, puis mise à disposition. Une source non validée n'alimente aucun produit.</p> },
         { title: "Jamais proposé", body: <List items={["Données de patients, dossiers médicaux, données de santé identifiantes.", "Adresses e-mail et téléphones personnels.", "Données confidentielles d'essais ou d'entreprises sans autorisation écrite.", "Données sous licence non commerciale."]} /> },
         { title: "Anonymisation", body: <p>Retirer un nom ne suffit pas : c'est de la pseudonymisation, qui reste une donnée personnelle. Un très petit groupe peut être reconnu. Aucune statistique n'est publiée sous un seuil minimal d'effectifs.</p> },
-        { title: "Formulaires futurs", body: <p>Tout formulaire serait facultatif et dirait qui collecte, pourquoi, la base légale, les destinataires, la durée et les droits. Aucune donnée de santé individuelle ne serait demandée. Newsletter, enquête et offres auraient des cases séparées, non précochées. Voir <Link className="underline" href="/fr/mes-donnees">Mes données</Link>.</p> },
+        { title: "Formulaires futurs", body: <p>Tout formulaire serait facultatif et dirait qui collecte, pourquoi, la base légale, les destinataires, la durée et les droits. Aucune donnée de santé individuelle ne serait demandée. Newsletter et enquête auraient des cases séparées, non précochées. Voir <Link className="underline" href="/fr/mes-donnees">Mes données</Link>.</p> },
       ]} />
   );
 }
@@ -144,7 +100,7 @@ export function ConservationSecuritePage() {
       sections={[
         { title: "Conservation", body: <p>Les préférences et la progression sont gardées dans votre navigateur seulement. Vous pouvez les effacer à tout moment depuis <Link className="underline" href="/fr/mes-donnees">Mes données</Link>.</p> },
         { title: "Sécurité en place", body: <List items={["Site servi en HTTPS par l'hébergeur.", "Aucun secret ni clé privée dans le code public.", "Pas de compte utilisateur ni de base de données de personnes."]} /> },
-        { title: "Exigé avant toute collecte future", body: <List items={["Rôles et authentification à deux facteurs pour l'administration.", "Journal des accès, sauvegardes chiffrées et test de restauration.", "Protection contre les abus d'API, XSS et injections.", "Webhooks de paiement signés et confirmation côté serveur.", "Rotation des clés, plan de réponse aux incidents.", "Analyse d'impact (AIPD) si le risque est élevé."]} /> },
+        { title: "Exigé avant toute collecte future", body: <List items={["Rôles et authentification à deux facteurs pour l'administration.", "Journal des accès, sauvegardes chiffrées et test de restauration.", "Protection contre les abus d'API, XSS et injections.", "Rotation des clés, plan de réponse aux incidents.", "Analyse d'impact (AIPD) si le risque est élevé."]} /> },
         { title: "Exercer vos droits", body: <p>Accès, rectification, effacement, opposition, limitation, portabilité, retrait du consentement : écrire à <ProtectedMail />. Vous pouvez aussi saisir la CNIL (France) ou l'APDP (Bénin).</p> },
       ]} />
   );
