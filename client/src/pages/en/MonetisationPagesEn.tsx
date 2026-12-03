@@ -27,7 +27,7 @@ function MonPageEn({ meta, en, fr, eyebrow, title, intro, sections }: { meta: st
           </article>
         ))}
         <p className="rounded-2xl bg-[#0d2b36] p-5 text-sm leading-6 text-[#c9ded7]">
-          This page describes how the site actually works. It is neither legal advice nor a certification. Any commercial feature stays disabled until it has been reviewed by a professional in digital law and data protection. Updated: 30 November 2026.
+          This page describes how the site actually works. It is neither legal advice nor a certification. Updated: 30 November 2026.
         </p>
       </section>
     </EnShell>
@@ -44,37 +44,6 @@ function Table({ head, rows }: { head: string[]; rows: React.ReactNode[][] }) {
         <tbody>{rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} className="border-b border-[#eaf1ee] p-2 align-top">{c}</td>)}</tr>)}</tbody>
       </table>
     </div>
-  );
-}
-
-export function SupportPageEn() {
-  return (
-    <MonPageEn meta="support" en="/en/support" fr="/fr/soutenir" eyebrow="Voluntary contribution" title="Support the project" intro="Your support can contribute to the platform's development, to the creation of accessible resources, to documentary research and to the spread of knowledge. Every contribution is voluntary."
-      sections={[
-        { title: "Current status: one voluntary channel", body: <p>KAKÈLAB now offers one voluntary contribution channel via PayPal. No amount is required and nothing is promised in return. All site content remains free, with no account. <a className="underline" href="https://www.paypal.me/Giscardkevin" target="_blank" rel="noopener noreferrer">Support via PayPal</a>. Payment, confirmation and refunds are handled by PayPal under its own terms.</p> },
-        { title: "What a contribution does not give", body: <List items={["No Premium access or restricted content.", "No automatic service and nothing in return.", "No tax receipt and no tax reduction: the publisher is not an organisation eligible for sponsorship tax schemes."]} /> },
-        { title: "Three things not to confuse", body: <Table head={["Type", "Nature", "Status"]} rows={[["Voluntary support", "Voluntary contribution with nothing in return", "Active via PayPal"], ["Support subscription", "Recurring contribution, cancellable", "Not offered"], ["Sponsorship", "Visibility in return, commercial contract", "Not offered"]]} /> },
-        { title: "To propose support or a partnership", body: <p>Write to <ProtectedMail lang="en" />. This message commits no one. See also <Link className="underline" href="/en/offers">Offers and services</Link> and the <Link className="underline" href="/en/contribution-policy">contribution policy</Link>.</p> },
-      ]} />
-  );
-}
-
-export function OffersPageEn() {
-  return (
-    <MonPageEn meta="offers" en="/en/offers" fr="/fr/offres" eyebrow="Catalogue · nothing is for sale" title="Offers and services" intro="KAKÈLAB remains free to read and to use. The offers below are services under consideration. None is for sale, no price is displayed, no payment is possible."
-      sections={[
-        { title: "Services under consideration", body: <Table head={["Offer", "Content", "Status"]} rows={[
-          ["Documentary reports", "Sourced summaries on a clinical research topic", "Coming soon"],
-          ["Custom documentary research", "Targeted monitoring or review, on request", "On quotation"],
-          ["Training and workshops", "Sessions on good practices and method", "Coming soon"],
-          ["Diagram production", "Custom educational diagrams", "On quotation"],
-          ["Professional tools, subscriptions, API", "Not defined", "Not launched"],
-          ["Institutional offers, partnerships, sponsorship, affiliation", "Any announcement would be labelled as such", "Not launched"],
-        ]} /> },
-        { title: "What remains free", body: <p>Content published under the CC BY 4.0 licence remains freely reusable with attribution. No free content is placed behind a payment and no exclusivity is claimed over it. Only separate services (custom analysis, training, support) could be paid one day.</p> },
-        { title: "Request a quotation", body: <p>Write to <ProtectedMail lang="en" /> describing the need. No sale will start before: a displayed price, terms of sale, a refund policy and an appropriate publisher status.</p> },
-        { title: "Commitments", body: <List items={["No sale of personal data, e-mail lists or phone numbers.", "No patient data, no medical records.", "No intrusive advertising, no mandatory sign-up to read.", "No product built on a source whose licence is not verified."]} /> },
-      ]} />
   );
 }
 
@@ -101,28 +70,15 @@ export function DataRegisterPageEn() {
   );
 }
 
-export function ContributionPolicyPageEn() {
-  return (
-    <MonPageEn meta="contribution-policy" en="/en/contribution-policy" fr="/fr/politique-contributions" eyebrow="Contributions · rules" title="Contribution policy" intro="Rules for the voluntary contribution channel (PayPal) and for any channel opened later."
-      sections={[
-        { title: "Nature", body: <p>A contribution is a voluntary gesture. It gives no right to any product, Premium access or service. It is neither a tax-deductible donation nor a sale.</p> },
-        { title: "Payment and card data", body: <p>Processing is handled by PayPal, a third-party payment platform. KAKÈLAB receives and stores no bank card data. No payment method is displayed until it is genuinely operational and tested.</p> },
-        { title: "Tax receipts", body: <p>No tax receipt and no promise of a tax reduction. Such a receipt requires an eligible non-profit organisation, which the publisher is not.</p> },
-        { title: "Separate channels", body: <p>Contributions, sales and sponsorship each have a separate channel. See <Link className="underline" href="/en/offers">Offers and services</Link>.</p> },
-        { title: "Contact", body: <p><ProtectedMail lang="en" /></p> },
-      ]} />
-  );
-}
-
 export function DataReusePageEn() {
   return (
     <MonPageEn meta="data-reuse" en="/en/data-reuse" fr="/fr/collecte-reutilisation" eyebrow="Collection · reuse" title="Data collection and reuse" intro="The site collects no personal data on a server and has no accounts. The following is the rule to follow before any change."
       sections={[
-        { title: "Principle", body: <p>KAKÈLAB does not sell personal data. It could later offer analyses, reports and services built from sources whose licence is verified (see the <Link className="underline" href="/en/data-register">register</Link>).</p> },
+        { title: "Principle", body: <p>KAKÈLAB does not sell personal data. The sources used and their licences are listed in the <Link className="underline" href="/en/data-register">register</Link>.</p> },
         { title: "Processing chain", body: <p>Collection, legal review, cleaning, anonymisation if needed, analysis, validation, then release. An unvalidated source feeds no product.</p> },
         { title: "Never offered", body: <List items={["Patient data, medical records, identifying health data.", "Personal e-mail addresses and phone numbers.", "Confidential trial or company data without written authorisation.", "Data under a non-commercial licence."]} /> },
         { title: "Anonymisation", body: <p>Removing a name is not enough: that is pseudonymisation, which remains personal data. A very small group can be recognised. No statistic is published below a minimum group size.</p> },
-        { title: "Future forms", body: <p>Any form would be optional and would say who collects, why, the legal basis, the recipients, the retention period and the rights. No individual health data would be requested. Newsletter, survey and offers would have separate, unticked boxes. See <Link className="underline" href="/en/privacy">Privacy</Link>.</p> },
+        { title: "Future forms", body: <p>Any form would be optional and would say who collects, why, the legal basis, the recipients, the retention period and the rights. No individual health data would be requested. Newsletter and survey would have separate, unticked boxes. See <Link className="underline" href="/en/privacy">Privacy</Link>.</p> },
       ]} />
   );
 }
@@ -144,7 +100,7 @@ export function RetentionSecurityPageEn() {
       sections={[
         { title: "Retention", body: <p>Preferences and progress are kept in your browser only. You can delete them at any time; see <Link className="underline" href="/en/privacy">Privacy</Link>.</p> },
         { title: "Security in place", body: <List items={["Site served over HTTPS by the host.", "No secrets or private keys in the public code.", "No user accounts and no database of people."]} /> },
-        { title: "Required before any future collection", body: <List items={["Roles and two-factor authentication for administration.", "Access log, encrypted backups and restore testing.", "Protection against API abuse, XSS and injections.", "Signed payment webhooks and server-side confirmation.", "Key rotation, incident response plan.", "Impact assessment (DPIA) if the risk is high."]} /> },
+        { title: "Required before any future collection", body: <List items={["Roles and two-factor authentication for administration.", "Access log, encrypted backups and restore testing.", "Protection against API abuse, XSS and injections.", "Key rotation, incident response plan.", "Impact assessment (DPIA) if the risk is high."]} /> },
         { title: "Exercising your rights", body: <p>Access, rectification, erasure, objection, restriction, portability, withdrawal of consent: write to <ProtectedMail lang="en" />. You can also contact the CNIL (France) or the APDP (Benin).</p> },
       ]} />
   );
