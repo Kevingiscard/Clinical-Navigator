@@ -33,33 +33,6 @@ export function InstallPageEn() {
   );
 }
 
-export function QuotePageEn() {
-  return (
-    <EnShell current="quote" frHref="/fr/offre-sur-devis">
-      <section className="container max-w-3xl py-12">
-        <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#365f56]">Services</p>
-        <h1 className="mt-3 font-serif text-4xl font-bold text-[#0d2b36]">Quote on request, by email</h1>
-        <p className="mt-4 text-lg leading-8 text-[#3f5a56]">KAKÈLAB is free and stays free: modules, scenarios, quizzes, the design studio, sources. Some requests mean human work; those are quoted in writing, by email, outside the application.</p>
-        <h2 className="mt-8 text-xl font-bold text-[#0d2b36]">What can be quoted</h2>
-        <ul className="mt-3 list-disc space-y-2 pl-6 text-[#18323a]">
-          <li>Methodological review of a document (question, estimand, protocol coherence).</li>
-          <li>Team training (online session, material provided).</li>
-          <li>Adapting a module or checklist to a specific context.</li>
-        </ul>
-        <h2 className="mt-8 text-xl font-bold text-[#0d2b36]">How to ask for a quote</h2>
-        <ol className="mt-3 list-decimal space-y-2 pl-6 text-[#18323a]">
-          <li>Describe the need, the context (country, study type) and the hoped-for deadline.</li>
-          <li>Include no participant data: no name, no identifier, no record.</li>
-          <li>Send the request to <a className="font-semibold text-[#1c5a50] underline" href="mailto:kevingiscard93@outlook.com?subject=Quote%20request%20%E2%80%94%20KAK%C3%88LAB">kevingiscard93@outlook.com</a>.</li>
-        </ol>
-        <p className="mt-4 text-sm leading-6 text-[#3f5a56]">The reply states the content, the timeline and the proposed price. Nothing is binding without written agreement. There is no payment anywhere in the site's screens: if a screen asks you to pay, it is not KAKÈLAB.</p>
-        <h2 className="mt-8 text-xl font-bold text-[#0d2b36]">What will never be sold</h2>
-        <p className="mt-3 leading-7 text-[#18323a]">Notebooks, progress and anything typed into the site are never sold, transferred or shared. They stay in the device's browser (see the French pages <a className="font-semibold text-[#1c5a50] underline" href="/fr/mes-donnees">Mes données</a> and <a className="font-semibold text-[#1c5a50] underline" href="/fr/confidentialite">Confidentialité</a>).</p>
-      </section>
-    </EnShell>
-  );
-}
-
 const KIT = `UPDATE KIT — KAKELAB (paste this before any change request)
 
 1. IDENTITY
