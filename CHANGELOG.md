@@ -4,6 +4,10 @@
 ### Added
 - Mesure d'audience Umami (sans cookie), facultative : chargée seulement après un clic sur « Accepter » ; aucun envoi sans choix, après refus ou avec « Ne pas me suivre ». Pages confidentialité et mentions légales (FR/EN) mises à jour.
 
+### Removed
+- Toute la partie commerciale, à la demande de l'éditeur : pages Soutenir, Offres et services, Offre sur devis, Politique de contributions (FR et EN), liens de pied de page, plan du site, sitemap, mentions de PayPal, de devis et de paiement. Ces adresses redirigent vers l'accueil.
+- Adresse e-mail privée retirée du code de la page d'administration.
+
 ### Fixed
 - /fr et /fr/ redirigent vers l'accueil (ils renvoyaient un statut 404) ; dernier chemin interne retiré de e2e-results.json.
 - Audit fusionné (2 déc.) : clé de stockage de langue renommée kakelab-language, badge Vercel retiré du README, chemins internes retirés du fichier de diagnostics, date de mise à jour du sitemap (91 URL).
