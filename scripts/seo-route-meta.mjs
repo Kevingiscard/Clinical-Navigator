@@ -24,6 +24,27 @@ for (const m of seoMeta.matchAll(/"(\/[^"]*)": \{ title: "([^"]+)", description:
   meta.set(m[1], { title: m[2].replace(/ — KAKÈLAB$/, ""), description: m[3] });
 }
 
+// 1b) Paires FR/EN et libellés anglais (source : enRoutes.ts et enContent.ts)
+const enRoutesSrc = readFileSync(join(root, "client", "src", "lib", "enRoutes.ts"), "utf8");
+const pairs = new Map(); // route en -> route fr et inverse
+const enKeyByRoute = new Map();
+for (const m of enRoutesSrc.matchAll(/^\s+(\w+): \{ en: "([^"]+)", fr: "([^"]+)" \}/gm)) {
+  pairs.set(m[2], m[3]); pairs.set(m[3], m[2]); enKeyByRoute.set(m[2], m[1]);
+}
+const enContentSrc = readFileSync(join(root, "client", "src", "lib", "enContent.ts"), "utf8");
+const labelsBlock = (enContentSrc.match(/export const enLabels[^{]*\{([\s\S]*?)\n\};/) || [])[1] || "";
+const enLabel = new Map([...labelsBlock.matchAll(/(\w+): "([^"]+)"/g)].map(m => [m[1], m[2]]));
+meta.set("/en", { title: "KAKÈLAB, clinical research made clear", description: "Operational references, workflows, checklists and sources for clinical research, in English. Free, no account, no patient data." });
+meta.set("/en/tools", { title: "Practical tools for clinical research", description: "Free calculators and checklists for clinical research teams: visit windows, sample size, budget and more. Calculations run in your browser." });
+meta.set("/fr/outils", { title: "Outils pratiques pour la recherche clinique", description: "Calculateurs et listes de contrôle gratuits pour les équipes de recherche clinique : fenêtres de visite, taille d'échantillon, budget. Les calculs restent dans votre navigateur." });
+const alt = (route) => {
+  const other = pairs.get(route) || (route === "/" ? "/en" : route === "/en" ? "/" : null);
+  if (!other) return "";
+  const fr = route.startsWith("/en") ? other : route, en = route.startsWith("/en") ? route : other;
+  const u = r => `${ORIGIN}${r === "/" ? "/" : r + "/"}`;
+  return `<link rel="alternate" hreflang="fr" href="${u(fr)}" /><link rel="alternate" hreflang="en" href="${u(en)}" /><link rel="alternate" hreflang="x-default" href="${u(fr)}" />`;
+};
+
 // 2) Modules, modèles, scénarios (titre par page de détail)
 const clinical = readFileSync(join(root, "shared", "clinicalModules.ts"), "utf8");
 for (const m of clinical.matchAll(/\{ id: "([^"]+)"[\s\S]{0,600}?title: "([^"]+)"/g)) {
@@ -59,10 +80,15 @@ for (const file of copies) {
   const route = "/" + rel.replace(/\/index\.html$/, "");
   const slug = route.split("/").filter(Boolean).pop() || "";
   const entry = meta.get(route);
-  const title = entry ? `${entry.title} — KAKÈLAB` : `${pretty(slug)} | KAKÈLAB`;
-  const description = entry ? entry.description : "Repères opérationnels et sources pour la recherche clinique. Vérifiez leur portée et leurs limites.";
+  const isEn = route === "/en" || route.startsWith("/en/");
+  const label = isEn ? (enLabel.get(enKeyByRoute.get(route)) || pretty(slug)) : pretty(slug);
+  const title = entry ? `${entry.title} — KAKÈLAB` : `${label} | KAKÈLAB`;
+  const description = entry ? entry.description : (isEn ? "Operational references and sources for clinical research. Check their scope and limits." : "Repères opérationnels et sources pour la recherche clinique. Vérifiez leur portée et leurs limites.");
   const canonical = `${ORIGIN}${route}/`;
   let html = readFileSync(file, "utf8");
+  if (isEn) html = html.replace('<html lang="fr"', '<html lang="en"');
+  const hl = alt(route);
+  if (hl && !html.includes('hreflang="x-default"')) html = html.replace("</head>", hl + "</head>");
   html = html
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
     .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${esc(description)}" />`)
@@ -76,5 +102,11 @@ for (const file of copies) {
     .replaceAll('"applicationCategory":"HealthApplication"', '"applicationCategory":"EducationalApplication"');
   writeFileSync(file, html);
   entry ? mapped++ : fallback++;
+}
+// Accueil FR : hreflang vers /en/
+{
+  const f = join(output, "index.html"); let h = readFileSync(f, "utf8");
+  const hl = alt("/");
+  if (hl && !h.includes('hreflang="x-default"')) { h = h.replace("</head>", hl + "</head>"); writeFileSync(f, h); }
 }
 console.log(`seo-route-meta: ${copies.length} copies inspected, ${mapped} titled from content maps, ${fallback} from slug label, HealthApplication category corrected.`);
