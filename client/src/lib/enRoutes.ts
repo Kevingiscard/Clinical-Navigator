@@ -28,16 +28,12 @@ export const enRoutes: Record<string, { en: string; fr: string }> = {
   templates: { en: "/en/templates", fr: "/fr/modeles" },
   watch: { en: "/en/watch", fr: "/fr/veille" },
   problem: { en: "/en/problem", fr: "/fr/probleme" },
-  support: { en: "/en/support", fr: "/fr/soutenir" },
-  offers: { en: "/en/offers", fr: "/fr/offres" },
   dataregister: { en: "/en/data-register", fr: "/fr/registre-donnees" },
-  contributionpolicy: { en: "/en/contribution-policy", fr: "/fr/politique-contributions" },
   datareuse: { en: "/en/data-reuse", fr: "/fr/collecte-reutilisation" },
   ip: { en: "/en/intellectual-property", fr: "/fr/propriete-intellectuelle" },
   retention: { en: "/en/retention-security", fr: "/fr/conservation-securite" },
   home: { en: "/en", fr: "/" },
   install: { en: "/en/install", fr: "/fr/installer" },
-  quote: { en: "/en/quote", fr: "/fr/offre-sur-devis" },
   updatekit: { en: "/en/update-kit", fr: "/fr/mise-a-jour" },
 };
 
