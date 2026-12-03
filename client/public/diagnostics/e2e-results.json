@@ -1,7 +1,7 @@
 {
   "config": {
     "argv": [
-      "/home/ubuntu/.nvm/versions/node/v22.13.0/bin/node",
+      "node",
       "./repo/node_modules/.pnpm/@playwright+test@1.62.1/node_modules/@playwright/test/cli.js",
       "test"
     ],
