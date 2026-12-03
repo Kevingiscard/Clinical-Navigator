@@ -17,7 +17,7 @@ import "@/styles/author-portrait.css";
 
 const ORIGIN = "https://kakelab-africa.pages.dev";
 const ISSUES_URL = "https://github.com/cafebenin/kakelab/issues/new";
-const navKeys = ["tools", "extended", "trialtools", "campus", "workshops", "quiz", "roles", "glossary", "standards", "scenarios", "modules", "learning", "status", "method", "cite", "sources", "limits", "privacy", "terms", "how", "about", "author", "contact", "offers", "install", "quote", "updatekit", "dataregister", "ip"];
+const navKeys = ["tools", "extended", "trialtools", "campus", "workshops", "quiz", "roles", "glossary", "standards", "scenarios", "modules", "learning", "status", "method", "cite", "sources", "limits", "privacy", "terms", "how", "about", "author", "contact", "install", "updatekit", "dataregister", "ip"];
 
 function setLink(rel: string, attrs: Record<string, string>) {
   const el = document.createElement("link");
@@ -74,7 +74,7 @@ export function EnShell({ children, current, frHref: frHrefProp }: { children: R
         <div className="flex items-center gap-2 font-serif text-xl font-bold text-[#0d2b36]"><Compass className="h-5 w-5 text-[#287c71]" aria-hidden="true" />KAKÈLAB</div>
         <p className="mt-3 max-w-xl text-sm leading-6 text-[#526b68]">An operational and documentation guide for clinical research. It does not replace the protocol, the SOPs or the competent people.</p>
         <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-          {navKeys.map(key => <li key={key}><Link href={enRoutes[key].en} className="text-[#355a57] hover:text-[#0d2b36]">{enLabels[key]}</Link></li>)}
+          {navKeys.filter(key => enRoutes[key]).map(key => <li key={key}><Link href={enRoutes[key].en} className="text-[#355a57] hover:text-[#0d2b36]">{enLabels[key]}</Link></li>)}
           <li><Link href="/fr/mentions-legales" className="text-[#355a57] hover:text-[#0d2b36]">Legal notice (French only)</Link></li>
         </ul>
       </div>
@@ -110,7 +110,7 @@ export function EnHome() {
         <div className="cn-path-grid">{h.doors.map((door, index) => <Link key={door.href} href={door.href} className="cn-path-card"><div className="cn-path-top"><span>0{index + 1}</span></div><h3>{door.title}</h3><p>{door.text}</p><span className="cn-card-action">{door.label}<ArrowRight size={17} aria-hidden="true" /></span></Link>)}</div></section>
       <StudioJourney lang="en" />
       <section className="container cn-paths" aria-labelledby="en-read"><div className="cn-section-heading"><div><h2 id="en-read">{h.readTitle}</h2></div></div>
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{h.readItems.map(key => <li key={key}><Link href={enRoutes[key].en} className="block rounded-xl border border-[#dbe8e3] bg-white px-4 py-3 font-semibold text-[#153e43] no-underline hover:bg-[#eaf3ef]">{enLabels[key]}</Link></li>)}</ul>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{h.readItems.filter(key => enRoutes[key]).map(key => <li key={key}><Link href={enRoutes[key].en} className="block rounded-xl border border-[#dbe8e3] bg-white px-4 py-3 font-semibold text-[#153e43] no-underline hover:bg-[#eaf3ef]">{enLabels[key]}</Link></li>)}</ul>
         <h3 className="mt-10 font-serif text-xl font-bold text-[#153e43]">{h.frOnlyTitle}</h3><p className="mt-2 max-w-3xl leading-7 text-[#506965]">{h.frOnlyText}</p></section>
     </div>
   </EnShell>;
