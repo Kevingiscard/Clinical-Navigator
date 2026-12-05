@@ -1,11 +1,11 @@
 ---
 name: KAKÈLAB — Clinical Navigator
 colors:
-  primary: "#0d5b52"
+  primary: "#17419c"
   ink: "#0d2b36"
-  teal: "#2c8777"
-  teal-deep: "#0d5b52"
-  teal-soft: "#e4eeea"
+  blue: "#17419c"
+  blue-deep: "#1a304e"
+  blue-soft: "#e4eeea"
   cream: "#fffef9"
   navy: "#111f32"
   slate: "#253750"
@@ -98,7 +98,7 @@ components:
     textColor: "{colors.text-muted}"
     typography: "{typography.body-sm}"
   card-tinted:
-    backgroundColor: "{colors.teal-soft}"
+    backgroundColor: "{colors.blue-soft}"
     textColor: "{colors.ink}"
     typography: "{typography.body}"
     rounded: "{rounded.lg}"
@@ -110,8 +110,8 @@ components:
     rounded: "{rounded.sm}"
     padding: "{spacing.sm}"
   badge:
-    backgroundColor: "{colors.teal-soft}"
-    textColor: "{colors.teal-deep}"
+    backgroundColor: "{colors.blue-soft}"
+    textColor: "{colors.blue-deep}"
     typography: "{typography.label}"
     rounded: "{rounded.full}"
     padding: "{spacing.xs}"
@@ -139,7 +139,7 @@ components:
     textColor: "{colors.ochre}"
     typography: "{typography.headline}"
   link:
-    textColor: "{colors.teal}"
+    textColor: "{colors.blue}"
     typography: "{typography.body}"
   divider:
     backgroundColor: "{colors.border}"
@@ -148,12 +148,12 @@ components:
 
 ## Overview
 
-KAKÈLAB (Clinical Navigator) est un outil pédagogique de recherche clinique pour l'Afrique de l'Ouest : guides, checklists, matrices de risque, simulateurs. L'identité est celle d'un instrument professionnel et fiable, à la rigueur clinique, avec une chaleur africaine discrète. Vert teal profond et encre pétrole dominent, sur des fonds crème très clairs. Rien de ludique : la confiance et la lisibilité priment.
+KAKÈLAB (Clinical Navigator) est un outil pédagogique de recherche clinique pour l'Afrique de l'Ouest : guides, checklists, matrices de risque, simulateurs. L'identité est celle d'un instrument professionnel et fiable, à la rigueur clinique, avec une chaleur africaine discrète. Bleu profond et encre pétrole dominent, sur des fonds crème très clairs. Rien de ludique : la confiance et la lisibilité priment.
 
 ## Colors
 
 - **Ink (#0d2b36) :** encre principale, titres, textes forts, éléments de marque.
-- **Teal (#2c8777) :** accent dominant (liens, focus, pictogrammes, grands éléments). **Primary, teal profond (#0d5b52) :** fond des boutons d'action, car le blanc sur teal clair ne passe pas le contraste AA (4,34:1) ; variante douce #e4eeea pour les fonds teintés et badges.
+- **Bleu (#17419c) :** accent dominant tel qu'affiché en production (liens, focus, pictogrammes, boutons d'action, grands éléments). **Bleu profond (#1a304e) :** survol et variante sombre. Le code source garde les anciennes classes teal (#2c8777, #0d5b52), remplacées à l'affichage par theme-2026.css. Blanc sur #17419c : contraste supérieur à 9:1 (AA et AAA). Variante douce #e4eeea pour les fonds teintés et badges.
 - **Cream (#fffef9) :** fond de page chaud, alterné avec le blanc pur #ffffff des surfaces.
 - **Navy (#111f32) et Slate (#253750) :** sections institutionnelles, pieds de page, éléments secondaires.
 - **Ochre (#8a5125) :** accent chaud rare (citations, repères pédagogiques), jamais pour l'action principale.
@@ -178,7 +178,7 @@ Deux familles : **DM Sans** (interface, texte courant) et **Cormorant Garamond**
 
 ## Elevation & Depth
 
-- Profondeur faible : surfaces blanches ou teal-soft sur fond crème, bordures #e5eaf0.
+- Profondeur faible : surfaces blanches ou bleu doux sur fond crème, bordures #e5eaf0.
 - Ombres diffuses et légères, teintées ink à faible opacité ; jamais d'ombres dures.
 
 ## Shapes
@@ -191,13 +191,13 @@ Langage modérément arrondi, professionnel.
 
 ### Buttons & Inputs
 
-Bouton principal teal, texte blanc, survol teal profond. Bouton secondaire navy. Champs blancs à bordure #e5eaf0, rayon 4px, focus teal.
+Bouton principal bleu, texte blanc, survol bleu profond. Bouton secondaire navy. Champs blancs à bordure #e5eaf0, rayon 4px, focus bleu.
 
 ### Cards
 
-Carte standard blanche, rayon 12px, padding 24px. Variante card-tinted en teal-soft pour les encadrés pédagogiques (points clés, avertissements de méthode).
+Carte standard blanche, rayon 12px, padding 24px. Variante card-tinted en bleu doux pour les encadrés pédagogiques (points clés, avertissements de méthode).
 
 ## Do's and Don'ts
 
-- **Do :** teal + encre pétrole + crème ; Cormorant Garamond pour les titres de guides ; pictogrammes avant les titres ; lisibilité mobile.
+- **Do :** bleu + encre pétrole + crème ; Cormorant Garamond pour les titres de guides ; pictogrammes avant les titres ; lisibilité mobile.
 - **Don't :** violet/néon, dégradés agressifs, ombres dures, capitales espacées pour les labels, plus de deux polices.
